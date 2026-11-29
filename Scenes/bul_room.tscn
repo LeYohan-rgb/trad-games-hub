@@ -769,10 +769,60 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 36
-text = "Message bar"
+text = "Message label"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="message_container" unique_id=2027209984]
+
+[node name="winning_panel" type="VBoxContainer" parent="message_container/CanvasLayer" unique_id=1062186963]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -318.0
+offset_top = -151.0
+offset_right = 294.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="message_container/CanvasLayer/winning_panel" unique_id=66422444]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="winning_plr_lbl" type="Label" parent="message_container/CanvasLayer/winning_panel/Panel" unique_id=2001925594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "PLAYER 1 WINS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="message_container/CanvasLayer/winning_panel" unique_id=553724202]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="quit_game_btn" type="Button" parent="message_container/CanvasLayer/winning_panel/HBoxContainer" unique_id=1953181354]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "QUIT GAME"
+
+[node name="play_again_btn" type="Button" parent="message_container/CanvasLayer/winning_panel/HBoxContainer" unique_id=1340699257]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "PLAY AGAIN"
 
 [node name="my_player_panel" type="Panel" parent="." unique_id=1732520995]
 layout_mode = 2

@@ -7,6 +7,11 @@ extends VBoxContainer
 #nodes
 @onready var my_landing_score = $main_container/sticks_container/bottom_space/my_player_score
 @onready var opp_landing_score = $main_container/sticks_container/top_space/opp_player_score
+@onready var winning_panel = $message_container/CanvasLayer/winning_panel
+@onready var winning_plr_lbl = $message_container/CanvasLayer/winning_panel/Panel/winning_plr_lbl
+@onready var quit_game_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn
+@onready var play_again_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/play_again_btn
+
 
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
@@ -70,6 +75,8 @@ var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, dir
 
 @onready var skip_btn = $main_container/sticks_container/top_space/skip_debug_btn
 
+var modulate_color_host_label = "e8dc0e"
+var modulate_color_client_label = "00f3fd"
 var opp_player_disconnected = false
 var game_paused = false
 var can_throw_the_sticks = false
@@ -435,15 +442,60 @@ func announce_cannot_move(announce_no_legal_moves : bool):
 		
 		#TODO, THIS IS WHAT HAPPENS WHEN BOTH PLAYERS CANNOT MOVE
 		if no_legal_moves == [true, true]:
-			pass
+			message_lbl.text = 'No player has legal moves left.'
+			await get_tree().create_timer(2.0).timeout
+			calculate_who_won()
+			
 		else:
 			go_to_next_turn()
 	else:
 		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = false
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
 		game_paused = false
-	
+
+func calculate_who_won():
+	var who_won : int = 0 #0 host, #1 client, #2 DRAW
+	if multiplayer.is_server():
+		if game_state["my_captured"] > game_state["opp_captured"]: #host won
+			who_won = 0
+		elif game_state["opp_captured"] > game_state["my_captured"]: #client won
+			who_won = 1
+		else: #DRAW
+			who_won = 2
+	else:
+		if game_state["my_captured"] > game_state["opp_captured"]: #client won
+			who_won = 1
+		elif game_state["opp_captured"] > game_state["my_captured"]: #host won
+			who_won = 0
+		else: #DRAW
+			who_won = 2
 		
+		if who_won == 0:
+			message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
+			await get_tree().create_timer(2.0).timeout
+			end_the_game_and_end_screen(who_won)
+		elif who_won == 1:
+			message_lbl.text = client_or_host_player_name_str("client") + " has the highest number of pieces imprisoned!"
+			await get_tree().create_timer(2.0).timeout
+			end_the_game_and_end_screen(who_won)
+		else:
+			message_lbl.text = "Both players have the same number of pieces imprisoned."
+			await get_tree().create_timer(2.0).timeout
+			end_the_game_and_end_screen(who_won)
+			
+func end_the_game_and_end_screen(plr_who_won : int):
+	winning_panel.show()
+	
+	if plr_who_won == 0:
+		winning_plr_lbl.text = client_or_host_player_name_str("host") + " WINS!"
+		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
+	elif plr_who_won == 1:
+		winning_plr_lbl.text = client_or_host_player_name_str("client") + " WINS!"
+		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
+	else:
+		winning_plr_lbl.text = "DRAW"
+		winning_plr_lbl.add_theme_color_override("font_color", Color("ffffff"))
+
 func check_if_can_legally_move() -> bool:
 	var movable_rows = []
 	var there_is_no_row_that_can_move = true
@@ -456,8 +508,7 @@ func check_if_can_legally_move() -> bool:
 			there_is_no_row_that_can_move = false
 			
 	return there_is_no_row_that_can_move
-			
-	
+				
 		
 func is_it_host(str) -> bool:
 	if str == "host":

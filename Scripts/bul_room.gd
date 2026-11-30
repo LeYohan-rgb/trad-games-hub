@@ -12,6 +12,10 @@ extends VBoxContainer
 @onready var quit_game_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn
 @onready var play_again_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/play_again_btn
 @onready var turn_lbl = $opp_player_panel/HBoxContainer/turn_panel/Label
+@onready var disconnected_lbl = $Control/Label
+@onready var entire_screen = $CanvasLayer/ColorRect
+@onready var pause_panel = $message_container/CanvasLayer/pause_panel
+@onready var pause_btn = $my_player_panel/HBoxContainer/pause_btn
 
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
@@ -75,6 +79,8 @@ var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, dir
 
 @onready var skip_btn = $main_container/sticks_container/top_space/skip_debug_btn
 
+var entire_screen_fade_out = 0.25
+var plr_disconnected_index : int = 0
 var modulate_color_host_label = "e8dc0e"
 var modulate_color_client_label = "00f3fd"
 var opp_player_disconnected = false
@@ -90,6 +96,8 @@ var game_started = false
 var host_modulate_color = "ffffc8"
 var client_modulate_color = "c8ffff"
 var capture_modulate_color = "ffc8c8"
+var replay_agreement = [false, false]
+var going_to_replay = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -105,14 +113,21 @@ func _ready() -> void:
 func appear_skip_btn():
 	skip_btn.show()
 	
-func _on_peer_disconnected():
+func _on_peer_disconnected(id : int) -> void:
+	replay_agreement[1] = false
+	plr_disconnected_index = 1
 	opp_player_disconnected = true
 
 func _on_server_disconnected():
+	replay_agreement[0] = false
+	plr_disconnected_index = 0
 	opp_player_disconnected = true
 	
 func set_up():
 	game_paused = true
+	
+	entire_screen.hide()
+	winning_panel.hide()
 	
 	set_up_the_board(game_state)
 	#SET UP PLAYERS NAMES
@@ -170,6 +185,7 @@ func return_white_or_black_mode_2(num) -> String:
 		return "white"
 		
 func reset_all_variables():
+	replay_agreement = [false, false]
 	winning_panel.hide()
 	quit_game_btn.show()
 	play_again_btn.show()
@@ -182,6 +198,8 @@ func reset_all_variables():
 	thrown_first_sticks = [false, false]
 	game_started = false
 	game_paused = false
+	entire_screen.hide()
+	entire_screen.modulate.a = entire_screen_fade_out
 	can_throw_the_sticks = false
 	set_up_the_board({
 	1: [6, "my", true],
@@ -201,6 +219,11 @@ func reset_all_variables():
 	"opp_captured" : 0,
 	"game_turn" : 1
 })
+	if not going_to_replay:
+		Global.players = ["", ""]
+		Global.players_game_modes = [0, 0]
+	going_to_replay = false
+	Global.after_leaving_a_game()
 	
 func return_my_or_opp_plr_string(str) -> String:
 	if Global.game_mode == 0:
@@ -234,8 +257,15 @@ func return_my_or_opp_plr_host_or_client_str(str) -> String:
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-
+	if opp_player_disconnected:
+		go_to_player_disconnected_announce()
+		
+func go_to_player_disconnected_announce():
+	if opp_player_disconnected == false:
+		return
+	disconnected_lbl.show()
+	disconnected_lbl.text = Global.players[plr_disconnected_index] + " disconnected."
+	
 func is_it_your_turn_player() -> bool:
 	if is_host_first_player: #host plays first, plays on odd turns, client second
 		if multiplayer.is_server():
@@ -496,7 +526,11 @@ func calculate_who_won(losing_message : int):
 		end_the_game_and_end_screen(who_won)
 			
 func end_the_game_and_end_screen(plr_who_won : int):
+	entire_screen.hide()
+	pause_panel.hide()
+	pause_btn.hide()
 	winning_panel.show()
+	entire_screen.show()
 	
 	if plr_who_won == 0:
 		winning_plr_lbl.text = client_or_host_player_name_str("host") + " WINS!"
@@ -1045,3 +1079,105 @@ var game_state_2 : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, d
 
 func _on_skip_debug_btn_pressed() -> void:
 	go_to_next_turn.rpc()
+
+
+func _on_quit_game_btn_pressed() -> void:
+	do_quit_game_btn()
+	
+func do_quit_game_btn():
+	reset_all_variables()
+	
+	if Global.game_mode == 0:
+		announce_disconnected_player.rpc()
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	get_tree().change_scene_to_file("res://Scenes/game_selector.tscn")
+
+@rpc("any_peer", "call_remote", "reliable")
+func announce_disconnected_player():
+	opp_player_disconnected = true
+
+func is_the_host() -> int:
+	if multiplayer.is_server():
+		return 0
+	else:
+		return 1
+		
+func opp_plr(num) -> int:
+	if num == 0:
+		return 1
+	else:
+		return 0
+		
+func _on_play_again_btn_pressed() -> void:
+	if opp_player_disconnected and replay_agreement[is_the_host()] == false:
+		return
+	
+	#IF BOTH PLAYERS WANT TO PLAY AGAIN, THIS BUTTON SERVES NO PURPOSE
+	if replay_agreement == [true, true]:
+		return
+		
+	if Global.game_mode == 1:
+		quit_game_btn.hide()
+		replay_agreement = [true, true]
+		play_again_btn.text = "STARTING NEW MATCH..."
+		await get_tree().create_timer(2.0).timeout
+		going_to_replay = true
+		reset_all_variables()
+		set_up()
+		return
+		
+	
+	quit_game_btn.hide()
+	if replay_agreement[is_the_host()] == false:
+		replay_agreement[is_the_host()] = true
+		play_again_btn.text = "CANCEL REQUEST"
+		send_replay_request.rpc(is_the_host(), true)
+		disconnected_lbl.show()
+		disconnected_lbl.text = "Waiting for " + Global.players[opp_plr(is_the_host())] + "..."
+		quit_game_btn.hide()
+	else:
+		quit_game_btn.show()
+		
+		#IF DISCONNECTED, THEN DO NOT HIDE THE LABEL
+		if not opp_player_disconnected:
+			disconnected_lbl.hide()
+			disconnected_lbl.text = ""
+			
+		play_again_btn.text = "PLAY AGAIN"
+		replay_agreement[is_the_host()] = false
+		send_replay_request.rpc(is_the_host(), false)
+		
+@rpc("any_peer", "call_local", "reliable")
+func before_new_match():
+	play_again_btn.text = "STARTING NEW MATCH..."
+	await get_tree().create_timer(2.0).timeout
+	
+	if opp_player_disconnected:
+		play_again_btn.text = "PLAY AGAIN"
+		quit_game_btn.show()
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[plr_disconnected_index] + " disconnected."
+		replay_agreement = [false, false]
+		return
+		
+	going_to_replay = true
+	reset_all_variables()
+	set_up()
+
+@rpc("any_peer", "call_remote", "reliable")
+func send_replay_request(player_requesting : int, play_again : bool):
+	if play_again:
+		
+		replay_agreement[player_requesting] = true
+		if replay_agreement == [true, true]:
+			disconnected_lbl.text = Global.players[player_requesting] + " wants to play again."
+			before_new_match.rpc()
+			return
+			
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[player_requesting] + " wants to play again."
+	else:
+		replay_agreement[player_requesting] = false
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[player_requesting] + " canceled their request."

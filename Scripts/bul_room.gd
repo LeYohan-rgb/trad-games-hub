@@ -11,21 +11,21 @@ extends VBoxContainer
 @onready var winning_plr_lbl = $message_container/CanvasLayer/winning_panel/Panel/winning_plr_lbl
 @onready var quit_game_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn
 @onready var play_again_btn = $message_container/CanvasLayer/winning_panel/HBoxContainer/play_again_btn
-
+@onready var turn_lbl = $opp_player_panel/HBoxContainer/turn_panel/Label
 
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
-	2: [1, "my", true, ["my"]],
-	3: [1, "my", true, ["my"]],
-	4: [1, "my", true, ["my"]],
-	5: [1, "my", true, ["my"]],
-	6: [1, "my", true, ["my"]],
-	7: [1, "my", true, ["my"]],
-	8: [1, "my", false, ["my"]],
-	9: [1, "my", false, ["my"]],
-	10: [1, "my", false, ["my"]],
-	11: [1, "my", false, ["my"]],
-	12: [1, "my", false, ["my"]],
+	2: [0, "none", true, []],
+	3: [0, "none", true, []],
+	4: [0, "none", true, []],
+	5: [0, "none", true, []],
+	6: [0, "none", true, []],
+	7: [0, "none", true, []],
+	8: [0, "none", true, []],
+	9: [0, "none", true, []],
+	10: [0, "none", true, []],
+	11: [0, "none", true, []],
+	12: [0, "none", true, []],
 	13: [6, "opp", false, ["opp", "opp", "opp", "opp", "opp", "opp"]],
 	"my_captured" : 0,
 	"opp_captured" : 0,
@@ -836,6 +836,7 @@ func return_dir_up_or_down(row, player_who_moved) -> String:
 func go_to_next_turn() -> void:
 	if Global.game_mode == 0:
 		game_state["game_turn"] += 1
+		turn_lbl.text = "TURN " + str(game_state["game_turn"])
 	
 		if whose_turn_is_it_str() == "host" and multiplayer.is_server():
 			can_throw_the_sticks = true

@@ -61,10 +61,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 48
-text = "Choose a game mode."
+theme_override_font_sizes/font_size = 36
+text = "Choose a game mode for ..........."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="display_list" type="VBoxContainer" parent="." unique_id=1521132944]
 layout_mode = 2

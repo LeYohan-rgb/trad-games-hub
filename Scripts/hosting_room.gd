@@ -10,6 +10,7 @@ var leave_room : bool = false
 var is_connecting : bool = false
 var connected_to_room : bool = false
 
+@onready var game_room_lbl = $VBoxContainer/go_back_btn/game_room_lbl/Label
 @onready var go_back_btn = $VBoxContainer/go_back_btn
 @onready var join_button : Button = $VBoxContainer/room_container/join_button
 @onready var ip_input : LineEdit = $VBoxContainer/ip_input
@@ -18,6 +19,7 @@ var connected_to_room : bool = false
 @onready var start_game_btn : Button = $VBoxContainer/start_game_btn/start_game_button
 
 func _ready():
+	game_room_lbl.text = Global.game_names[Global.playing_game]
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.peer_connected.connect(_on_peer_connected)

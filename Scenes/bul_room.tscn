@@ -779,6 +779,7 @@ autowrap_mode = 2
 layer = 2
 
 [node name="winning_panel" type="VBoxContainer" parent="message_container/CanvasLayer" unique_id=1062186963]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -825,6 +826,7 @@ theme_override_font_sizes/font_size = 25
 text = "PLAY AGAIN"
 
 [node name="pause_panel" type="VBoxContainer" parent="message_container/CanvasLayer" unique_id=592264989]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -837,13 +839,17 @@ offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="message_container/CanvasLayer/pause_panel" unique_id=1280662707]
+[node name="pause_quit_game_btn" type="Button" parent="message_container/CanvasLayer/pause_panel" unique_id=1280662707]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "QUIT GAME"
 
-[node name="Button2" type="Button" parent="message_container/CanvasLayer/pause_panel" unique_id=907075494]
+[node name="resign_btn" type="Button" parent="message_container/CanvasLayer/pause_panel" unique_id=907075494]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "RESIGN"
 
 [node name="my_player_panel" type="Panel" parent="." unique_id=1732520995]
 layout_mode = 2
@@ -1007,3 +1013,6 @@ color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="main_container/sticks_container/VBoxContainer/throw_btn" to="." method="_on_throw_btn_pressed"]
 [connection signal="pressed" from="message_container/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn" to="." method="_on_quit_game_btn_pressed"]
 [connection signal="pressed" from="message_container/CanvasLayer/winning_panel/HBoxContainer/play_again_btn" to="." method="_on_play_again_btn_pressed"]
+[connection signal="pressed" from="message_container/CanvasLayer/pause_panel/pause_quit_game_btn" to="." method="_on_pause_quit_game_btn_pressed"]
+[connection signal="pressed" from="message_container/CanvasLayer/pause_panel/resign_btn" to="." method="_on_resign_btn_pressed"]
+[connection signal="pressed" from="my_player_panel/HBoxContainer/pause_btn" to="." method="_on_pause_btn_pressed"]

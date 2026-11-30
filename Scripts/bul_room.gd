@@ -16,6 +16,8 @@ extends VBoxContainer
 @onready var entire_screen = $CanvasLayer/ColorRect
 @onready var pause_panel = $message_container/CanvasLayer/pause_panel
 @onready var pause_btn = $my_player_panel/HBoxContainer/pause_btn
+@onready var resign_btn = $message_container/CanvasLayer/pause_panel/resign_btn
+@onready var pause_quit_game_btn = $message_container/CanvasLayer/pause_panel/pause_quit_game_btn
 
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
@@ -98,6 +100,7 @@ var client_modulate_color = "c8ffff"
 var capture_modulate_color = "ffc8c8"
 var replay_agreement = [false, false]
 var going_to_replay = false
+var is_pausing_game = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -185,10 +188,18 @@ func return_white_or_black_mode_2(num) -> String:
 		return "white"
 		
 func reset_all_variables():
+	pause_panel.hide()
+	is_pausing_game = false
 	replay_agreement = [false, false]
 	winning_panel.hide()
+	disconnected_lbl.text = ""
+	pause_btn.show()
+	pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
 	quit_game_btn.show()
 	play_again_btn.show()
+	play_again_btn.text = "PLAY AGAIN"
+	quit_game_btn.show()
+	quit_game_btn.text = "QUIT GAME"
 	stick_amount_turn = 0
 	has_thrown_sticks_on_their_turn = false
 	is_host_first_player = false
@@ -299,10 +310,15 @@ func is_it_my_turn() -> bool:
 	return false
 	
 func _on_throw_btn_pressed() -> void:
+		
 	if can_throw_the_sticks == false:
 		return
 		
 	if game_paused == true:
+		return
+		
+	if opp_player_disconnected:
+		message_lbl.text = "..."
 		return
 		
 	if Global.game_mode == 0:
@@ -531,13 +547,14 @@ func end_the_game_and_end_screen(plr_who_won : int):
 	pause_btn.hide()
 	winning_panel.show()
 	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
 	
 	if plr_who_won == 0:
 		winning_plr_lbl.text = client_or_host_player_name_str("host") + " WINS!"
 		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
 	elif plr_who_won == 1:
 		winning_plr_lbl.text = client_or_host_player_name_str("client") + " WINS!"
-		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
+		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_client_label))
 	else:
 		winning_plr_lbl.text = "DRAW"
 		winning_plr_lbl.add_theme_color_override("font_color", Color("ffffff"))
@@ -1181,3 +1198,84 @@ func send_replay_request(player_requesting : int, play_again : bool):
 		replay_agreement[player_requesting] = false
 		disconnected_lbl.show()
 		disconnected_lbl.text = Global.players[player_requesting] + " canceled their request."
+
+
+func _on_pause_quit_game_btn_pressed() -> void:
+	if Global.game_mode == 1:
+		if game_paused == true:
+			if game_started == false:
+				pause_quit_game_btn_function()
+				return
+			else:
+				return
+				
+		pause_quit_game_btn_function()
+		return
+		
+		
+	if game_paused == true:
+		if game_started == false and opp_player_disconnected:
+			pause_quit_game_btn_function()
+			return
+		else:	
+			return
+		
+	pause_quit_game_btn_function()
+
+func pause_quit_game_btn_function():
+	reset_all_variables()
+	
+	if Global.game_mode == 0:
+		announce_disconnected_player.rpc()
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	get_tree().change_scene_to_file("res://Scenes/game_selector.tscn")
+
+func _on_resign_btn_pressed() -> void:
+	if opp_player_disconnected: #obv if the opp player disconnected, you can't possibly resign
+		return
+		
+	if game_paused == true:
+		return
+		
+	is_pausing_game = false
+	game_paused = true
+	entire_screen.hide()
+	pause_panel.hide()
+	pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
+	
+	if Global.game_mode == 1:
+		resign_signal_bot()
+		return
+		
+	if multiplayer.is_server():
+		resign_signal.rpc(0)
+	else:
+		resign_signal.rpc(1)
+		
+@rpc("any_peer", "call_local", "reliable")
+func resign_signal(player_resign):
+	game_paused = true
+	message_lbl.text = Global.players[player_resign] + " wants to resign!"
+	await get_tree().create_timer(2.0).timeout
+	message_lbl.text = Global.players[opp_plr(player_resign)] + " wins the game!"
+	await get_tree().create_timer(2.0).timeout
+	end_the_game_and_end_screen(opp_plr(player_resign))
+
+func _on_pause_btn_pressed() -> void:
+	if is_pausing_game:
+		entire_screen.hide()
+		pause_panel.hide()
+		is_pausing_game = false
+		pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
+		return
+	
+	is_pausing_game = true
+	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
+	pause_panel.show()
+	pause_btn.icon = load("res://Graphics/general_icons/resume_icon.png")
+	
+#---------------------BOT FUNCTIONS---------------------------------------------------------------------------------------------------------------------------------
+func resign_signal_bot():
+	pass

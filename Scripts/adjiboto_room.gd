@@ -513,6 +513,7 @@ func end_the_game_and_enter_end_screen(outcome : int):
 	pause_btn.hide()
 	winning_panel.show()
 	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
 	
 	if Global.game_mode == 1:
 		if outcome == 0:
@@ -687,11 +688,6 @@ func _on_pause_button_pressed() -> void:
 	pause_panel.show()
 	pause_btn.icon = load("res://Graphics/general_icons/resume_icon.png")
 	
-	
-		
-		
-
-
 func _on_resign_btn_pressed() -> void:
 	if opposite_player_disconnected: #obv if the opp player disconnected, you can't possibly resign
 		return
@@ -1262,5 +1258,6 @@ func resign_signal_bot():
 	pause_btn.hide()
 	winning_panel.show()
 	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
 	winning_lbl.text = "THE BOT WINS!"
 	winning_lbl.add_theme_color_override("font_color", Color(modulate_color_2))

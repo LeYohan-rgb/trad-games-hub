@@ -170,6 +170,9 @@ func return_white_or_black_mode_2(num) -> String:
 		return "white"
 		
 func reset_all_variables():
+	winning_panel.hide()
+	quit_game_btn.show()
+	play_again_btn.show()
 	stick_amount_turn = 0
 	has_thrown_sticks_on_their_turn = false
 	is_host_first_player = false
@@ -444,7 +447,7 @@ func announce_cannot_move(announce_no_legal_moves : bool):
 		if no_legal_moves == [true, true]:
 			message_lbl.text = 'No player has legal moves left.'
 			await get_tree().create_timer(2.0).timeout
-			calculate_who_won()
+			calculate_who_won(0)
 			
 		else:
 			go_to_next_turn()
@@ -453,7 +456,7 @@ func announce_cannot_move(announce_no_legal_moves : bool):
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
 		game_paused = false
 
-func calculate_who_won():
+func calculate_who_won(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW
 	if multiplayer.is_server():
 		if game_state["my_captured"] > game_state["opp_captured"]: #host won
@@ -471,11 +474,17 @@ func calculate_who_won():
 			who_won = 2
 		
 		if who_won == 0:
-			message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
+			if losing_message == 1:
+				message_lbl.text = client_or_host_player_name_str("host") + " has imprisoned all of " + client_or_host_player_name_str("client") + "'s pieces!"
+			else:
+				message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
 			await get_tree().create_timer(2.0).timeout
 			end_the_game_and_end_screen(who_won)
 		elif who_won == 1:
-			message_lbl.text = client_or_host_player_name_str("client") + " has the highest number of pieces imprisoned!"
+			if losing_message == 1:
+				message_lbl.text = client_or_host_player_name_str("client") + " has imprisoned all of " + client_or_host_player_name_str("host") + "'s pieces!"
+			else:
+				message_lbl.text = client_or_host_player_name_str("client") + " has the highest number of pieces imprisoned!"
 			await get_tree().create_timer(2.0).timeout
 			end_the_game_and_end_screen(who_won)
 		else:
@@ -644,8 +653,33 @@ func perform_move(previous_pos : int, movement_array : Array, player_who_moved :
 	
 	reset_modulate_rows()
 	
+	
+	#CHECK IF THE OTHER PLAYER HAS NO PIECES LEFT
+	if player_has_no_pieces_left(player_who_moved):
+		calculate_who_won(1)
+		return
+	
 	#GO TO NEXT TURN
 	go_to_next_turn()
+	
+func player_has_no_pieces_left(player_who_moved) -> bool:
+	if multiplayer.is_server():
+		if player_who_moved == "host":
+			if game_state["my_captured"] == 6: # if the host, check if THEY have all pieces
+				return true
+		else:
+			if game_state["opp_captured"] == 6: # if the client, check if the host have all pieces
+				return true
+	else:
+		if player_who_moved == "client":
+			if game_state["my_captured"] == 6: # if the host, check if THEY have all pieces
+				return true
+		else:
+			if game_state["opp_captured"] == 6: # if the client, check if the host have all pieces
+				return true
+	return false
+
+
 	
 func return_current_opp_pieces_holding(previous_pos, player_who_moved) -> int:
 	var opp_pieces : int = 0
@@ -802,13 +836,14 @@ func go_to_next_turn() -> void:
 		if whose_turn_is_it_str() == "client" and not multiplayer.is_server():
 			can_throw_the_sticks = true
 			
+			
+			
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
 		game_paused = false
 		
 		#reset throwing marks 
 		opp_landing_score.text = ""
 		my_landing_score.text = ""
-		
 			
 func update_game_state(previous_pos, movement_array, player_who_moved):
 	#MUST TRANSLATE. every parameter is in the POV of the one who made the move.

@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://c7kyk67lj8h4f" path="res://Graphics/bul_game/host_pieces_6.png" id="4_370nd"]
 [ext_resource type="Texture2D" uid="uid://bouwt5rcwl453" path="res://Graphics/bul_game/stick_down.png" id="4_karr0"]
 [ext_resource type="Texture2D" uid="uid://bpiw1tv0xfjvl" path="res://Graphics/bul_game/white_row_0.png" id="4_kvfss"]
-[ext_resource type="Texture2D" uid="uid://da58x3j40lnt7" path="res://Graphics/bul_game/white_row_1_client.png" id="4_p2k36"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lqnyu"]
 
@@ -477,7 +476,7 @@ grow_vertical = 2
 [node name="Sprite2D" type="Sprite2D" parent="main_container/board_container/Row5/CenterContainer" unique_id=288707336]
 position = Vector2(265.5, 33)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_p2k36")
+texture = ExtResource("4_kvfss")
 
 [node name="Button" type="Button" parent="main_container/board_container/Row5" unique_id=1729812468]
 layout_mode = 0
@@ -779,6 +778,7 @@ autowrap_mode = 2
 [node name="CanvasLayer" type="CanvasLayer" parent="message_container" unique_id=2027209984]
 
 [node name="winning_panel" type="VBoxContainer" parent="message_container/CanvasLayer" unique_id=1062186963]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

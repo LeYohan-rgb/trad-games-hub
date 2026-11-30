@@ -16,9 +16,9 @@ extends VBoxContainer
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
 	2: [0, "none", true, []],
-	3: [0, "none", true, []],
+	3: [1, "my", true, ["my"]],
 	4: [0, "none", true, []],
-	5: [0, "none", true, []],
+	5: [1, "my", false, ["my"]],
 	6: [0, "none", true, []],
 	7: [0, "none", true, []],
 	8: [0, "none", true, []],
@@ -319,6 +319,8 @@ func throw_sticks_animation(my_array, some_random_int):
 			total_sum += my_array[i]
 		if total_sum == 0:
 			total_sum = 5
+		if Global.is_debugging == true:
+			total_sum = 2
 			
 		if game_started == false and thrown_first_sticks[0] == false: #the host throws first before starting the game
 			message_lbl.text = client_or_host_player_name_str("host") + " landed a " + str(total_sum) + "!"
@@ -472,25 +474,25 @@ func calculate_who_won(losing_message : int):
 			who_won = 0
 		else: #DRAW
 			who_won = 2
-		
-		if who_won == 0:
-			if losing_message == 1:
-				message_lbl.text = client_or_host_player_name_str("host") + " has imprisoned all of " + client_or_host_player_name_str("client") + "'s pieces!"
-			else:
-				message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
-			await get_tree().create_timer(2.0).timeout
-			end_the_game_and_end_screen(who_won)
-		elif who_won == 1:
-			if losing_message == 1:
-				message_lbl.text = client_or_host_player_name_str("client") + " has imprisoned all of " + client_or_host_player_name_str("host") + "'s pieces!"
-			else:
-				message_lbl.text = client_or_host_player_name_str("client") + " has the highest number of pieces imprisoned!"
-			await get_tree().create_timer(2.0).timeout
-			end_the_game_and_end_screen(who_won)
+	
+	if who_won == 0:
+		if losing_message == 1:
+			message_lbl.text = client_or_host_player_name_str("host") + " has imprisoned all of " + client_or_host_player_name_str("client") + "'s pieces!"
 		else:
-			message_lbl.text = "Both players have the same number of pieces imprisoned."
-			await get_tree().create_timer(2.0).timeout
-			end_the_game_and_end_screen(who_won)
+			message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
+		await get_tree().create_timer(2.0).timeout
+		end_the_game_and_end_screen(who_won)
+	elif who_won == 1:
+		if losing_message == 1:
+			message_lbl.text = client_or_host_player_name_str("client") + " has imprisoned all of " + client_or_host_player_name_str("host") + "'s pieces!"
+		else:
+			message_lbl.text = client_or_host_player_name_str("client") + " has the highest number of pieces imprisoned!"
+		await get_tree().create_timer(2.0).timeout
+		end_the_game_and_end_screen(who_won)
+	else:
+		message_lbl.text = "Both players have the same number of pieces imprisoned."
+		await get_tree().create_timer(2.0).timeout
+		end_the_game_and_end_screen(who_won)
 			
 func end_the_game_and_end_screen(plr_who_won : int):
 	winning_panel.show()

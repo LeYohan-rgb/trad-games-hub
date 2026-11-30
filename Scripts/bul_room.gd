@@ -15,17 +15,17 @@ extends VBoxContainer
 
 var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
-	2: [0, "none", true, []],
+	2: [1, "my", true, ["my"]],
 	3: [1, "my", true, ["my"]],
-	4: [0, "none", true, []],
-	5: [1, "my", false, ["my"]],
-	6: [0, "none", true, []],
-	7: [0, "none", true, []],
-	8: [0, "none", true, []],
-	9: [0, "none", true, []],
-	10: [0, "none", true, []],
-	11: [0, "none", true, []],
-	12: [0, "none", true, []],
+	4: [1, "my", true, ["my"]],
+	5: [1, "my", true, ["my"]],
+	6: [1, "my", true, ["my"]],
+	7: [1, "my", true, ["my"]],
+	8: [1, "my", false, ["my"]],
+	9: [1, "my", false, ["my"]],
+	10: [1, "my", false, ["my"]],
+	11: [1, "my", false, ["my"]],
+	12: [1, "my", false, ["my"]],
 	13: [6, "opp", false, ["opp", "opp", "opp", "opp", "opp", "opp"]],
 	"my_captured" : 0,
 	"opp_captured" : 0,
@@ -426,10 +426,10 @@ func throw_sticks_animation(my_array, some_random_int):
 			await get_tree().create_timer(2.0).timeout
 			
 		if multiplayer.is_server() == is_it_host(whose_turn_is_it_str()):
-			if check_if_can_legally_move(): 
-				announce_cannot_move.rpc(true)
+			if check_if_can_legally_move()[0]: 
+				announce_cannot_move.rpc(check_if_can_legally_move()[0], check_if_can_legally_move()[1])
 			else:
-				announce_cannot_move.rpc(false)
+				announce_cannot_move.rpc(check_if_can_legally_move()[0], check_if_can_legally_move()[1])
 
 func assign_int_to_host_or_client(str) -> int:
 	if str == "host":
@@ -438,16 +438,17 @@ func assign_int_to_host_or_client(str) -> int:
 		return 1
 		
 @rpc("any_peer", "call_local", "reliable")
-func announce_cannot_move(announce_no_legal_moves : bool):
+func announce_cannot_move(announce_no_legal_moves : bool, is_player_blocked : bool):
 	if announce_no_legal_moves:
 		game_paused = true
 		message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " has no legal moves!"
-		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = true
+		if is_player_blocked:
+			no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = true
 		await get_tree().create_timer(2.0).timeout
 		
 		#TODO, THIS IS WHAT HAPPENS WHEN BOTH PLAYERS CANNOT MOVE
 		if no_legal_moves == [true, true]:
-			message_lbl.text = 'No player has legal moves left.'
+			message_lbl.text = 'No player has legal moves left for any possible throw.'
 			await get_tree().create_timer(2.0).timeout
 			calculate_who_won(0)
 			
@@ -507,16 +508,21 @@ func end_the_game_and_end_screen(plr_who_won : int):
 		winning_plr_lbl.text = "DRAW"
 		winning_plr_lbl.add_theme_color_override("font_color", Color("ffffff"))
 
-func check_if_can_legally_move() -> bool:
+func check_if_can_legally_move() -> Array:
 	var movable_rows = []
-	var there_is_no_row_that_can_move = true
+	var there_is_no_row_that_can_move : Array = [true, true]
 	for i in range(1, 13):
 		if game_state[i][1] == "my":
 			movable_rows.append(i)
 			
 	for row in movable_rows:
-		if is_my_move_legal_checker(row): #when this is LEGAL, then the array becomes false
-			there_is_no_row_that_can_move = false
+		if is_my_move_legal_checker(row, stick_amount_turn): #when this is LEGAL, then the array becomes false
+			there_is_no_row_that_can_move[0] = false
+			
+	for row in movable_rows:
+		for j in range(1, 6):
+			if is_my_move_legal_checker(row, j): #when this is LEGAL, then the array becomes false
+				there_is_no_row_that_can_move[1] = false
 			
 	return there_is_no_row_that_can_move
 				
@@ -573,7 +579,7 @@ func is_my_move_legal(my_row):
 		return
 		
 	#if a piece reaches their homebase, they dont ricochet.
-	var target_index_movement = return_target_index(my_row, game_state)
+	var target_index_movement = return_target_index(my_row, game_state, stick_amount_turn)
 	
 	#cannot land on an occupied row by yourself
 	#if it landed on an occupied row, that is NOT the homebase, that is MY own
@@ -584,7 +590,7 @@ func is_my_move_legal(my_row):
 	#PERFORM MOVE!
 	perform_move.rpc(my_row, target_index_movement, whose_turn_is_it_str())
 	
-func is_my_move_legal_checker(my_row) -> bool:
+func is_my_move_legal_checker(my_row, amount_turn) -> bool:
 	#you cant play on an empty row
 	if (game_state[my_row][0]) == 0:
 		return false
@@ -594,7 +600,7 @@ func is_my_move_legal_checker(my_row) -> bool:
 		return false
 		
 	#if a piece reaches their homebase, they dont ricochet.
-	var target_index_movement = return_target_index(my_row, game_state)
+	var target_index_movement = return_target_index(my_row, game_state, amount_turn)
 	
 	#cannot land on an occupied row by yourself
 	#if it landed on an occupied row, that is NOT the homebase, that is MY own
@@ -680,8 +686,6 @@ func player_has_no_pieces_left(player_who_moved) -> bool:
 			if game_state["opp_captured"] == 6: # if the client, check if the host have all pieces
 				return true
 	return false
-
-
 	
 func return_current_opp_pieces_holding(previous_pos, player_who_moved) -> int:
 	var opp_pieces : int = 0
@@ -835,8 +839,10 @@ func go_to_next_turn() -> void:
 	
 		if whose_turn_is_it_str() == "host" and multiplayer.is_server():
 			can_throw_the_sticks = true
+			has_thrown_sticks_on_their_turn = false
 		if whose_turn_is_it_str() == "client" and not multiplayer.is_server():
 			can_throw_the_sticks = true
+			has_thrown_sticks_on_their_turn = false
 			
 			
 			
@@ -981,8 +987,8 @@ func modulate_row(row, player_who_moved, previous_pos, movement_array):
 		else: #client moved on their turn
 			row_nodes[row].get_node("CenterContainer/Sprite2D").modulate = client_modulate_color
 			
-func return_target_index(row, state): #this is RELATIVE
-	var moves = stick_amount_turn
+func return_target_index(row, state, turn_amount): #this is RELATIVE
+	var moves = turn_amount
 	var target_index_array = [row, true, moves]
 	#at the first movement, it was indeed false. however, the direction label in the message didnt mark it as such
 	#indeed, at the second movement, it becomes true for some reason.

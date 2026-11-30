@@ -12,7 +12,7 @@
 			"title": "Todo",
 			"tasks": [
 				"c7d0e971-3b65-4ba0-84eb-8a825cfbcae7",
-				"3aba1409-c139-4780-845a-1ad3c58693c4"
+				"dbba6dac-bdf9-4c50-ad26-e3fef3e5b950"
 			]
 		},
 		{
@@ -32,7 +32,8 @@
 				"d2e2b567-e4e5-4c1d-bdde-ae596586cee8",
 				"28429b7c-ac77-495d-9579-31b84809205a",
 				"d8683efa-39b8-41e3-b397-37f9c01bf5aa",
-				"068b470b-dec5-43b1-b997-7964a7e3316b"
+				"068b470b-dec5-43b1-b997-7964a7e3316b",
+				"3aba1409-c139-4780-845a-1ad3c58693c4"
 			]
 		}
 	],
@@ -110,6 +111,13 @@
 		{
 			"uuid": "3aba1409-c139-4780-845a-1ad3c58693c4",
 			"title": "add a end game screen when both plr have no legal moves",
+			"description": "",
+			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
+			"steps": []
+		},
+		{
+			"uuid": "dbba6dac-bdf9-4c50-ad26-e3fef3e5b950",
+			"title": "add tthe logistics when a player disconnects",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

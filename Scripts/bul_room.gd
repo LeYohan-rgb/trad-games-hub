@@ -133,6 +133,17 @@ func set_up():
 	winning_panel.hide()
 	
 	set_up_the_board(game_state)
+	
+	if Global.game_mode == 1: #BOT MODE
+		my_plr_lbl.text = return_my_or_opp_plr_string("my")
+		opp_plr_lbl.text = "BOT"
+		message_lbl.text = "Let's select the first player!"
+		await get_tree().create_timer(2.0).timeout
+		message_lbl.text = "Throw the sticks!"
+		can_throw_the_sticks = true
+		game_paused = false
+		return
+		
 	#SET UP PLAYERS NAMES
 	my_plr_lbl.text = return_my_or_opp_plr_string("my")
 	opp_plr_lbl.text = return_my_or_opp_plr_string("opp")
@@ -321,10 +332,9 @@ func _on_throw_btn_pressed() -> void:
 		message_lbl.text = "..."
 		return
 		
-	if Global.game_mode == 0:
-		if is_it_my_turn() and not has_thrown_sticks_on_their_turn:
-			throw_sticks_animation.rpc(return_random_stick_array(), return_random_int_0_to_1())
-			return
+	if is_it_my_turn() and not has_thrown_sticks_on_their_turn:
+		throw_sticks_animation.rpc(return_random_stick_array(), return_random_int_0_to_1())
+		return
 		
 	throw_sticks_animation.rpc(return_random_stick_array(), return_random_int_0_to_1())
 
@@ -353,6 +363,100 @@ func throw_sticks_animation(my_array, some_random_int):
 	can_throw_the_sticks = false
 	game_paused = true
 	
+	if Global.game_mode == 1:
+		for i in range(1, 5):
+			if my_array[i - 1] == 0:
+				stick_nodes[i].icon = load("res://Graphics/bul_game/stick_down.png")
+			else:
+				stick_nodes[i].icon = load("res://Graphics/bul_game/stick_up.png")
+		
+		var total_sum = 0 #SUM OF THE POINTS
+		for i in range(4):
+			total_sum += my_array[i]
+		if total_sum == 0:
+			total_sum = 5
+		if Global.is_debugging == true:
+			total_sum = 2
+			
+		message_lbl.text = client_or_host_player_name_str("host") + " landed a " + str(total_sum) + "!"
+		my_landing_score.text = str(total_sum)
+		thrown_first_sticks[0] = true
+		thrown_first_sticks_amount[0] = total_sum
+		await get_tree().create_timer(2.0).timeout
+		message_lbl.text = "Waiting for the BOT to throw the sticks..."
+		await get_tree().create_timer(2.0).timeout
+		
+		var my_bot_array = return_random_stick_array() #the BOT throws
+		for i in range(1, 5):
+			if my_bot_array[i - 1] == 0:
+				stick_nodes[i].icon = load("res://Graphics/bul_game/stick_down.png")
+			else:
+				stick_nodes[i].icon = load("res://Graphics/bul_game/stick_up.png")
+		
+		var total_bot_sum = 0 #SUM OF THE POINTS
+		for i in range(4):
+			total_bot_sum += my_bot_array[i]
+		if total_bot_sum == 0:
+			total_bot_sum = 5
+		if Global.is_debugging == true:
+			total_bot_sum = 2
+		
+		message_lbl.text = "The BOT landed a " + str(total_bot_sum) + "!"
+		opp_landing_score.text = str(total_bot_sum)
+		thrown_first_sticks[1] = true
+		thrown_first_sticks_amount[1] = total_bot_sum
+		await get_tree().create_timer(2.0).timeout
+		
+		#DECIDE WHO GOES FIRST - BOT or PLR
+		if thrown_first_sticks_amount[0] == thrown_first_sticks_amount[1]:
+			message_lbl.text = "Both players landed the same score!"
+			await get_tree().create_timer(2.0).timeout
+			var random_player_chosen = some_random_int
+			if random_player_chosen == 0: #host was chosen
+				is_host_first_player = true
+				opp_landing_score.text = ""
+				message_lbl.text = client_or_host_player_name_str("host") + " was randomly chosen as the first player."
+				await get_tree().create_timer(2.0).timeout
+				opp_landing_score.text = ""
+				my_landing_score.text = ""
+				message_lbl.text = "It's " + client_or_host_player_name_str("host") + "'s turn!"
+				can_throw_the_sticks = true
+			else:
+				is_host_first_player = false
+				my_landing_score.text = ""
+				message_lbl.text = "The BOT was randomly chosen as the first player."
+				await get_tree().create_timer(2.0).timeout
+				opp_landing_score.text = ""
+				my_landing_score.text = ""
+				message_lbl.text = "It's the BOT's turn!"
+				bot_turn()
+			game_paused = false
+			game_started = true
+		else:
+			if thrown_first_sticks_amount[0] > thrown_first_sticks_amount[1]: #host goes first
+				is_host_first_player = true
+				message_lbl.text = client_or_host_player_name_str("host") + " landed the highest score!"
+				opp_landing_score.text = ""
+				await get_tree().create_timer(2.0).timeout
+				opp_landing_score.text = ""
+				my_landing_score.text = ""
+				message_lbl.text = "It's " + client_or_host_player_name_str("host") + "'s turn!"
+				can_throw_the_sticks = true
+				game_paused = false
+				game_started = true
+			else:
+				is_host_first_player = false
+				message_lbl.text = "The BOT landed the highest score!"
+				my_landing_score.text = ""
+				await get_tree().create_timer(2.0).timeout
+				opp_landing_score.text = ""
+				my_landing_score.text = ""
+				message_lbl.text = "It's the BOT's turn!"
+				bot_turn()
+				game_paused = false
+				game_started = true
+		return
+		
 	if Global.game_mode == 0: #FOR ONLINE MULT
 		for i in range(1, 5):
 			if my_array[i - 1] == 0:
@@ -1290,4 +1394,7 @@ func _on_pause_btn_pressed() -> void:
 	
 #---------------------BOT FUNCTIONS---------------------------------------------------------------------------------------------------------------------------------
 func resign_signal_bot():
+	pass
+
+func bot_turn():
 	pass

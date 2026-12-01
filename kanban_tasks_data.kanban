@@ -11,7 +11,8 @@
 			"uuid": "abc8d45e-d374-4e2e-97aa-e6b62cc4571a",
 			"title": "Todo",
 			"tasks": [
-				"fc1a6889-69a1-4536-b006-ebd5237a6707"
+				"fc1a6889-69a1-4536-b006-ebd5237a6707",
+				"c3c81033-fbfa-4e46-93c4-76522858303e"
 			]
 		},
 		{
@@ -126,6 +127,13 @@
 		{
 			"uuid": "fc1a6889-69a1-4536-b006-ebd5237a6707",
 			"title": "change winning condition",
+			"description": "",
+			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
+			"steps": []
+		},
+		{
+			"uuid": "c3c81033-fbfa-4e46-93c4-76522858303e",
+			"title": "player movement logic in bot mode",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

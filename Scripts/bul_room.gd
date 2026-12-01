@@ -1507,6 +1507,7 @@ func throw_sticks_animation_bot(my_array):
 			
 	message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str(), true) + " landed a " + str(total_sum) + "!"
 	opp_landing_score.text = str(total_sum)
+	stick_amount_turn = total_sum
 	await get_tree().create_timer(2.0).timeout
 		
 
@@ -1603,6 +1604,8 @@ func announce_cannot_move_bot(announce_no_legal_moves : bool, is_player_blocked 
 	else:
 		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = false
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
+		bot_calculate_move()
+		
 		
 func calculate_who_won_bot(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW
@@ -1631,3 +1634,170 @@ func calculate_who_won_bot(losing_message : int):
 		message_lbl.text = "Both players have the same number of pieces imprisoned."
 		await get_tree().create_timer(2.0).timeout
 		end_the_game_and_end_screen(who_won)
+
+func bot_calculate_move():
+	var movable_rows = []
+	var legal_moves_collection = []
+	var chosen_row : int = 0
+	for i in range(2, 14):
+		if game_state[i][1] == "opp":
+			movable_rows.append(i)
+			
+	for row in movable_rows:
+		if is_my_move_legal_checker_bot(row, stick_amount_turn): #when this is LEGAL, then the array becomes false
+			legal_moves_collection.append(row)
+	
+	print(legal_moves_collection)
+	
+	legal_moves_collection.shuffle()
+	chosen_row = legal_moves_collection[0]
+	await get_tree().create_timer(2.0).timeout
+	var target_index_movement = return_target_index_bot(chosen_row, game_state, stick_amount_turn)
+	perform_move(chosen_row, target_index_movement, whose_turn_is_it_str())
+	
+func perform_move_bot(previous_pos : int, movement_array : Array, player_who_moved : String):
+	#THIS FUNCTION IS FOR MULTIPLAYER OK?
+	game_paused = true
+	var current_opponent_pieces_holding = return_current_opp_pieces_holding_bot(previous_pos, player_who_moved)
+	var previous_direction = return_dir_up_or_down_bot(previous_pos, player_who_moved)
+	var did_you_captured = return_did_you_capture_and_amount_bot(movement_array[0], player_who_moved)
+	var returned_to_homebase_with_pieces = did_you_returned_to_homebase_with_pieces_bot(previous_pos, movement_array[0], player_who_moved)
+	var made_a_loop = did_you_make_a_loop_bot(previous_pos, movement_array, player_who_moved)
+	#[false, 0, 0]
+	
+	#HIGHLIGHT THE ROW
+	modulate_row(movement_array[0], player_who_moved, previous_pos, movement_array)
+	
+	#UPDATE_THE_GAME_STATE
+	await update_game_state_bot(previous_pos, movement_array, player_who_moved)
+	set_up_the_board(game_state)
+	
+	var new_direction = return_dir_up_or_down_bot(movement_array[0], player_who_moved)
+	
+	#captured
+	if did_you_captured[0]:
+		message_lbl.text = "The BOT captured " + str(did_you_captured[1]) + " " + return_plural_pieces(did_you_captured[1]) + " from " + Global.player_name + "!"
+	
+	#returned to homebase
+	elif returned_to_homebase_with_pieces[0]:
+		if returned_to_homebase_with_pieces[1] > 0: #returned and captured
+			message_lbl.text = "The BOT imprisoned " + str(current_opponent_pieces_holding) + " " + return_plural_pieces(current_opponent_pieces_holding) + "!"
+		else: #didnt capture
+			message_lbl.text = "The BOT returned a piece to their homebase."
+			
+	else:
+		if made_a_loop and made_a_loop[1] != 0:
+			message_lbl.text = "The BOT moved " + str(made_a_loop[1]) + " " + return_plural_rows(made_a_loop[1]) + " " + previous_direction + " and " + str(made_a_loop[2]) + " " + return_plural_rows(made_a_loop[2]) + " " + return_opp_dir(previous_direction) + "!"
+		else:
+			message_lbl.text = "The BOT moved " + str(movement_array[2]) + " " + return_plural_rows(movement_array[2]) + " " + new_direction + "!"
+	
+	await get_tree().create_timer(2.0).timeout
+	
+	reset_modulate_rows()
+	
+	
+	#CHECK IF THE OTHER PLAYER HAS NO PIECES LEFT
+	if player_has_no_pieces_left_bot(player_who_moved):
+		calculate_who_won_bot(1)
+		return
+	
+	#GO TO NEXT TURN
+	go_to_next_turn()
+	
+func return_current_opp_pieces_holding_bot(previous_pos, player_who_moved) -> int:
+	var opp_pieces : int = 0
+	opp_pieces = game_state[previous_pos][3].count("my")
+	return opp_pieces
+
+func return_dir_up_or_down_bot(row, player_who_moved) -> String:
+	var new_dir : bool
+	new_dir = game_state[row][2]
+	if new_dir:
+		return "up"
+	else:
+		return "down"
+		
+func return_did_you_capture_and_amount_bot(row, player_who_moved) -> Array:
+	var return_arr = [false, 0]
+	if game_state[row][1] == "my":
+		return_arr[0] = true
+		return_arr[1] = game_state[row][3].count("my")
+	return return_arr
+
+func did_you_returned_to_homebase_with_pieces_bot(previous_pos, row, player_who_moved) -> Array:
+	var return_arr = [false, 0]
+	if row == 13:
+		return_arr[0] = true
+		return_arr[1] = game_state[previous_pos][3].count("my")
+	return return_arr
+
+func did_you_make_a_loop_bot(previous_pos : int, movement_array : Array, player_who_moved : String) -> Array:
+	#this is not updated
+	var new_dir : bool = movement_array[1]
+	var moves_taken : int = movement_array[2]
+	var new_row : int = movement_array[0]
+	var return_arr : Array = [false, 0, 0] #changed_dir?, movement up, movement down
+	if game_state[previous_pos][2] != new_dir:
+		return_arr[1] = 12 - previous_pos
+		return_arr[2] = moves_taken - return_arr[1]
+	return return_arr
+	
+func update_game_state_bot(previous_pos, movement_array, player_who_moved):
+	#MUST TRANSLATE. every parameter is in the POV of the one who made the move.
+
+	#previous pos is the row they clicked. movement_array[0] the row they landed. [1] the ownership. [2] the dir.
+	var new_row_moved = movement_array[0]
+	var new_dir = movement_array[1]
+	var no_rows_moved = movement_array[2]
+	await change_game_state_opposite_POV_bot(previous_pos, new_row_moved, new_dir)
+	
+func change_game_state_opposite_POV_bot(previous_pos, new_row_moved, new_dir):
+	var stack_amount = 0
+	var stacked_strings = []
+	
+	if previous_pos == 13: #they just left the homebase
+		stacked_strings = ["opp"]
+		stack_amount = 1
+		game_state[previous_pos][0] -= 1
+		game_state[previous_pos][1] = "opp"
+		game_state[previous_pos][2] = false
+		game_state[previous_pos][3].pop_back()
+	else:
+		stacked_strings = game_state[previous_pos][3]
+		stack_amount = game_state[previous_pos][0]
+		game_state[previous_pos][0] = 0
+		game_state[previous_pos][1] = "none"
+		game_state[previous_pos][2] = true
+		game_state[previous_pos][3] = []
+		
+
+	if new_row_moved == 13: #the homebase stays the homebase even when empty
+		game_state[new_row_moved][0] += stacked_strings.count("opp")
+		game_state[new_row_moved][1] = "opp"
+		game_state[new_row_moved][2] = false
+		for i in range(stacked_strings.count("opp")):
+			game_state[new_row_moved][3].append("opp")
+		game_state["opp_captured"] += stacked_strings.count("my")
+		
+	elif game_state[new_row_moved][0] > 0: #they catched it
+		game_state[new_row_moved][1] = "opp"
+		game_state[new_row_moved][3].append_array(stacked_strings)
+		game_state[new_row_moved][0] += stack_amount
+		game_state[new_row_moved][2] = true
+			
+	else: #simply landed on it
+		game_state[new_row_moved][3].append_array(stacked_strings)
+		game_state[new_row_moved][0] += stack_amount
+		game_state[new_row_moved][1] = "opp"
+		game_state[new_row_moved][2] = not new_dir
+		
+func player_has_no_pieces_left_bot(player_who_moved) -> bool:
+	var pieces_on_board : int = 0
+
+	for i in range(1,14):
+		if game_state[i][1] == "my":
+			pieces_on_board += game_state[i][3].count("my")
+	if pieces_on_board == 0:
+		return true
+
+	return false

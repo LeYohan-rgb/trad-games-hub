@@ -169,7 +169,28 @@ func return_is_the_host_str() -> String:
 		
 func set_up_the_board(current_game_state): #everything dealing with game state is relative
 	if Global.game_mode == 1:
-		pass
+		for i in range(1,14):
+			if i == 1:
+				row_nodes[i].get_node("CenterContainer/Sprite2D").texture = load("res://Graphics/bul_game/host_pieces_" + str(current_game_state[i][0]) + ".png")
+				continue
+			if i == 13:
+				row_nodes[i].get_node("CenterContainer/Sprite2D").texture = load("res://Graphics/bul_game/client_pieces_" + str(current_game_state[i][0]) + ".png")
+			else:
+				if current_game_state[i][0] >= 1:
+					if current_game_state[i][0] != 1:
+						row_nodes[i].get_node("Button").text = str(current_game_state[i][0])
+					else:
+						row_nodes[i].get_node("Button").text = ""
+					row_nodes[i].get_node("CenterContainer/Sprite2D").texture = load("res://Graphics/bul_game/" + return_white_or_black_mode_2(i) +"_row_1_" + return_my_or_opp_plr_host_or_client_str(current_game_state[i][1]) + ".png")
+				else:
+					row_nodes[i].get_node("Button").text = ""
+					row_nodes[i].get_node("CenterContainer/Sprite2D").texture = load("res://Graphics/bul_game/" + return_white_or_black_mode_2(i) + "_row_0.png")
+
+		for i in range(current_game_state["my_captured"]):
+			my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("opp") +  "_piece.png")
+
+		for i in range(current_game_state["opp_captured"]):
+			opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("my") +  "_piece.png")
 		
 	if Global.game_mode == 0:
 		for i in range(1,14):
@@ -266,17 +287,16 @@ func return_my_or_opp_plr_string(str) -> String:
 	return ""
 	
 func return_my_or_opp_plr_host_or_client_str(str) -> String:
-	if Global.game_mode == 0:
-		if multiplayer.is_server():
-			if str == "my":
-				return "host"
-			else:
-				return "client"
+	if multiplayer.is_server():
+		if str == "my":
+			return "host"
 		else:
-			if str == "my":
-				return "client"
-			else:
-				return "host"
+			return "client"
+	else:
+		if str == "my":
+			return "client"
+		else:
+			return "host"
 			
 	return ""
 			
@@ -1583,7 +1603,6 @@ func announce_cannot_move_bot(announce_no_legal_moves : bool, is_player_blocked 
 	else:
 		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = false
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
-		game_paused = false
 		
 func calculate_who_won_bot(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW

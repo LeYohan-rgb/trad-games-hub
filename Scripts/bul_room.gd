@@ -212,24 +212,24 @@ func reset_all_variables():
 	entire_screen.hide()
 	entire_screen.modulate.a = entire_screen_fade_out
 	can_throw_the_sticks = false
-	set_up_the_board({
-	1: [6, "my", true],
-	2: [0, "none", true],
-	3: [0, "none", true],
-	4: [0, "none", true],
-	5: [0, "none", true],
-	6: [0, "none", true],
-	7: [0, "none", true],
-	8: [0, "none", true],
-	9: [0, "none", true],
-	10: [0, "none", true],
-	11: [0, "none", true],
-	12: [0, "none", true],
-	13: [6, "opp", false],
+	game_state = {
+	1: [6, "my", true, ["my", "my", "my", "my", "my", "my"]],
+	2: [0, "none", true, []],
+	3: [0, "none", true, []],
+	4: [0, "none", true, []],
+	5: [0, "none", true, []],
+	6: [0, "none", true, []],
+	7: [0, "none", true, []],
+	8: [0, "none", true, []],
+	9: [0, "none", true, []],
+	10: [0, "none", true, []],
+	11: [0, "none", true, []],
+	12: [0, "none", true, []],
+	13: [6, "opp", false, ["opp", "opp", "opp", "opp", "opp", "opp"]],
 	"my_captured" : 0,
 	"opp_captured" : 0,
 	"game_turn" : 1
-})
+}
 	if not going_to_replay:
 		Global.players = ["", ""]
 		Global.players_game_modes = [0, 0]
@@ -722,19 +722,32 @@ func perform_move(previous_pos : int, movement_array : Array, player_who_moved :
 	go_to_next_turn()
 	
 func player_has_no_pieces_left(player_who_moved) -> bool:
+	var pieces_on_board : int = 0
 	if multiplayer.is_server():
-		if player_who_moved == "host":
-			if game_state["my_captured"] == 6: # if the host, check if THEY have all pieces
+		if player_who_moved == "host": # if the host, check if THEY have all pieces
+			for i in range(1,14):
+				if game_state[i][1] == "opp":
+					pieces_on_board += game_state[i][3].count("opp")
+			if pieces_on_board == 0:
 				return true
-		else:
-			if game_state["opp_captured"] == 6: # if the client, check if the host have all pieces
+		else:# if the client, check if the host have all pieces
+			for i in range(1,14):
+				if game_state[i][1] == "my":
+					pieces_on_board += game_state[i][3].count("my")
+			if pieces_on_board == 0:
 				return true
 	else:
 		if player_who_moved == "client":
-			if game_state["my_captured"] == 6: # if the host, check if THEY have all pieces
+			for i in range(1,14):
+				if game_state[i][1] == "opp":
+					pieces_on_board += game_state[i][3].count("opp")
+			if pieces_on_board == 0:
 				return true
 		else:
-			if game_state["opp_captured"] == 6: # if the client, check if the host have all pieces
+			for i in range(1,14):
+				if game_state[i][1] == "my":
+					pieces_on_board += game_state[i][3].count("my")
+			if pieces_on_board == 0:
 				return true
 	return false
 	
@@ -1072,7 +1085,6 @@ func illegal_move_message(ilegal_msg):
 	message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
 	game_paused = false
 		
-	
 	
 var game_state_2 : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, direction] true -> enemy base.
 	1: [6, "my", true],

@@ -816,7 +816,7 @@ func is_my_move_legal(my_row):
 	#PERFORM MOVE!
 	perform_move.rpc(my_row, target_index_movement, whose_turn_is_it_str())
 	
-func is_my_move_legal_checker(my_row, amount_turn) -> bool:
+func is_my_move_legal_checker(my_row, amount_turn, state = game_state) -> bool:
 	#you cant play on an empty row
 	if (game_state[my_row][0]) == 0:
 		return false
@@ -826,11 +826,11 @@ func is_my_move_legal_checker(my_row, amount_turn) -> bool:
 		return false
 		
 	#if a piece reaches their homebase, they dont ricochet.
-	var target_index_movement = return_target_index(my_row, game_state, amount_turn)
+	var target_index_movement = return_target_index(my_row, state, amount_turn)
 	
 	#cannot land on an occupied row by yourself
 	#if it landed on an occupied row, that is NOT the homebase, that is MY own
-	if (can_you_ocupy_the_row(my_row, target_index_movement[0]) and target_index_movement[0] != 1 and game_state[target_index_movement[0]][1] == "my"):
+	if (can_you_ocupy_the_row(my_row, target_index_movement[0]) and target_index_movement[0] != 1 and state[target_index_movement[0]][1] == "my"):
 		return false
 		
 	#PERFORM MOVE!
@@ -1672,13 +1672,47 @@ func bot_calculate_move():
 	perform_move_bot(chosen_row, target_index_movement, whose_turn_is_it_str())
 
 func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
+	if bot_or_plr == 1:
+		#10 P + 7 OWN + 3 (STACK)
+		var previous_game_state = simulated_game_state.duplicate()
+		var target_row_array = return_target_index(row_selected, previous_game_state, roll)
+		var new_target_row = target_row_array[0]
+		var new_target_dir = target_row_array[1]
+		var new_game_state = change_game_state_my_POV_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate()
+		
+		#FORMULA VARIABLES
+		var opp_pieces_captured = previous_game_state[new_target_row][3].count("opp") #P   counts the no of enemy pieces in the selected row before catching
+		var my_pieces_rescued = previous_game_state[new_target_row][3].count("my") #MY_PIECES counts the no of my pieces in the selected row before cattching
+		var stacked_moved_value = 0   #STACK       
+		
+		#set up stacked moved var
+		if previous_game_state[row_selected][3].count("opp") >= 1:
+			var enemy_pieces_carried
+			var my_pieces_carried
+			if new_target_row == 13: #if reach the hombease, consider the stack value before moving
+				enemy_pieces_carried = previous_game_state[row_selected][3].count("opp") #E
+				my_pieces_carried = previous_game_state[row_selected][3].count("my") #P
+			else: #if not reach homebase, consider the stack value after moving
+				enemy_pieces_carried = new_game_state[new_target_row][3].count("opp") #E
+				my_pieces_carried = new_game_state[new_target_row][3].count("my") #P
+			var distance_traveled = (12.0 - (new_target_row - 1)) / 12.0 #FORMULA ONLY FOR THE BOT!!
+			stacked_moved_value = ((2.0 * enemy_pieces_carried) + my_pieces_carried) * distance_traveled
+			
+		#WEIGHTS
+		var opp_pieces_captured_weight = 10.0
+		var my_pieces_rescued_weight = 7.0
+		var stacked_moved_value_weight = 3.0
+		var total_score = opp_pieces_captured_weight * opp_pieces_captured + my_pieces_rescued_weight * my_pieces_rescued + stacked_moved_value_weight * stacked_moved_value
+		
+		return total_score
+		
 	if bot_or_plr == 0: #0 is BOT
 		#10 P + 7 OWN + 3 (STACK)
 		var previous_game_state = simulated_game_state.duplicate()
 		var target_row_array = return_target_index_bot(row_selected, previous_game_state, roll)
 		var new_target_row = target_row_array[0]
 		var new_target_dir = target_row_array[1]
-		var new_game_state = change_game_state_opposite_POV_bot_simulate(row_selected, new_target_row, new_target_dir, previous_game_state)
+		var new_game_state = change_game_state_opposite_POV_bot_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate()
 		
 		#FORMULA VARIABLES
 		var opp_pieces_captured = previous_game_state[new_target_row][3].count("my") #P   counts the no of enemy pieces in the selected row before catching
@@ -1704,19 +1738,15 @@ func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 		var stacked_moved_value_weight = 3.0
 		var total_score = opp_pieces_captured_weight * opp_pieces_captured + my_pieces_rescued_weight * my_pieces_rescued + stacked_moved_value_weight * stacked_moved_value
 		
-		var enemy_responses = []
-		
-
-
-
-
-
-
-
-
-
-
-
+		var the_player_movable_rows = []
+		var the_player_legal_moves = []
+		for i in range(2, 14):
+			if new_game_state[i][1] == "my":
+				the_player_movable_rows.append(i)
+		for row in the_player_movable_rows:
+			for i in range(1, 6):
+				if is_my_move_legal_checker(row, i, new_game_state): #when this is LEGAL, then the array becomes false
+					the_player_legal_moves.append([evaluate_move(row, i, new_game_state, 1), i])
 
 func perform_move_bot(previous_pos : int, movement_array : Array, player_who_moved : String):
 	#THIS FUNCTION IS FOR MULTIPLAYER OK?
@@ -1893,6 +1923,48 @@ func change_game_state_opposite_POV_bot_simulate(previous_pos, new_row_moved, ne
 		new_game_state[new_row_moved][3].append_array(stacked_strings)
 		new_game_state[new_row_moved][0] += stack_amount
 		new_game_state[new_row_moved][1] = "opp"
+		new_game_state[new_row_moved][2] = new_dir
+		
+	return new_game_state
+	
+func change_game_state_my_POV_simulate(previous_pos, new_row_moved, new_dir, state) -> Dictionary:
+	var stack_amount = 0
+	var stacked_strings = []
+	var new_game_state = state.duplicate()
+	
+	if previous_pos == 1: #they just left the homebase
+		stacked_strings = ["my"]
+		stack_amount = 1
+		new_game_state[previous_pos][0] -= 1
+		new_game_state[previous_pos][1] = "my"
+		new_game_state[previous_pos][2] = true
+		new_game_state[previous_pos][3].pop_back()
+	else:
+		stacked_strings = new_game_state[previous_pos][3]
+		stack_amount = new_game_state[previous_pos][0]
+		new_game_state[previous_pos][0] = 0
+		new_game_state[previous_pos][1] = "none"
+		new_game_state[previous_pos][2] = true
+		new_game_state[previous_pos][3] = []
+		
+	if new_row_moved == 1: #the homebase stays the homebase even when empty
+		new_game_state[new_row_moved][0] += stacked_strings.count("my")
+		new_game_state[new_row_moved][1] = "my"
+		new_game_state[new_row_moved][2] = true
+		for i in range(stacked_strings.count("my")):
+			new_game_state[new_row_moved][3].append("my")
+		new_game_state["my_captured"] += stacked_strings.count("opp")
+		
+	elif new_game_state[new_row_moved][0] > 0: #they catched it
+		new_game_state[new_row_moved][1] = "my"
+		new_game_state[new_row_moved][3].append_array(stacked_strings)
+		new_game_state[new_row_moved][0] += stack_amount
+		new_game_state[new_row_moved][2] = false
+			
+	else: #simply landed on it
+		new_game_state[new_row_moved][3].append_array(stacked_strings)
+		new_game_state[new_row_moved][0] += stack_amount
+		new_game_state[new_row_moved][1] = "my"
 		new_game_state[new_row_moved][2] = new_dir
 		
 	return new_game_state

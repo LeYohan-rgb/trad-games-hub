@@ -474,6 +474,7 @@ func throw_sticks_animation(my_array, some_random_int):
 					my_landing_score.text = ""
 					message_lbl.text = "It's " + client_or_host_player_name_str("host") + "'s turn!"
 					can_throw_the_sticks = true
+					game_paused = false
 				else:
 					is_host_first_player = false
 					my_landing_score.text = ""
@@ -483,7 +484,6 @@ func throw_sticks_animation(my_array, some_random_int):
 					my_landing_score.text = ""
 					message_lbl.text = "It's the BOT's turn!"
 					bot_turn()
-				game_paused = false
 				game_started = true
 			else:
 				if thrown_first_sticks_amount[0] > thrown_first_sticks_amount[1]: #host goes first
@@ -506,7 +506,6 @@ func throw_sticks_animation(my_array, some_random_int):
 					my_landing_score.text = ""
 					message_lbl.text = "It's the BOT's turn!"
 					bot_turn()
-					game_paused = false
 					game_started = true
 			return
 			
@@ -1620,7 +1619,6 @@ func announce_cannot_move_bot(announce_no_legal_moves : bool, is_player_blocked 
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
 		bot_calculate_move()
 		
-		
 func calculate_who_won_bot(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW
 	if game_state["my_captured"] > game_state["opp_captured"]: #host won
@@ -1650,8 +1648,10 @@ func calculate_who_won_bot(losing_message : int):
 		end_the_game_and_end_screen(who_won)
 
 func bot_calculate_move():
+	var simulated_game_state = game_state.duplicate()
 	var movable_rows = []
 	var legal_moves_collection = []
+	var scores_legal_moves = []
 	var chosen_row : int = 0
 	for i in range(2, 14):
 		if game_state[i][1] == "opp":
@@ -1661,12 +1661,63 @@ func bot_calculate_move():
 		if is_my_move_legal_checker_bot(row, stick_amount_turn): #when this is LEGAL, then the array becomes false
 			legal_moves_collection.append(row)
 	
+	
+	for legal_move in legal_moves_collection:
+		scores_legal_moves.append(evaluate_move(legal_move, stick_amount_turn, simulated_game_state, 0))
+	
 	legal_moves_collection.shuffle()
 	chosen_row = legal_moves_collection[0]
 	await get_tree().create_timer(2.0).timeout
 	var target_index_movement = return_target_index_bot(chosen_row, game_state, stick_amount_turn)
 	perform_move_bot(chosen_row, target_index_movement, whose_turn_is_it_str())
-	
+
+func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
+	if bot_or_plr == 0: #0 is BOT
+		#10 P + 7 OWN + 3 (STACK)
+		var previous_game_state = simulated_game_state.duplicate()
+		var target_row_array = return_target_index_bot(row_selected, previous_game_state, roll)
+		var new_target_row = target_row_array[0]
+		var new_target_dir = target_row_array[1]
+		var new_game_state = change_game_state_opposite_POV_bot_simulate(row_selected, new_target_row, new_target_dir, previous_game_state)
+		
+		#FORMULA VARIABLES
+		var opp_pieces_captured = previous_game_state[new_target_row][3].count("my") #P   counts the no of enemy pieces in the selected row before catching
+		var my_pieces_rescued = previous_game_state[new_target_row][3].count("opp") #MY_PIECES counts the no of my pieces in the selected row before cattching
+		var stacked_moved_value = 0   #STACK       
+		
+		#set up stacked moved var
+		if previous_game_state[row_selected][3].count("my") >= 1:
+			var enemy_pieces_carried
+			var my_pieces_carried
+			if new_target_row == 13: #if reach the hombease, consider the stack value before moving
+				enemy_pieces_carried = previous_game_state[row_selected][3].count("my") #E
+				my_pieces_carried = previous_game_state[row_selected][3].count("opp") #P
+			else: #if not reach homebase, consider the stack value after moving
+				enemy_pieces_carried = new_game_state[new_target_row][3].count("my") #E
+				my_pieces_carried = new_game_state[new_target_row][3].count("opp") #P
+			var distance_traveled = (12.0 - (13.0 - new_target_row)) / 12.0 #FORMULA ONLY FOR THE BOT!!
+			stacked_moved_value = ((2.0 * enemy_pieces_carried) + my_pieces_carried) * distance_traveled
+			
+		#WEIGHTS
+		var opp_pieces_captured_weight = 10.0
+		var my_pieces_rescued_weight = 7.0
+		var stacked_moved_value_weight = 3.0
+		var total_score = opp_pieces_captured_weight * opp_pieces_captured + my_pieces_rescued_weight * my_pieces_rescued + stacked_moved_value_weight * stacked_moved_value
+		
+		var enemy_responses = []
+		
+
+
+
+
+
+
+
+
+
+
+
+
 func perform_move_bot(previous_pos : int, movement_array : Array, player_who_moved : String):
 	#THIS FUNCTION IS FOR MULTIPLAYER OK?
 	game_paused = true
@@ -1802,6 +1853,49 @@ func change_game_state_opposite_POV_bot(previous_pos, new_row_moved, new_dir):
 		game_state[new_row_moved][0] += stack_amount
 		game_state[new_row_moved][1] = "opp"
 		game_state[new_row_moved][2] = new_dir
+		
+func change_game_state_opposite_POV_bot_simulate(previous_pos, new_row_moved, new_dir, previous_game_state) -> Dictionary:
+	var new_game_state = previous_game_state.duplicate()
+	var stack_amount = 0
+	var stacked_strings = []
+	
+	if previous_pos == 13: #they just left the homebase
+		stacked_strings = ["opp"]
+		stack_amount = 1
+		new_game_state[previous_pos][0] -= 1
+		new_game_state[previous_pos][1] = "opp"
+		new_game_state[previous_pos][2] = false
+		new_game_state[previous_pos][3].pop_back()
+	else:
+		stacked_strings = new_game_state[previous_pos][3]
+		stack_amount = new_game_state[previous_pos][0]
+		new_game_state[previous_pos][0] = 0
+		new_game_state[previous_pos][1] = "none"
+		new_game_state[previous_pos][2] = true
+		new_game_state[previous_pos][3] = []
+		
+
+	if new_row_moved == 13: #the homebase stays the homebase even when empty
+		new_game_state[new_row_moved][0] += stacked_strings.count("opp")
+		new_game_state[new_row_moved][1] = "opp"
+		new_game_state[new_row_moved][2] = false
+		for i in range(stacked_strings.count("opp")):
+			new_game_state[new_row_moved][3].append("opp")
+		new_game_state["opp_captured"] += stacked_strings.count("my")
+		
+	elif new_game_state[new_row_moved][0] > 0: #they catched it
+		new_game_state[new_row_moved][1] = "opp"
+		new_game_state[new_row_moved][3].append_array(stacked_strings)
+		new_game_state[new_row_moved][0] += stack_amount
+		new_game_state[new_row_moved][2] = true
+			
+	else: #simply landed on it
+		new_game_state[new_row_moved][3].append_array(stacked_strings)
+		new_game_state[new_row_moved][0] += stack_amount
+		new_game_state[new_row_moved][1] = "opp"
+		new_game_state[new_row_moved][2] = new_dir
+		
+	return new_game_state
 		
 func player_has_no_pieces_left_bot(player_who_moved) -> bool:
 	var pieces_on_board : int = 0

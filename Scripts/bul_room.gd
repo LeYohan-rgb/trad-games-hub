@@ -187,10 +187,17 @@ func set_up_the_board(current_game_state): #everything dealing with game state i
 					row_nodes[i].get_node("CenterContainer/Sprite2D").texture = load("res://Graphics/bul_game/" + return_white_or_black_mode_2(i) + "_row_0.png")
 
 		for i in range(current_game_state["my_captured"]):
-			my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("opp") +  "_piece.png")
+			my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/client_piece.png")
+			
+		if current_game_state["my_captured"] == 0:
+			for i in range(6):
+				my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/none_piece.png")
+		if current_game_state["opp_captured"] == 0:
+			for i in range(6):
+				opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/none_piece.png")
 
 		for i in range(current_game_state["opp_captured"]):
-			opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("my") +  "_piece.png")
+			opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/host_piece.png")
 		
 	if Global.game_mode == 0:
 		for i in range(1,14):
@@ -212,6 +219,13 @@ func set_up_the_board(current_game_state): #everything dealing with game state i
 		
 		for i in range(current_game_state["my_captured"]):
 			my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("opp") +  "_piece.png")
+			
+		if current_game_state["my_captured"] == 0:
+			for i in range(6):
+				my_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/none_piece.png")
+		if current_game_state["opp_captured"] == 0:
+			for i in range(6):
+				opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/none_piece.png")
 
 		for i in range(current_game_state["opp_captured"]):
 			opp_captured_pieces[i + 1].icon = load("res://Graphics/bul_game/" + return_my_or_opp_plr_host_or_client_str("my") +  "_piece.png")
@@ -1647,13 +1661,11 @@ func bot_calculate_move():
 		if is_my_move_legal_checker_bot(row, stick_amount_turn): #when this is LEGAL, then the array becomes false
 			legal_moves_collection.append(row)
 	
-	print(legal_moves_collection)
-	
 	legal_moves_collection.shuffle()
 	chosen_row = legal_moves_collection[0]
 	await get_tree().create_timer(2.0).timeout
 	var target_index_movement = return_target_index_bot(chosen_row, game_state, stick_amount_turn)
-	perform_move(chosen_row, target_index_movement, whose_turn_is_it_str())
+	perform_move_bot(chosen_row, target_index_movement, whose_turn_is_it_str())
 	
 func perform_move_bot(previous_pos : int, movement_array : Array, player_who_moved : String):
 	#THIS FUNCTION IS FOR MULTIPLAYER OK?
@@ -1666,7 +1678,7 @@ func perform_move_bot(previous_pos : int, movement_array : Array, player_who_mov
 	#[false, 0, 0]
 	
 	#HIGHLIGHT THE ROW
-	modulate_row(movement_array[0], player_who_moved, previous_pos, movement_array)
+	modulate_row_bot(movement_array[0], player_who_moved, previous_pos, movement_array)
 	
 	#UPDATE_THE_GAME_STATE
 	await update_game_state_bot(previous_pos, movement_array, player_who_moved)
@@ -1789,7 +1801,7 @@ func change_game_state_opposite_POV_bot(previous_pos, new_row_moved, new_dir):
 		game_state[new_row_moved][3].append_array(stacked_strings)
 		game_state[new_row_moved][0] += stack_amount
 		game_state[new_row_moved][1] = "opp"
-		game_state[new_row_moved][2] = not new_dir
+		game_state[new_row_moved][2] = new_dir
 		
 func player_has_no_pieces_left_bot(player_who_moved) -> bool:
 	var pieces_on_board : int = 0
@@ -1801,3 +1813,11 @@ func player_has_no_pieces_left_bot(player_who_moved) -> bool:
 		return true
 
 	return false
+	
+func modulate_row_bot(row, player_who_moved, previous_pos, movement_array):
+
+	if game_state[row][1] == "my":
+		row_nodes[row].get_node("CenterContainer/Sprite2D").modulate = capture_modulate_color
+		return
+		
+	row_nodes[row].get_node("CenterContainer/Sprite2D").modulate = client_modulate_color

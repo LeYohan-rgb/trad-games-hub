@@ -12,7 +12,8 @@
 			"title": "Todo",
 			"tasks": [
 				"fc1a6889-69a1-4536-b006-ebd5237a6707",
-				"c3c81033-fbfa-4e46-93c4-76522858303e"
+				"c3c81033-fbfa-4e46-93c4-76522858303e",
+				"f925ab2a-e2d7-47c6-b10b-1214f8d2ddbc"
 			]
 		},
 		{
@@ -134,6 +135,13 @@
 		{
 			"uuid": "c3c81033-fbfa-4e46-93c4-76522858303e",
 			"title": "player movement logic in bot mode",
+			"description": "",
+			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
+			"steps": []
+		},
+		{
+			"uuid": "f925ab2a-e2d7-47c6-b10b-1214f8d2ddbc",
+			"title": "when the bot moves, they do -9 down and 6 up",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

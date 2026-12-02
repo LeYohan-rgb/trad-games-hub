@@ -692,7 +692,7 @@ func calculate_who_won(losing_message : int):
 	
 	if who_won == 0:
 		if losing_message == 1:
-			message_lbl.text = client_or_host_player_name_str("host") + " has imprisoned all of " + client_or_host_player_name_str("client") + "'s pieces!"
+			message_lbl.text = client_or_host_player_name_str("host") + " has imprisoned all of " + client_or_host_player_name_str("client", false) + "'s pieces!"
 		else:
 			message_lbl.text = client_or_host_player_name_str("host") + " has the highest number of pieces imprisoned!"
 		await get_tree().create_timer(2.0).timeout
@@ -1750,7 +1750,7 @@ func did_you_make_a_loop_bot(previous_pos : int, movement_array : Array, player_
 	var new_row : int = movement_array[0]
 	var return_arr : Array = [false, 0, 0] #changed_dir?, movement up, movement down
 	if game_state[previous_pos][2] != new_dir:
-		return_arr[1] = 12 - previous_pos
+		return_arr[1] = previous_pos - 2
 		return_arr[2] = moves_taken - return_arr[1]
 	return return_arr
 	

@@ -11,32 +11,26 @@
 			"uuid": "abc8d45e-d374-4e2e-97aa-e6b62cc4571a",
 			"title": "Todo",
 			"tasks": [
-				"fc1a6889-69a1-4536-b006-ebd5237a6707",
-				"c3c81033-fbfa-4e46-93c4-76522858303e",
-				"f925ab2a-e2d7-47c6-b10b-1214f8d2ddbc"
+				"fc1a6889-69a1-4536-b006-ebd5237a6707"
 			]
 		},
 		{
 			"uuid": "01adc647-5641-4e87-9b61-1a3854cf34cd",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"c3c81033-fbfa-4e46-93c4-76522858303e"
+			]
 		},
 		{
 			"uuid": "ae2936bf-3937-4acc-9c3b-d0d8edb0cac2",
 			"title": "Done",
 			"tasks": [
-				"7e0a2e50-bf7e-4955-a516-2f6f67709d3e",
-				"5faf8530-7de8-4fca-911d-0c787540ebf1",
-				"01d2282c-4ff8-4b42-9f8a-0b14168fae05",
-				"f55b10a3-1c52-42f6-87a8-8062a5d88ca2",
-				"9c304b3b-c1f6-47f6-859b-ed83feec08a7",
-				"d2e2b567-e4e5-4c1d-bdde-ae596586cee8",
-				"28429b7c-ac77-495d-9579-31b84809205a",
 				"d8683efa-39b8-41e3-b397-37f9c01bf5aa",
 				"068b470b-dec5-43b1-b997-7964a7e3316b",
 				"3aba1409-c139-4780-845a-1ad3c58693c4",
 				"dbba6dac-bdf9-4c50-ad26-e3fef3e5b950",
-				"c7d0e971-3b65-4ba0-84eb-8a825cfbcae7"
+				"c7d0e971-3b65-4ba0-84eb-8a825cfbcae7",
+				"f925ab2a-e2d7-47c6-b10b-1214f8d2ddbc"
 			]
 		}
 	],
@@ -44,34 +38,6 @@
 		{
 			"uuid": "068b470b-dec5-43b1-b997-7964a7e3316b",
 			"title": "Check if plr has valid moves after throwing sticks",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "7e0a2e50-bf7e-4955-a516-2f6f67709d3e",
-			"title": "Fix the direction issue",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "5faf8530-7de8-4fca-911d-0c787540ebf1",
-			"title": "fix tipo : you cannot have more than piece",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "f55b10a3-1c52-42f6-87a8-8062a5d88ca2",
-			"title": "captured stacks are still broken",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "01d2282c-4ff8-4b42-9f8a-0b14168fae05",
-			"title": "when the user quits the game in bot, they dont quit",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []
@@ -85,21 +51,7 @@
 		},
 		{
 			"uuid": "d2e2b567-e4e5-4c1d-bdde-ae596586cee8",
-			"title": "\"imprisoned 0 rows\"",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "9c304b3b-c1f6-47f6-859b-ed83feec08a7",
-			"title": "-5 rows up and 8 rows down!!",
-			"description": "",
-			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
-			"steps": []
-		},
-		{
-			"uuid": "28429b7c-ac77-495d-9579-31b84809205a",
-			"title": "captured 0 pieces",
+			"title": "\"imprisoned 0 ros\"",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

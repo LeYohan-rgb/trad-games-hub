@@ -883,7 +883,6 @@ func perform_move(previous_pos : int, movement_array : Array, player_who_moved :
 			message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " moved " + str(movement_array[2]) + " " + return_plural_rows(movement_array[2]) + " " + new_direction + "!"
 	
 	await get_tree().create_timer(2.0).timeout
-	prints(game_state, "is host?", multiplayer.is_server())
 	
 	reset_modulate_rows()
 	
@@ -1105,6 +1104,7 @@ func go_to_next_turn() -> void:
 			bot_turn()
 			
 		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str(), false) + "'s turn!"
+	
 		
 		#reset throwing marks 
 		opp_landing_score.text = ""
@@ -1647,8 +1647,19 @@ func calculate_who_won_bot(losing_message : int):
 		await get_tree().create_timer(2.0).timeout
 		end_the_game_and_end_screen(who_won)
 
+func chose_ideal_move(score_moves_array) -> int:
+	var highest_index = 0
+	var highest_value = -INF
+	
+	for subarray in score_moves_array:
+		if subarray[0] > highest_value:
+			highest_value = subarray[0]
+			highest_index = subarray[1]
+			
+	return highest_index
+	
 func bot_calculate_move():
-	var simulated_game_state = game_state.duplicate()
+	var simulated_game_state = game_state.duplicate(true)
 	var movable_rows = []
 	var legal_moves_collection = []
 	var scores_legal_moves = []
@@ -1661,12 +1672,16 @@ func bot_calculate_move():
 		if is_my_move_legal_checker_bot(row, stick_amount_turn): #when this is LEGAL, then the array becomes false
 			legal_moves_collection.append(row)
 	
-	
+	#BUG
 	for legal_move in legal_moves_collection:
 		scores_legal_moves.append([evaluate_move(legal_move, stick_amount_turn, simulated_game_state, 0), legal_move])
+	#BUG
 	
-	legal_moves_collection.shuffle()
-	chosen_row = legal_moves_collection[0]
+	scores_legal_moves.shuffle()
+	chosen_row = chose_ideal_move(scores_legal_moves)
+	
+	prints("SCORE LEGAL MOVES", scores_legal_moves, "CHOSEN ROW", chosen_row)
+	
 	await get_tree().create_timer(2.0).timeout
 	var target_index_movement = return_target_index_bot(chosen_row, game_state, stick_amount_turn)
 	perform_move_bot(chosen_row, target_index_movement, whose_turn_is_it_str())
@@ -1674,11 +1689,11 @@ func bot_calculate_move():
 func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 	if bot_or_plr == 1:
 		#10 P + 7 OWN + 3 (STACK)
-		var previous_game_state = simulated_game_state.duplicate()
+		var previous_game_state = simulated_game_state.duplicate(true)
 		var target_row_array = return_target_index(row_selected, previous_game_state, roll)
 		var new_target_row = target_row_array[0]
 		var new_target_dir = target_row_array[1]
-		var new_game_state = change_game_state_my_POV_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate()
+		var new_game_state = change_game_state_my_POV_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate(true)
 		
 		#FORMULA VARIABLES
 		var opp_pieces_captured = previous_game_state[new_target_row][3].count("opp") #P   counts the no of enemy pieces in the selected row before catching
@@ -1712,11 +1727,13 @@ func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 		
 	if bot_or_plr == 0: #0 is BOT
 		#10 P + 7 OWN + 3 (STACK)
-		var previous_game_state = simulated_game_state.duplicate()
+		var previous_game_state = simulated_game_state.duplicate(true)
 		var target_row_array = return_target_index_bot(row_selected, previous_game_state, roll)
 		var new_target_row = target_row_array[0]
 		var new_target_dir = target_row_array[1]
-		var new_game_state = change_game_state_opposite_POV_bot_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate()
+		#BUG
+		var new_game_state = change_game_state_opposite_POV_bot_simulate(row_selected, new_target_row, new_target_dir, previous_game_state).duplicate(true)
+		#BUG
 		
 		#FORMULA VARIABLES
 		var opp_pieces_captured = previous_game_state[new_target_row][3].count("my") #P   counts the no of enemy pieces in the selected row before catching
@@ -1816,10 +1833,9 @@ func perform_move_bot(previous_pos : int, movement_array : Array, player_who_mov
 	var returned_to_homebase_with_pieces = did_you_returned_to_homebase_with_pieces_bot(previous_pos, movement_array[0], player_who_moved)
 	var made_a_loop = did_you_make_a_loop_bot(previous_pos, movement_array, player_who_moved)
 	#[false, 0, 0]
-	
 	#HIGHLIGHT THE ROW
 	modulate_row_bot(movement_array[0], player_who_moved, previous_pos, movement_array)
-	
+
 	#UPDATE_THE_GAME_STATE
 	await update_game_state_bot(previous_pos, movement_array, player_who_moved)
 	set_up_the_board(game_state)
@@ -1852,6 +1868,7 @@ func perform_move_bot(previous_pos : int, movement_array : Array, player_who_mov
 	if player_has_no_pieces_left_bot(player_who_moved):
 		calculate_who_won_bot(1)
 		return
+		
 	
 	#GO TO NEXT TURN
 	go_to_next_turn()
@@ -1944,7 +1961,7 @@ func change_game_state_opposite_POV_bot(previous_pos, new_row_moved, new_dir):
 		game_state[new_row_moved][2] = new_dir
 		
 func change_game_state_opposite_POV_bot_simulate(previous_pos, new_row_moved, new_dir, previous_game_state) -> Dictionary:
-	var new_game_state = previous_game_state.duplicate()
+	var new_game_state = previous_game_state.duplicate(true)
 	var stack_amount = 0
 	var stacked_strings = []
 	
@@ -1989,7 +2006,7 @@ func change_game_state_opposite_POV_bot_simulate(previous_pos, new_row_moved, ne
 func change_game_state_my_POV_simulate(previous_pos, new_row_moved, new_dir, state) -> Dictionary:
 	var stack_amount = 0
 	var stacked_strings = []
-	var new_game_state = state.duplicate()
+	var new_game_state = state.duplicate(true)
 	
 	if previous_pos == 1: #they just left the homebase
 		stacked_strings = ["my"]

@@ -72,6 +72,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=611798401]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.25
@@ -191,6 +192,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=107380201]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -301,7 +303,6 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.75, 0.75)
 
 [node name="desc_box" type="VBoxContainer" parent="." unique_id=1092798658]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -355,17 +356,16 @@ grow_vertical = 2
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Adjiboto (\"pebble boat\") is a mancala-style game played by the Saramaccans, a tribe of Bush-Negroes formed by escaped slaves, who live in the upper Saramacca river in Surinam. The game was first observed in the early twentieth century in Beidotti village, and it resembles mancala games known in Benin, West Africa.
+text = "It is played on a track with 13 rows. The two sides have a homebase at either end of the track. Each player counts with 6 pieces of their own color placed in their respective home bases. Four sticks are used as dice with one surface painted. The score is counted by the number of sticks facing up, with 4 sticks facing down being equal to 5.
 
-The game is used to entertain the dead during the ten-day period preceding burial in the kre wosu, or house of mourning. The play is only carried out during the daylight hours because in the night the yorkas, or ghosts of the dead, would come and eventually carry away spritis.
+RULES:
+-At the beginning, each player throws the sticks, and the higher scorer throws again to begin the game (in the case of a tie, the first player is chosen randomly); the players then throw alternately.
 
-The boards are only carved by old widowed men. They are made in two shapes, those having straight tops, and those in which the tops are curved. A village should have both types, so that if a person was fond of one kind of board dies, the people can play for a time on the other and there will be a lessened danger of his ghost coming to play with them. Although the Bush-Negroes are fine wood-carvers, the Saramacca boards are of the roughest. This is because of the sacred character of the game which is not one which can be hurried in playing. It must entail some effort and even pain to bring it to perfection.
+At the player's throw, they move one of their pieces the indicated number of spaces. They must not move a piece onto a space already occupied by one of their own pieces.
 
-REFERENCE FOR THE GAME RULES:
-90. Adjiboto, an African Game of the Bush-Negroes of Dutch Guiana (Melville J. Herskovits)
+A player may move a piece forwards onto a space occupied by an enemy piece; the latter is taken prisoner and is then moved backwards towards the player's home base.
 
-REFERENCE FOR THE GAME HISTORY:
-https://mancala.fandom.com/wiki/Adji-boto"
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2

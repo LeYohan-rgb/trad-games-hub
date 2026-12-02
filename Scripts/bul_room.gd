@@ -867,14 +867,14 @@ func perform_move(previous_pos : int, movement_array : Array, player_who_moved :
 	
 	#captured
 	if did_you_captured[0]:
-		message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " captured " + str(did_you_captured[1]) + " " + return_plural_pieces(did_you_captured[1]) + " from " + client_or_host_player_name_str(return_opposite_host_or_client_str(whose_turn_is_it_str())) + "!"
+		message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " captured " + str(did_you_captured[1]) + " " + return_plural_pieces(did_you_captured[1]) + " from " + client_or_host_player_name_str(return_opposite_host_or_client_str(whose_turn_is_it_str()), false) + "!"
 	
 	#returned to homebase
 	elif returned_to_homebase_with_pieces[0]:
 		if returned_to_homebase_with_pieces[1] > 0: #returned and captured
 			message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " imprisoned " + str(current_opponent_pieces_holding) + " " + return_plural_pieces(current_opponent_pieces_holding) + "!"
 		else: #didnt capture
-			message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " returned a piece to their homebase."
+			message_lbl.text = client_or_host_player_name_str(whose_turn_is_it_str()) + " returned a piece to their home base."
 			
 	else:
 		if made_a_loop and made_a_loop[1] != 0:
@@ -1851,7 +1851,7 @@ func perform_move_bot(previous_pos : int, movement_array : Array, player_who_mov
 		if returned_to_homebase_with_pieces[1] > 0: #returned and captured
 			message_lbl.text = "The BOT imprisoned " + str(current_opponent_pieces_holding) + " " + return_plural_pieces(current_opponent_pieces_holding) + "!"
 		else: #didnt capture
-			message_lbl.text = "The BOT returned a piece to their homebase."
+			message_lbl.text = "The BOT returned a piece to their home base."
 			
 	else:
 		if made_a_loop and made_a_loop[1] != 0:

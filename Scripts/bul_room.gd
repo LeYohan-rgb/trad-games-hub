@@ -818,11 +818,11 @@ func is_my_move_legal(my_row):
 	
 func is_my_move_legal_checker(my_row, amount_turn, state = game_state) -> bool:
 	#you cant play on an empty row
-	if (game_state[my_row][0]) == 0:
+	if (state[my_row][0]) == 0:
 		return false
 		
 	#you cant play an enemy row
-	if (game_state[my_row][1] == "opp"):
+	if (state[my_row][1] == "opp"):
 		return false
 		
 	#if a piece reaches their homebase, they dont ricochet.
@@ -830,14 +830,14 @@ func is_my_move_legal_checker(my_row, amount_turn, state = game_state) -> bool:
 	
 	#cannot land on an occupied row by yourself
 	#if it landed on an occupied row, that is NOT the homebase, that is MY own
-	if (can_you_ocupy_the_row(my_row, target_index_movement[0]) and target_index_movement[0] != 1 and state[target_index_movement[0]][1] == "my"):
+	if (can_you_ocupy_the_row(my_row, target_index_movement[0], state) and target_index_movement[0] != 1 and state[target_index_movement[0]][1] == "my"):
 		return false
 		
 	#PERFORM MOVE!
 	return true
 	
-func can_you_ocupy_the_row(my_row, landed_row) -> bool:
-	if game_state[landed_row][0] > 0:
+func can_you_ocupy_the_row(my_row, landed_row, state = game_state) -> bool:
+	if state[landed_row][0] > 0:
 		if my_row == landed_row: #if its landing on the same one
 			return false #this is NOT illegal
 		else:
@@ -1663,7 +1663,7 @@ func bot_calculate_move():
 	
 	
 	for legal_move in legal_moves_collection:
-		scores_legal_moves.append(evaluate_move(legal_move, stick_amount_turn, simulated_game_state, 0))
+		scores_legal_moves.append([evaluate_move(legal_move, stick_amount_turn, simulated_game_state, 0), legal_move])
 	
 	legal_moves_collection.shuffle()
 	chosen_row = legal_moves_collection[0]
@@ -1682,14 +1682,18 @@ func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 		
 		#FORMULA VARIABLES
 		var opp_pieces_captured = previous_game_state[new_target_row][3].count("opp") #P   counts the no of enemy pieces in the selected row before catching
-		var my_pieces_rescued = previous_game_state[new_target_row][3].count("my") #MY_PIECES counts the no of my pieces in the selected row before cattching
+		var my_pieces_rescued
+		if new_target_row == 1:
+			my_pieces_rescued = 0 #MY_PIECES counts the no of my pieces in the selected row before cattching
+		else:
+			my_pieces_rescued = previous_game_state[new_target_row][3].count("my")
 		var stacked_moved_value = 0   #STACK       
 		
 		#set up stacked moved var
 		if previous_game_state[row_selected][3].count("opp") >= 1:
 			var enemy_pieces_carried
 			var my_pieces_carried
-			if new_target_row == 13: #if reach the hombease, consider the stack value before moving
+			if new_target_row == 1: #if reach the hombease, consider the stack value before moving
 				enemy_pieces_carried = previous_game_state[row_selected][3].count("opp") #E
 				my_pieces_carried = previous_game_state[row_selected][3].count("my") #P
 			else: #if not reach homebase, consider the stack value after moving
@@ -1716,7 +1720,11 @@ func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 		
 		#FORMULA VARIABLES
 		var opp_pieces_captured = previous_game_state[new_target_row][3].count("my") #P   counts the no of enemy pieces in the selected row before catching
-		var my_pieces_rescued = previous_game_state[new_target_row][3].count("opp") #MY_PIECES counts the no of my pieces in the selected row before cattching
+		var my_pieces_rescued
+		if new_target_row == 13:
+			my_pieces_rescued = 0 #MY_PIECES counts the no of my pieces in the selected row before cattching
+		else:
+			my_pieces_rescued = previous_game_state[new_target_row][3].count("opp")
 		var stacked_moved_value = 0   #STACK       
 		
 		#set up stacked moved var
@@ -1739,14 +1747,65 @@ func evaluate_move(row_selected, roll, simulated_game_state, bot_or_plr):
 		var total_score = opp_pieces_captured_weight * opp_pieces_captured + my_pieces_rescued_weight * my_pieces_rescued + stacked_moved_value_weight * stacked_moved_value
 		
 		var the_player_movable_rows = []
-		var the_player_legal_moves = []
+		var the_player_legal_moves_1 = []
+		var the_player_legal_moves_2 = []
+		var the_player_legal_moves_3 = []
+		var the_player_legal_moves_4 = []
+		var the_player_legal_moves_5 = []
+		var players_best_choice_1 = 0.0
+		var players_best_choice_2 = 0.0
+		var players_best_choice_3 = 0.0
+		var players_best_choice_4 = 0.0
+		var players_best_choice_5 = 0.0
+		
 		for i in range(2, 14):
 			if new_game_state[i][1] == "my":
 				the_player_movable_rows.append(i)
 		for row in the_player_movable_rows:
 			for i in range(1, 6):
 				if is_my_move_legal_checker(row, i, new_game_state): #when this is LEGAL, then the array becomes false
-					the_player_legal_moves.append([evaluate_move(row, i, new_game_state, 1), i])
+					if i == 1:
+						the_player_legal_moves_1.append(evaluate_move(row, i, new_game_state, 1))
+					if i == 2:
+						the_player_legal_moves_1.append(evaluate_move(row, i, new_game_state, 1))
+					if i == 3:
+						the_player_legal_moves_1.append(evaluate_move(row, i, new_game_state, 1))
+					if i == 4:
+						the_player_legal_moves_1.append(evaluate_move(row, i, new_game_state, 1))
+					if i == 5:
+						the_player_legal_moves_1.append(evaluate_move(row, i, new_game_state, 1))
+					
+		the_player_legal_moves_1.shuffle()
+		the_player_legal_moves_2.shuffle()
+		the_player_legal_moves_3.shuffle()
+		the_player_legal_moves_4.shuffle()
+		the_player_legal_moves_5.shuffle()
+		the_player_legal_moves_1.sort_custom(func(a, b): return a > b)
+		the_player_legal_moves_2.sort_custom(func(a, b): return a > b)
+		the_player_legal_moves_3.sort_custom(func(a, b): return a > b)
+		the_player_legal_moves_4.sort_custom(func(a, b): return a > b)
+		the_player_legal_moves_5.sort_custom(func(a, b): return a > b)
+		if the_player_legal_moves_1.size() >= 1:
+			players_best_choice_1 = the_player_legal_moves_1[0]
+		if the_player_legal_moves_2.size() >= 1:
+			players_best_choice_2 = the_player_legal_moves_2[0]
+		if the_player_legal_moves_3.size() >= 1:
+			players_best_choice_3 = the_player_legal_moves_3[0]
+		if the_player_legal_moves_4.size() >= 1:
+			players_best_choice_4 = the_player_legal_moves_4[0]
+		if the_player_legal_moves_5.size() >= 1:
+			players_best_choice_5 = the_player_legal_moves_5[0]
+			
+		var weight_throw_1 = 0.25
+		var weight_throw_2 = 0.375
+		var weight_throw_3 = 0.25
+		var weight_throw_4 = 0.0625
+		var weight_throw_5 = 0.0625
+			
+		var player_total_score
+		player_total_score = players_best_choice_1 * weight_throw_1 + players_best_choice_2 * weight_throw_2 + players_best_choice_3 * weight_throw_3 + players_best_choice_4 * weight_throw_4 + players_best_choice_5 * weight_throw_5
+		
+		return total_score - player_total_score
 
 func perform_move_bot(previous_pos : int, movement_array : Array, player_who_moved : String):
 	#THIS FUNCTION IS FOR MULTIPLAYER OK?

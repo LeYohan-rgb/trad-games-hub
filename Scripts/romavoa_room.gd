@@ -1,11 +1,153 @@
 extends VBoxContainer
 
+@onready var my_plr_lbl = $my_player_panel/HBoxContainer/my_plr_lbl
+@onready var opp_plr_lbl = $opp_player_panel/HBoxContainer/opp_plr_lbl
+@onready var message_lbl = $message_container/message_panel/message_label
+
+var replay_agreement : Array = [false, false]
+var plr_disconnected_index : int = 0
+var opp_player_disconnected : bool = false
+var game_paused : bool = false
+
+var game_state : Dictionary = {
+	1: 0,
+	2: 0,
+	3: 0,
+	4: 0,
+	5: 0,
+	6: 0,
+	7: 0,
+	8: 0,
+	9: 0,
+	10: 0,
+	11: 0,
+	12: 0,
+	13: 0,
+	14: 0,
+	15: 0,
+	16: 0,
+	17: 0,
+	18: 0,
+	19: 0,
+	20: 0,
+	21: 0,
+	22: 0,
+	23: 0,
+	24: 0,
+	25: 0,
+	26: 0,
+	27: 0,
+	28: 0,
+	29: 0,
+	30: 0,
+	31: 0,
+	32: 0,
+	33: 0,
+	34: 0,
+	35: 0,
+	36: 0,
+	37: 0,
+	38: 0,
+	39: 0,
+	40: 0,
+	41: 0,
+	42: 0,
+	43: 0,
+	44: 0,
+	45: 0,
+	46: 0,
+	47: 0,
+	48: 0,
+	49: 0,
+	50: 0,
+}
+
+var holes_nodes : Dictionary = {
+	1: 0,
+	2: 0,
+	3: 0,
+	4: 0,
+	5: 0,
+	6: 0,
+	7: 0,
+	8: 0,
+	9: 0,
+	10: 0,
+	11: 0,
+	12: 0,
+	13: 0,
+	14: 0,
+	15: 0,
+	16: 0,
+	17: 0,
+	18: 0,
+	19: 0,
+	20: 0,
+	21: 0,
+	22: 0,
+	23: 0,
+	24: 0,
+	25: 0,
+	26: 0,
+	27: 0,
+	28: 0,
+	29: 0,
+	30: 0,
+	31: 0,
+	32: 0,
+	33: 0,
+	34: 0,
+	35: 0,
+	36: 0,
+	37: 0,
+	38: 0,
+	39: 0,
+	40: 0,
+	41: 0,
+	42: 0,
+	43: 0,
+	44: 0,
+	45: 0,
+	46: 0,
+	47: 0,
+	48: 0,
+	49: 0,
+	50: 0,
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	set_up()
+	
+	if Global.game_mode == 0:
+		multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+		multiplayer.server_disconnected.connect(_on_server_disconnected)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	pass
+
+func reset_all_variables() -> void:
+	replay_agreement = [false, false]
+	opp_player_disconnected = false
+	plr_disconnected_index = 0
+	game_paused = false
+	
+	
+func _on_peer_disconnected(id : int) -> void:
+	replay_agreement[1] = false
+	plr_disconnected_index = 1
+	opp_player_disconnected = true
+
+func _on_server_disconnected() -> void:
+	replay_agreement[0] = false
+	plr_disconnected_index = 0
+	opp_player_disconnected = true
+	
+func set_up():
+	game_paused = true
+	set_up_the_board(game_state)
+	
+func set_up_the_board(game_state) -> void:
 	pass

@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://d4c4sulikua5g"]
 
 [ext_resource type="Script" uid="uid://ba8vltm0ky5i7" path="res://Scripts/romavoa_room.gd" id="1_x0kv2"]
+[ext_resource type="Texture2D" uid="uid://cdg77u88vytm1" path="res://Graphics/romavoa_game/star_dice.png" id="2_66yu2"]
+[ext_resource type="Texture2D" uid="uid://b7imngctapvc7" path="res://Graphics/romavoa_game/ring_dice.png" id="3_sjo6q"]
+[ext_resource type="Texture2D" uid="uid://batjbsoeyli36" path="res://Graphics/romavoa_game/x_dice.png" id="4_isin8"]
+[ext_resource type="Texture2D" uid="uid://be65xnk51hiu1" path="res://Graphics/romavoa_game/arrow_dice.png" id="5_ldwyn"]
+[ext_resource type="Script" uid="uid://dxuvlwbixmwjx" path="res://Scripts/romavoa_board_container.gd" id="6_isin8"]
+[ext_resource type="Texture2D" uid="uid://dpf775lvr7gm8" path="res://Graphics/romavoa_game/emtpy_hole.png" id="6_sjo6q"]
+[ext_resource type="Texture2D" uid="uid://b24hfkyapdjde" path="res://Graphics/romavoa_game/host_piece.png" id="7_8po8p"]
+[ext_resource type="Texture2D" uid="uid://b3wcvs800ff8e" path="res://Graphics/romavoa_game/client_piece.png" id="8_ldwyn"]
+[ext_resource type="Texture2D" uid="uid://ud8p3ts34nga" path="res://Graphics/general_icons/pause_icon.png" id="10_yslcy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owxsc"]
 
 [node name="romavoa_room" type="VBoxContainer" unique_id=888098455]
 anchors_preset = 15
@@ -10,22 +21,60 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_x0kv2")
 
-[node name="Panel" type="Panel" parent="." unique_id=1204735687]
+[node name="opp_player_panel" type="Panel" parent="." unique_id=1204735687]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
+
+[node name="turn_panel" type="Panel" parent="opp_player_panel" unique_id=1001552444]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 131.0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Label" type="Label" parent="opp_player_panel/turn_panel" unique_id=77308230]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 114.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "TURN 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="opp_plr_lbl" type="Label" parent="opp_player_panel" unique_id=302828014]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "PLAYER 2"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="Control2" type="Control" parent="Control" unique_id=1655489937]
+[node name="dice_control" type="Control" parent="Control" unique_id=1655489937]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/Control2" unique_id=398880819]
+[node name="dice_container" type="HBoxContainer" parent="Control/dice_control" unique_id=398880819]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,1084 +82,1251 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(0.8, 0.8)
+offset_transform_scale = Vector2(0.7, 0.7)
 theme_override_constants/separation = 50
 
-[node name="Button" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1854843749]
+[node name="star_dice" type="Button" parent="Control/dice_control/dice_container" unique_id=1854843749]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
+icon = ExtResource("2_66yu2")
+flat = true
 
-[node name="Button2" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1029245854]
+[node name="ring_dice" type="Button" parent="Control/dice_control/dice_container" unique_id=1029245854]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
+icon = ExtResource("3_sjo6q")
+flat = true
 
-[node name="Button3" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1667630393]
+[node name="x_dice" type="Button" parent="Control/dice_control/dice_container" unique_id=1667630393]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
+icon = ExtResource("4_isin8")
+flat = true
 
-[node name="Button4" type="Button" parent="Control/Control2/HBoxContainer" unique_id=332573238]
+[node name="arrow_dice" type="Button" parent="Control/dice_control/dice_container" unique_id=332573238]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
+icon = ExtResource("5_ldwyn")
+flat = true
 
 [node name="Control4" type="Control" parent="Control" unique_id=727912325]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.1
+size_flags_stretch_ratio = 0.2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1215418864]
+[node name="romavoa_board_container" type="HBoxContainer" parent="Control" unique_id=1215418864]
 layout_mode = 2
 size_flags_vertical = 3
+script = ExtResource("6_isin8")
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer" unique_id=929304172]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container" unique_id=929304172]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.05
+size_flags_stretch_ratio = 0.01
 
-[node name="GridContainer" type="GridContainer" parent="Control/HBoxContainer" unique_id=1874064924]
+[node name="GridContainer" type="GridContainer" parent="Control/romavoa_board_container" unique_id=1874064924]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 21
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=10561370]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=10561370]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1826942]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=1826942]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1415042448]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=1415042448]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=77482664]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=77482664]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=672497678]
+[node name="Control4" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=1684332]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("7_8po8p")
+flat = true
+expand_icon = true
+
+[node name="Control5" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=1604399503]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("7_8po8p")
+flat = true
+expand_icon = true
+
+[node name="Button" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=682748214]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=1911740192]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1817061720]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=707611927]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=682748214]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=676780342]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1911740192]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=208545498]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=707611927]
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer" unique_id=535948560]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=676780342]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=208545498]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=535948560]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=240973939]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=380490943]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=177790770]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1281188804]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=891478010]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=2044680417]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=2021343561]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=183707214]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=274444447]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=720342973]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1162671403]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1541341591]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1802078520]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=240973939]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1384021643]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=380490943]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=2035809326]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=177790770]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=832361287]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=1281188804]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1780499685]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=891478010]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1470564474]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=2044680417]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1719010321]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=2021343561]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1014549993]
+[node name="Button" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=183707214]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=274444447]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=562370238]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=720342973]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=559676173]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=1162671403]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1981034111]
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer2" unique_id=1541341591]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=760914186]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer4" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1135572088]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=213822973]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=583402709]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=1258702236]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=96680285]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=435816582]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=588729558]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=248709797]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=210289087]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=2064655408]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=1118543635]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=591024863]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer5" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=461041571]
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1802078520]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=379407701]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1384021643]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=571519897]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=2035809326]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1333454142]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=832361287]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1456402303]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1780499685]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=517953455]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1470564474]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1629455673]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1719010321]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1906571054]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1014549993]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=713815334]
+[node name="Button" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=562370238]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=559676173]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=701670690]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=1981034111]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=27328892]
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer3" unique_id=760914186]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=467021487]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer6" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1545443689]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=507416675]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=2075796517]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=1338929139]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=867561209]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=782847945]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=552448386]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=1360437942]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=2016316621]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=688847271]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=164979875]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=324811946]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer7" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=2085739722]
+[node name="VBoxContainer4" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1135572088]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=544148698]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=213822973]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=332445682]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=583402709]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=941420035]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=1258702236]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=631710016]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=96680285]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1318002353]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=435816582]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=926564049]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=588729558]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1705059684]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=248709797]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=990772381]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=210289087]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1377351315]
+[node name="Button" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=2064655408]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=1118543635]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=876069920]
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer4" unique_id=591024863]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=270137012]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer8" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1205437587]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1466104499]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=13328208]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1420771320]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1642389551]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1811155860]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=249361229]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=864239862]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1225278531]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=364486365]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1708727062]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1610205181]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer9" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1185689834]
+[node name="VBoxContainer5" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=461041571]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=909323768]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=379407701]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1155379313]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=571519897]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1981376437]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=1333454142]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=807363369]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=1456402303]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=367062821]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=517953455]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1571178534]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=1629455673]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=728622226]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=1906571054]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1700550869]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=713815334]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1002603493]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=701670690]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1433238643]
+[node name="Button" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=27328892]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer5" unique_id=467021487]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=277294949]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer10" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=379493118]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1204450517]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=2039241167]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1642402829]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1790276158]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1093723020]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=938503025]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=2074823634]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1132420702]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=881308564]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1225545206]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=124351770]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer11" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=477519502]
+[node name="VBoxContainer6" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1545443689]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1707890192]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=507416675]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=2075796517]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control3" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=1338929139]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control4" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=867561209]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control5" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=782847945]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=552448386]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1619153866]
+[node name="Control6" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=1360437942]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1530465855]
+[node name="Control7" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=2016316621]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=328786937]
+[node name="Control8" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=688847271]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=28074145]
+[node name="Control9" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=164979875]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=609393932]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer6" unique_id=324811946]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1366443423]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=622409210]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1947578586]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=670126184]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=464076750]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer12" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=85818199]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1961028656]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1628270251]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1297027767]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1620712334]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=408529342]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=434962163]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1717418733]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1807079806]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=303958897]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1125141216]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1740411389]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer13" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=248142871]
+[node name="VBoxContainer7" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=2085739722]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=565483373]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=544148698]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=332445682]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1759886108]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=941420035]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=32824317]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=631710016]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1379806920]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=1318002353]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1112781995]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=926564049]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=268021105]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=1705059684]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=322916377]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=990772381]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=632450782]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=1377351315]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1707812440]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=876069920]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=101979477]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer7" unique_id=270137012]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=2002239854]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer14" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1212445210]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2122137602]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2071675256]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1662095177]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2140043048]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1131905442]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1635400437]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2043374228]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=108782548]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=9038886]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=759893688]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=98411309]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer15" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=623242641]
+[node name="VBoxContainer8" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1205437587]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=561304338]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1466104499]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=13328208]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=984602430]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1420771320]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=2004625455]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1642389551]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1875360122]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1811155860]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=817730025]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=249361229]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=894901791]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=864239862]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=205385590]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1225278531]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1602035235]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=364486365]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=28033020]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1708727062]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1435638951]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer8" unique_id=1610205181]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=755962507]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer16" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=22672740]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=228564835]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1921154417]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control3" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=183517604]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control4" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=64737050]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control5" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=530404483]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1865503202]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control6" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=209588677]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control7" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1475995467]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control8" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=922414780]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control9" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=157430241]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=357900119]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer17" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1274613417]
+[node name="VBoxContainer9" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1185689834]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1171397926]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=909323768]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1155379313]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1484023551]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1981376437]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=937404942]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=807363369]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1856229516]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=367062821]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=475377414]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1571178534]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1010812217]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=728622226]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=2139479850]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1700550869]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=404166501]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1002603493]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1943248688]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=1433238643]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1565306574]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer9" unique_id=277294949]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1960003027]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer18" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1257495889]
+[node name="VBoxContainer10" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=379493118]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=344671474]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1204450517]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=2039241167]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=346006174]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1642402829]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=956152150]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1790276158]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1543979273]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1093723020]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=323574855]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=938503025]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1576952055]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=2074823634]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1156499154]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1132420702]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1924678560]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=881308564]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1246499498]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=1225545206]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1180844799]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer10" unique_id=124351770]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=710850262]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer19" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1218790066]
+[node name="VBoxContainer11" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=477519502]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=1194501662]
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=1707890192]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=2144429781]
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=1619153866]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=153674651]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=1530465855]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=781057402]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=328786937]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=641967955]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=28074145]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=1631618525]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=609393932]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=491288625]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=1366443423]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=388880295]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=622409210]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=21253027]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=1947578586]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=343585359]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=670126184]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=612618444]
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer11" unique_id=464076750]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer20" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1638085915]
+[node name="VBoxContainer12" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=85818199]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=353817795]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1961028656]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1628270251]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=117746154]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1297027767]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=891126014]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1620712334]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1056766880]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=408529342]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1917721879]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=434962163]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1345220067]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1717418733]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1457105776]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1807079806]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=42518599]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=303958897]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1994500652]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1125141216]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=147738671]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer12" unique_id=1740411389]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=31073957]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer21" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=772778244]
+[node name="VBoxContainer13" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=248142871]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=335125856]
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=565483373]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=1759886108]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=905107583]
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=32824317]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1300934505]
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=1379806920]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1968453019]
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=1112781995]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1815825652]
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=268021105]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=2064415535]
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=322916377]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1683178601]
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=632450782]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1663001665]
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=1707812440]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1001479400]
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=101979477]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=876212033]
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer13" unique_id=2002239854]
 layout_mode = 2
 size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
 
-[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=608179217]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control" type="Control" parent="Control/HBoxContainer" unique_id=1712331029]
+[node name="VBoxContainer14" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1212445210]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.05
+
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=2122137602]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=2071675256]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=1662095177]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=2140043048]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=1131905442]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=1635400437]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=2043374228]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=108782548]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=9038886]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=759893688]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer14" unique_id=98411309]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="VBoxContainer15" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=623242641]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=561304338]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=984602430]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=2004625455]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=1875360122]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=817730025]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=894901791]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=205385590]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=1602035235]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=28033020]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=1435638951]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer15" unique_id=755962507]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="VBoxContainer16" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=22672740]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=228564835]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control2" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=1921154417]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control3" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=183517604]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control4" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=64737050]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control5" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=530404483]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=1865503202]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=209588677]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control7" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=1475995467]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control8" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=922414780]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control9" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=157430241]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control10" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer16" unique_id=357900119]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="VBoxContainer17" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1274613417]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1171397926]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hole_5" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1484023551]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=937404942]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1856229516]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=475377414]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1010812217]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=2139479850]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=404166501]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1943248688]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1565306574]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer17" unique_id=1960003027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer18" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1257495889]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=344671474]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=346006174]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hole_4" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=956152150]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1543979273]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=323574855]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1576952055]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1156499154]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1924678560]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1246499498]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=1180844799]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer18" unique_id=710850262]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer19" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1218790066]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=1194501662]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=2144429781]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=153674651]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hole_3" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=781057402]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=641967955]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=1631618525]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=491288625]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=388880295]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=21253027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=343585359]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer19" unique_id=612618444]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer20" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=1638085915]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=353817795]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=117746154]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=891126014]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=1056766880]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hole_2" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=1917721879]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=1345220067]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=1457105776]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=42518599]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=1994500652]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=147738671]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer20" unique_id=31073957]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer21" type="VBoxContainer" parent="Control/romavoa_board_container/GridContainer" unique_id=772778244]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=335125856]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=905107583]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=1300934505]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=1968453019]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=1815825652]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hole_1" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=2064415535]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("6_sjo6q")
+flat = true
+expand_icon = true
+
+[node name="Control6" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=199216191]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("8_ldwyn")
+flat = true
+expand_icon = true
+
+[node name="Control7" type="Button" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=2055853301]
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("8_ldwyn")
+flat = true
+expand_icon = true
+
+[node name="Control8" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=1001479400]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=876212033]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/romavoa_board_container/GridContainer/VBoxContainer21" unique_id=608179217]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/romavoa_board_container" unique_id=1712331029]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
 
 [node name="Control3" type="Control" parent="Control" unique_id=1372246604]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.1
+size_flags_stretch_ratio = 0.2
 
 [node name="message_control" type="Control" parent="Control" unique_id=471457843]
 layout_mode = 2
@@ -1141,7 +1357,40 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Panel2" type="Panel" parent="." unique_id=1869506028]
+[node name="my_player_panel" type="Panel" parent="." unique_id=1869506028]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
+
+[node name="my_plr_lbl" type="Label" parent="my_player_panel" unique_id=883273700]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -25.0
+offset_right = 160.0
+offset_bottom = 25.0
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "PLAYER 1"
+vertical_alignment = 1
+
+[node name="pause_btn" type="Button" parent="my_player_panel" unique_id=72621208]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -119.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_owxsc")
+icon = ExtResource("10_yslcy")
+expand_icon = true
+
+[connection signal="pressed" from="Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_1" to="Control/romavoa_board_container" method="_on_hole_pressed" binds= [1]]

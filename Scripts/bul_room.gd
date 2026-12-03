@@ -590,7 +590,7 @@ func throw_sticks_animation(my_array, some_random_int):
 					await get_tree().create_timer(2.0).timeout
 					opp_landing_score.text = ""
 					my_landing_score.text = ""
-					message_lbl.text = "It's " + client_or_host_player_name_str("client") + "'s turn!"
+					message_lbl.text = "It's " + client_or_host_player_name_str("client", false) + "'s turn!"
 					if not multiplayer.is_server():
 						can_throw_the_sticks = true
 				game_paused = false
@@ -621,7 +621,7 @@ func throw_sticks_animation(my_array, some_random_int):
 					await get_tree().create_timer(2.0).timeout
 					opp_landing_score.text = ""
 					my_landing_score.text = ""
-					message_lbl.text = "It's " + client_or_host_player_name_str("client") + "'s turn!"
+					message_lbl.text = "It's " + client_or_host_player_name_str("client", false) + "'s turn!"
 					if not multiplayer.is_server():
 						can_throw_the_sticks = true
 					game_paused = false
@@ -669,7 +669,7 @@ func announce_cannot_move(announce_no_legal_moves : bool, is_player_blocked : bo
 			go_to_next_turn()
 	else:
 		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = false
-		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
+		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str(), false) + "'s turn!"
 		game_paused = false
 
 func calculate_who_won(losing_message : int):
@@ -1085,7 +1085,7 @@ func go_to_next_turn() -> void:
 			
 			
 			
-		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
+		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str(), false) + "'s turn!"
 		game_paused = false
 		
 		#reset throwing marks 
@@ -1274,7 +1274,7 @@ func illegal_move_message(ilegal_msg):
 		
 		
 	await get_tree().create_timer(2.0).timeout
-	message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
+	message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str(), false) + "'s turn!"
 	game_paused = false
 		
 	
@@ -1616,7 +1616,7 @@ func announce_cannot_move_bot(announce_no_legal_moves : bool, is_player_blocked 
 			go_to_next_turn()
 	else:
 		no_legal_moves[assign_int_to_host_or_client(whose_turn_is_it_str())] = false
-		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str()) + "'s turn!"
+		message_lbl.text = "It's " + client_or_host_player_name_str(whose_turn_is_it_str(), false) + "'s turn!"
 		bot_calculate_move()
 		
 func calculate_who_won_bot(losing_message : int):

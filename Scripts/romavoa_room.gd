@@ -10,59 +10,63 @@ var opp_player_disconnected : bool = false
 var game_paused : bool = false
 
 var game_state : Dictionary = {
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-	10: 0,
-	11: 0,
-	12: 0,
-	13: 0,
-	14: 0,
-	15: 0,
-	16: 0,
-	17: 0,
-	18: 0,
-	19: 0,
-	20: 0,
-	21: 0,
-	22: 0,
-	23: 0,
-	24: 0,
-	25: 0,
-	26: 0,
-	27: 0,
-	28: 0,
-	29: 0,
-	30: 0,
-	31: 0,
-	32: 0,
-	33: 0,
-	34: 0,
-	35: 0,
-	36: 0,
-	37: 0,
-	38: 0,
-	39: 0,
-	40: 0,
-	41: 0,
-	42: 0,
-	43: 0,
-	44: 0,
-	45: 0,
-	46: 0,
-	47: 0,
-	48: 0,
-	49: 0,
-	50: 0,
+	1: [0, "none"],
+	2: [0, "none"],
+	3: [0, "none"],
+	4: [0, "none"],
+	5: [0, "none"],
+	6: [0, "none"],
+	7: [0, "none"],
+	8: [0, "none"],
+	9: [0, "none"],
+	10: [0, "none"],
+	11: [0, "none"],
+	12: [0, "none"],
+	13: [0, "none"],
+	14: [0, "none"],
+	15: [0, "none"],
+	16: [0, "none"],
+	17: [0, "none"],
+	18: [0, "none"],
+	19: [0, "none"],
+	20: [0, "none"],
+	21: [0, "none"],
+	22: [0, "none"],
+	23: [0, "none"],
+	24: [0, "none"],
+	25: [0, "none"],
+	26: [0, "none"],
+	27: [0, "none"],
+	28: [0, "none"],
+	29: [0, "none"],
+	30: [0, "none"],
+	31: [0, "none"],
+	32: [0, "none"],
+	33: [0, "none"],
+	34: [0, "none"],
+	35: [0, "none"],
+	36: [0, "none"],
+	37: [0, "none"],
+	38: [0, "none"],
+	39: [0, "none"],
+	40: [0, "none"],
+	41: [0, "none"],
+	42: [0, "none"],
+	43: [0, "none"],
+	44: [0, "none"],
+	45: [0, "none"], 
+	46: [0, "none"], 
+	47: [1, "client"], #client 1st spawn
+	48: [1, "client"], #client 2nd spawn
+	49: [1, "host"], #host 1st spawn
+	50: [1, "host"], #host 2nd spawn
+	51: [0, "none"], #client leftover 
+	52: [0, "none"], #client leftover 2
+	53: [0, "none"], #host leftover 
+	54: [0, "none"], #host left over 2
 }
 
-var holes_nodes : Dictionary = {
+@onready var holes_nodes : Dictionary = {
 	1: $Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_1,
 	2: $Control/romavoa_board_container/GridContainer/VBoxContainer20/hole_2,
 	3: $Control/romavoa_board_container/GridContainer/VBoxContainer19/hole_3,
@@ -113,6 +117,10 @@ var holes_nodes : Dictionary = {
 	48: $Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_48,
 	49: $Control/romavoa_board_container/GridContainer/VBoxContainer/hole_49,
 	50: $Control/romavoa_board_container/GridContainer/VBoxContainer/hole_50,
+	51: $Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_51,
+	52: $Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_52,
+	53: $Control/romavoa_board_container/GridContainer/VBoxContainer/hole_53,
+	54: $Control/romavoa_board_container/GridContainer/VBoxContainer/hole_54
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -149,5 +157,17 @@ func set_up():
 	game_paused = true
 	set_up_the_board(game_state)
 	
-func set_up_the_board(game_state) -> void:
-	pass
+func set_up_the_board(state : Dictionary) -> void:
+	for i in range(1,55):
+		if i <= 46:
+			if state[i][0] == 0:
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/emtpy_hole.png")
+			elif state[i][0] == 1:
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece.png")
+			else:
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece_2.png")
+		else:
+			if state[i][0] == 0:
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/no_hole.png")
+			else:
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece.png")

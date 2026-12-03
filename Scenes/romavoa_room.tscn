@@ -15,11 +15,6 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
 
-[node name="Control2" type="Control" parent="." unique_id=1149877132]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.06
-
 [node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
 layout_mode = 2
 size_flags_vertical = 3
@@ -30,6 +25,38 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Control2" unique_id=398880819]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+theme_override_constants/separation = 50
+
+[node name="Button" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1854843749]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button2" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1029245854]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button3" type="Button" parent="Control/Control2/HBoxContainer" unique_id=1667630393]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button4" type="Button" parent="Control/Control2/HBoxContainer" unique_id=332573238]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control4" type="Control" parent="Control" unique_id=727912325]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1215418864]
 layout_mode = 2
 size_flags_vertical = 3
@@ -37,7 +64,7 @@ size_flags_vertical = 3
 [node name="Control2" type="Control" parent="Control/HBoxContainer" unique_id=929304172]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.1
+size_flags_stretch_ratio = 0.05
 
 [node name="GridContainer" type="GridContainer" parent="Control/HBoxContainer" unique_id=1874064924]
 layout_mode = 2
@@ -1078,18 +1105,41 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="Control3" type="Control" parent="Control" unique_id=1372246604]
+layout_mode = 2
+size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 
-[node name="Control" type="Control" parent="Control" unique_id=471457843]
+[node name="message_control" type="Control" parent="Control" unique_id=471457843]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 
-[node name="Control3" type="Control" parent="." unique_id=1720368696]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.25
+[node name="message_panel" type="Panel" parent="Control/message_control" unique_id=2054418094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+
+[node name="message_lbl" type="Label" parent="Control/message_control/message_panel" unique_id=197964129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "Jewel at Haverford College"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel2" type="Panel" parent="." unique_id=1869506028]
 layout_mode = 2

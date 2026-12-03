@@ -1,0 +1,1097 @@
+[gd_scene format=3 uid="uid://d4c4sulikua5g"]
+
+[ext_resource type="Script" uid="uid://ba8vltm0ky5i7" path="res://Scripts/romavoa_room.gd" id="1_x0kv2"]
+
+[node name="romavoa_room" type="VBoxContainer" unique_id=888098455]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x0kv2")
+
+[node name="Panel" type="Panel" parent="." unique_id=1204735687]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="Control2" type="Control" parent="." unique_id=1149877132]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Control2" type="Control" parent="Control" unique_id=1655489937]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1215418864]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer" unique_id=929304172]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="GridContainer" type="GridContainer" parent="Control/HBoxContainer" unique_id=1874064924]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 21
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=10561370]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1826942]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1415042448]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=77482664]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=672497678]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1817061720]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=682748214]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=1911740192]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=707611927]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=676780342]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=208545498]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer" unique_id=535948560]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=240973939]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=380490943]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=177790770]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1281188804]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=891478010]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=2044680417]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=2021343561]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=183707214]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=274444447]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=720342973]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1162671403]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer2" unique_id=1541341591]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1802078520]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1384021643]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=2035809326]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=832361287]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1780499685]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1470564474]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1719010321]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1014549993]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=562370238]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=559676173]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=1981034111]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer3" unique_id=760914186]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1135572088]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=213822973]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=583402709]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=1258702236]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=96680285]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=435816582]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=588729558]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=248709797]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=210289087]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=2064655408]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=1118543635]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer4" unique_id=591024863]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=461041571]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=379407701]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=571519897]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1333454142]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1456402303]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=517953455]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1629455673]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=1906571054]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=713815334]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=701670690]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=27328892]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer5" unique_id=467021487]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1545443689]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=507416675]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=2075796517]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=1338929139]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=867561209]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=782847945]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=552448386]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=1360437942]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=2016316621]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=688847271]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=164979875]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer6" unique_id=324811946]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer7" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=2085739722]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=544148698]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=332445682]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=941420035]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=631710016]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1318002353]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=926564049]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1705059684]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=990772381]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=1377351315]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=876069920]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer7" unique_id=270137012]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer8" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1205437587]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1466104499]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=13328208]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1420771320]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1642389551]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1811155860]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=249361229]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=864239862]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1225278531]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=364486365]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1708727062]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer8" unique_id=1610205181]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer9" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1185689834]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=909323768]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1155379313]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1981376437]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=807363369]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=367062821]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1571178534]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=728622226]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1700550869]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1002603493]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=1433238643]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer9" unique_id=277294949]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer10" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=379493118]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1204450517]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=2039241167]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1642402829]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1790276158]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1093723020]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=938503025]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=2074823634]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1132420702]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=881308564]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=1225545206]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer10" unique_id=124351770]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer11" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=477519502]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1707890192]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1619153866]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1530465855]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=328786937]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=28074145]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=609393932]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1366443423]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=622409210]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=1947578586]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=670126184]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer11" unique_id=464076750]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer12" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=85818199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1961028656]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1628270251]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1297027767]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1620712334]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=408529342]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=434962163]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1717418733]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1807079806]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=303958897]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1125141216]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer12" unique_id=1740411389]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer13" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=248142871]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=565483373]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1759886108]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=32824317]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1379806920]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1112781995]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=268021105]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=322916377]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=632450782]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=1707812440]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=101979477]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer13" unique_id=2002239854]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer14" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1212445210]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2122137602]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2071675256]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1662095177]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2140043048]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1131905442]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=1635400437]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=2043374228]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=108782548]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=9038886]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=759893688]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer14" unique_id=98411309]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer15" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=623242641]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=561304338]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=984602430]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=2004625455]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1875360122]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=817730025]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=894901791]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=205385590]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1602035235]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=28033020]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=1435638951]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer15" unique_id=755962507]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer16" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=22672740]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=228564835]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1921154417]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=183517604]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=64737050]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=530404483]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1865503202]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=209588677]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=1475995467]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=922414780]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=157430241]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer16" unique_id=357900119]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer17" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1274613417]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1171397926]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1484023551]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=937404942]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1856229516]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=475377414]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1010812217]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=2139479850]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=404166501]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1943248688]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1565306574]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer17" unique_id=1960003027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer18" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1257495889]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=344671474]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=346006174]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=956152150]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1543979273]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=323574855]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1576952055]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1156499154]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1924678560]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1246499498]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=1180844799]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer18" unique_id=710850262]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer19" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1218790066]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=1194501662]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=2144429781]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=153674651]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=781057402]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=641967955]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=1631618525]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=491288625]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=388880295]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=21253027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=343585359]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer19" unique_id=612618444]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer20" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=1638085915]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=353817795]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=117746154]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=891126014]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1056766880]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1917721879]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1345220067]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1457105776]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=42518599]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=1994500652]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=147738671]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer20" unique_id=31073957]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer21" type="VBoxContainer" parent="Control/HBoxContainer/GridContainer" unique_id=772778244]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=335125856]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control3" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=905107583]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control4" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1300934505]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control5" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1968453019]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1815825652]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Button" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=2064415535]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control6" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1683178601]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control7" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1663001665]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control8" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=1001479400]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control9" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=876212033]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control10" type="Control" parent="Control/HBoxContainer/GridContainer/VBoxContainer21" unique_id=608179217]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Control/HBoxContainer" unique_id=1712331029]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="Control" type="Control" parent="Control" unique_id=471457843]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Control3" type="Control" parent="." unique_id=1720368696]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="Panel2" type="Panel" parent="." unique_id=1869506028]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25

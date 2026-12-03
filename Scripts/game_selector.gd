@@ -17,7 +17,8 @@ var category_index = 0
 
 @onready var game_buttons = {
 	"Adjiboto" : $ScrollContainer/display_list/adjiboto_container,
-	"Bul" : $ScrollContainer/display_list/bul_container
+	"Bul" : $ScrollContainer/display_list/bul_container,
+	"Romavoa" : $ScrollContainer/display_list/romavoa_container
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -142,3 +143,13 @@ func _on_pul_btn_pressed() -> void:
 func _on_pul_desc_pressed() -> void:
 	game_showing = 2
 	show_desc_box(2)
+
+
+func _on_romavoa_btn_pressed() -> void:
+	Global.playing_game = 3
+	get_tree().change_scene_to_file("res://Scenes/choosing_game_mode.tscn")
+
+
+func _on_romavoa_desc_pressed() -> void:
+	game_showing = 3
+	show_desc_box(3)

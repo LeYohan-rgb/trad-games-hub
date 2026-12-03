@@ -9,7 +9,8 @@ var is_debugging : bool = false #ORIGIANL PROPORTION WAS 720 X 1280
 
 var list_of_available_games = [
 	"Adjiboto",
-	"Bul"
+	"Bul",
+	"Romavoa"
 ]
 
 var game_dictionary : Dictionary = {
@@ -23,6 +24,11 @@ var game_dictionary : Dictionary = {
 		"region": ["America"],
 		"category": ["Board", "War", "Replacement", "Eliminate", "All"],
 	},
+	"Romavoa" : {
+		"period": ["Modern"],
+		"region": ["America"],
+		"category": ["Board", "Race"],
+	}
 }
 
 var period_index : Dictionary = {
@@ -58,6 +64,7 @@ var category_index : Dictionary = {
 var game_names : Dictionary = {
 	1: "Adjiboto",
 	2: "Bul",
+	3: "Romavoa"
 }
 
 var game_rules : Dictionary = {
@@ -74,8 +81,36 @@ In the first ten turns, each player must play each of their five holes in any or
 
 WINNING CONDITION:
 A player wins when their opponent can no longer play on their turn (none of their holes has more than one stone). However, if the opponent can refill all of their holes with ten stones with the stones they have captured, the game ends in a draw. (For example, if an opponent has captured 45 stones and each of their holes has one stone each, the game ends in a draw).
+
+REFERENCE FOR THE GAME RULES:
+-90. Adjiboto, an African Game of the Bush-Negroes of Dutch Guiana (Melville J. Herskovits, Vol. 29 (Jul., 1929), pp. 122-127)
 ",
-2: "Idk"
+2: "It is played on a track with 13 rows, with a home base at either end. Each player has 6 pieces of their own color, initially placed in their respective home bases. Four sticks are used as dice, each with one painted side. The score is determined by the number of sticks facing up, with 4 sticks facing down counting as 5.
+
+RULES:
+At the beginning, each player throws the sticks, and the higher scorer throws again to begin the game. In the event of a tie, the starting player is chosen randomly. The players then take turns throwing alternately.
+
+On their turn, a player moves one of their pieces the number of spaces indicated by their throw. They must not move a piece onto a space already occupied by one of their own pieces.
+
+CAPTURING PIECES:
+A player may move a piece forwards onto a row occupied by an enemy piece; the latter is captured and is then moved backwards towards the capturing player's home base. Upon reaching it (an exact throw is not required), the capturing player's piece returns to the home base, while the captured piece is imprisoned. Once imprisoned, a piece is out of the game.
+
+If a player moves a piece onto a row occupied by an enemy piece that has captured one of their own pieces, the player's piece is placed on top of the stack, and the whole stack reverses direction towards the new piece's home base. 
+
+Possession of the stack may change sides several times before it eventually reaches one of the players' home bases. A stack may capture a single piece or another stack. Upon reaching a home base, the top piece and all other pieces of the same color are returned to their respective player, while the captured pieces are imprisoned. 
+
+RETURNING HOME:
+A piece cannot enter the opponent's home base. If it reaches the far end of the track without incident, it reverses direction and begins moving towards its own home base. Upon reaching it (an exact throw is not required), the piece returns to its home base. Pieces that return to their home base are not out of the game and may be moved again.
+
+WINNING CONDITION:
+When a player has no legal moves, their turn is skipped. A player is considered 'blocked' if no possible throw would allow them to make a legal move. If both players are blocked, the game ends, and the player with the highest number of imprisoned pieces wins the game. A tie is possible. 
+
+The game normally ends when a player captures all of their opponent's pieces.
+
+REFERENCE FOR THE GAME RULES:
+-Board and Table Games From Many Civilizations. Vol. I. 2nd ed by Bell, R. C. pp. 89–90.
+-https://youtu.be/rQ0u30oAeLU?si=LampmBSP1wqsTYDK",
+3: "idk"
 }
 
 var game_history : Dictionary = {
@@ -85,12 +120,20 @@ The game is used to entertain the dead during the ten-day period preceding buria
 
 The boards are only carved by old widowed men. They are made in two shapes, those having straight tops, and those in which the tops are curved. A village should have both types, so that if a person was fond of one kind of board dies, the people can play for a time on the other and there will be a lessened danger of his ghost coming to play with them. Although the Bush-Negroes are fine wood-carvers, the Saramacca boards are of the roughest. This is because of the sacred character of the game which is not one which can be hurried in playing. It must entail some effort and even pain to bring it to perfection.
 
-REFERENCE FOR THE GAME RULES:
-90. Adjiboto, an African Game of the Bush-Negroes of Dutch Guiana (Melville J. Herskovits, Vol. 29 (Jul., 1929), pp. 122-127)
+REFERENCE FOR THE GAME HISTORY:
+-https://mancala.fandom.com/wiki/Adji-boto",
+2: "Bul (also called Puluc) is a running-fight board game originating in Mesoamerica, and is known particularly among several of the Maya peoples of Belize and the Guatemalan highlands. It is uncertain whether this game dates back to the pre-Columbian Maya civilization, or whether it developed in the post-colonial era after the arrival of the Spanish conquistadores.
+
+Historically, Bul was played with grains of corn instead of sticks. It was observed being played during the Vigil of the Maize, a traditional ceremony held the night before planting corn. After prayers and incense offerings to the Gods of the Earth and Wood, the men prepared a game board by arranging corn kernels in a straight line. They collected small twigs, stems, and pieces of grass as playing pieces, and blackened one side of four corn kernels to use as dice. Two teams then played Bul along the corn track.
+
+The game lasted more than three hours and was accompanied by traditional cocoa, laughter, and enthusiastic shouting. Although it appeared to be a war game, winning was not important. Rather, playing Bul was considered a ritual obligation and formed part of the farmers' prayers for a prosperous corn harvest. The game's purpose was to surround the corn with joyfulness before it was planted, symbolically anticipating the happiness of a successful harvest. Consequently, Bul served as a communal activity that connected recreation, agricultural prosperity, and Maya religious traditions.
+
+However, the tradition was already declining: only Catholic Maya communities in Belize continued maintaining the Vigil of the Maize, and Bul was gradually disappearing alongside it.
 
 REFERENCE FOR THE GAME HISTORY:
-https://mancala.fandom.com/wiki/Adji-boto",
-2: "Idk"
+-Verbeeck, Lieve. (1998). “Bul: A Patolli Game in Maya Lowland.” Board Games Studies, 1, 82–100.
+-https://en.wikipedia.org/wiki/Bul_(game)",
+3: "idk"
 }
 
 #1 - ADJIBOTO

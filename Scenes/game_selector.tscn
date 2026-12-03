@@ -72,7 +72,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=611798401]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.25
@@ -192,7 +191,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=107380201]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -246,12 +244,26 @@ size_flags_stretch_ratio = 0.25
 theme_override_font_sizes/font_size = 25
 text = "DESCRIPTION"
 
-[node name="Button3" type="Button" parent="ScrollContainer/display_list" unique_id=740658616]
+[node name="romavoa_container" type="VBoxContainer" parent="ScrollContainer/display_list" unique_id=1726033061]
 custom_minimum_size = Vector2(0, 175)
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.75, 0.75)
+
+[node name="romavoa_btn" type="Button" parent="ScrollContainer/display_list/romavoa_container" unique_id=1862831000]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+text = "Romavoa"
+
+[node name="romavoa_desc" type="Button" parent="ScrollContainer/display_list/romavoa_container" unique_id=1758220089]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme_override_font_sizes/font_size = 25
+text = "DESCRIPTION"
 
 [node name="Button4" type="Button" parent="ScrollContainer/display_list" unique_id=2146213621]
 custom_minimum_size = Vector2(0, 175)
@@ -303,6 +315,7 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.75, 0.75)
 
 [node name="desc_box" type="VBoxContainer" parent="." unique_id=1092798658]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -356,16 +369,17 @@ grow_vertical = 2
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "It is played on a track with 13 rows. The two sides have a homebase at either end of the track. Each player counts with 6 pieces of their own color placed in their respective home bases. Four sticks are used as dice with one surface painted. The score is counted by the number of sticks facing up, with 4 sticks facing down being equal to 5.
+text = "Bul (also called Puluc) is a running-fight board game originating in Mesoamerica, and is known particularly among several of the Maya peoples of Belize and the Guatemalan highlands. It is uncertain whether this game dates back to the pre-Columbian Maya civilization, or whether it developed in the post-colonial era after the arrival of the Spanish conquistadores.
 
-RULES:
--At the beginning, each player throws the sticks, and the higher scorer throws again to begin the game (in the case of a tie, the first player is chosen randomly); the players then throw alternately.
+Historically, Bul was played with grains of corn instead of sticks. Bul was observed being played during the Vigil of the Maize, a traditional ceremony held the night before planting corn. After prayers and incense offerings to the Gods of the Earth and Wood, the men prepared a game board by arranging corn kernels in a straight line. They collected small twigs, stems, and pieces of grass as playing pieces, and blackened one side of four corn kernels to use as dice. Two teams then played Bul along the corn track.
 
-At the player's throw, they move one of their pieces the indicated number of spaces. They must not move a piece onto a space already occupied by one of their own pieces.
+The game lasted more than three hours and was accompanied by traditional cocoa, laughter, and enthusiastic shouting. Although it appeared to be a war game, winning was not important. Rather, playing Bul was considered a ritual obligation and formed part of the farmers' prayers for a prosperous corn harvest. The game's purpose was to surround the corn with joyfulness before it was planted, symbolically anticipating the happiness of a successful harvest. Consequently, Bul served as a communal activity that connected recreation, agricultural prosperity, and Maya religious traditions.
 
-A player may move a piece forwards onto a space occupied by an enemy piece; the latter is taken prisoner and is then moved backwards towards the player's home base.
+However, the tradition was already declining: only Catholic Maya communities in Belize continued maintaining the Vigil of the Maize, and Bul was gradually disappearing alongside it.
 
-"
+REFERENCE FOR THE GAME HISTORY:
+-Verbeeck, Lieve. (1998). “Bul: A Patolli Game in Maya Lowland.” Board Games Studies, 1, 82–100.
+-https://en.wikipedia.org/wiki/Bul_(game)"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -379,5 +393,7 @@ autowrap_mode = 2
 [connection signal="pressed" from="ScrollContainer/display_list/adjiboto_container/adjiboto_desc" to="." method="_on_adjiboto_desc_pressed"]
 [connection signal="pressed" from="ScrollContainer/display_list/bul_container/pul_btn" to="." method="_on_pul_btn_pressed"]
 [connection signal="pressed" from="ScrollContainer/display_list/bul_container/pul_desc" to="." method="_on_pul_desc_pressed"]
+[connection signal="pressed" from="ScrollContainer/display_list/romavoa_container/romavoa_btn" to="." method="_on_romavoa_btn_pressed"]
+[connection signal="pressed" from="ScrollContainer/display_list/romavoa_container/romavoa_desc" to="." method="_on_romavoa_desc_pressed"]
 [connection signal="pressed" from="desc_box/Panel2/HBoxContainer/game_rules_btn" to="." method="_on_game_rules_btn_pressed"]
 [connection signal="pressed" from="desc_box/Panel2/HBoxContainer/history_btn" to="." method="_on_history_btn_pressed"]

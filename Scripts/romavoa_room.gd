@@ -16,8 +16,9 @@ var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
 var opp_player_disconnected : bool = false
 var game_paused : bool = false
-var multiplayer_turn : int = 0
+var first_player : int = 0
 var game_started : bool = false
+var rolled_on_their_turn : bool = false
 
 var game_state : Dictionary = {
 	1: [0, "none"],
@@ -74,6 +75,7 @@ var game_state : Dictionary = {
 	52: [0, "none"], #client leftover 2
 	53: [0, "none"], #host leftover 
 	54: [0, "none"], #host left over 2
+	"game_turn": 1
 }
 
 @onready var holes_nodes : Dictionary = {
@@ -152,8 +154,9 @@ func reset_all_variables() -> void:
 	opp_player_disconnected = false
 	plr_disconnected_index = 0
 	game_paused = false
-	multiplayer_turn = 0
+	first_player = 0
 	game_started = false
+	rolled_on_their_turn = false
 	
 	#NODE MANAGEMENT
 	player_choser.hide()
@@ -197,6 +200,32 @@ func set_up():
 	
 #FUNDAMENTAL RETURN FUNCTIONS
 
+func return_is_it_your_turn_bool() -> bool:
+	#odd is for first player. even for 2nd
+	if multiplayer.is_server():#is host
+		if first_player == 0: #host is first player
+			if game_state["game_turn"] % 2 == 1:
+				return true #if turn odd, YES
+			else:
+				return false #if turn even, NO
+		else: #host is 2nd player
+			if game_state["game_turn"] % 2 == 1:
+				return false #if turn odd, NO
+			else:
+				return true #if turn even, YES
+	else:
+		if first_player == 0: #client is 2nd player
+			if game_state["game_turn"] % 2 == 1:
+				return false #if turn odd, NO
+			else:
+				return true #if turn even, YES
+		else: #client is 1st player
+			if game_state["game_turn"] % 2 == 1:
+				return true #if turn odd, YES
+			else:
+				return false #if turn even, NO
+	return true
+	
 func return_player_role_string(opposite_operator = false) -> String: #FUNDAMENTAL RETURN FUNCTIONS
 	if multiplayer.is_server():
 		if opposite_operator:
@@ -260,7 +289,7 @@ func _on_first_player_choser_pressed(selection_mode: int) -> void:
 @rpc("any_peer", "call_local", "reliable")
 func set_up_multiplayer_first_turn(whose_turn : int, was_manual : bool) -> void:
 	player_choser.hide()
-	multiplayer_turn = whose_turn
+	first_player = whose_turn
 	if was_manual:
 		message_lbl.text = Global.players[whose_turn] + " was chosen as the first player manually!"
 		await get_tree().create_timer(2.0).timeout
@@ -270,4 +299,20 @@ func set_up_multiplayer_first_turn(whose_turn : int, was_manual : bool) -> void:
 		await get_tree().create_timer(2.0).timeout
 		game_paused = false
 	message_lbl.text = "It's " + Global.players[whose_turn] + "'s turn!"
+	if return_is_it_your_turn_bool():
+		roll_btn.show()
+	
 	game_started = true
+
+
+func _on_roll_btn_pressed() -> void:
+	if not return_is_it_your_turn_bool():
+		return
+		
+	if game_paused == true:
+		return
+		
+	if opp_player_disconnected:
+		return
+		
+		

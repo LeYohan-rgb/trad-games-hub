@@ -1474,3 +1474,4 @@ expand_icon = true
 [connection signal="pressed" from="Control/Control3/player_choser_container/host_choser" to="." method="_on_first_player_choser_pressed" binds= [0]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/randomize_choser" to="." method="_on_first_player_choser_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/client_choser" to="." method="_on_first_player_choser_pressed" binds= [2]]
+[connection signal="pressed" from="Control/Control3/roll_btn" to="." method="_on_roll_btn_pressed"]

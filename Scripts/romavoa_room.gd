@@ -1,8 +1,12 @@
 extends VBoxContainer
 
-@onready var my_plr_lbl = $my_player_panel/HBoxContainer/my_plr_lbl
-@onready var opp_plr_lbl = $opp_player_panel/HBoxContainer/opp_plr_lbl
-@onready var message_lbl = $message_container/message_panel/message_label
+@onready var my_plr_lbl = $my_player_panel/my_plr_lbl
+@onready var opp_plr_lbl = $opp_player_panel/opp_plr_lbl
+@onready var message_lbl = $Control/message_control/message_panel/message_lbl
+@onready var player_choser = $Control/Control3/player_choser_container
+@onready var host_choser = $Control/Control3/player_choser_container/host_choser
+@onready var randomize_choser = $Control/Control3/player_choser_container/randomize_choser
+@onready var client_choser = $Control/Control3/player_choser_container/client_choser
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
@@ -142,6 +146,9 @@ func reset_all_variables() -> void:
 	plr_disconnected_index = 0
 	game_paused = false
 	
+	#NODE MANAGEMENT
+	player_choser.hide()
+	
 	
 func _on_peer_disconnected(id : int) -> void:
 	replay_agreement[1] = false
@@ -157,6 +164,42 @@ func set_up():
 	game_paused = true
 	set_up_the_board(game_state)
 	
+	if Global.game_mode == 1:
+		pass
+		
+	#SET UP PLAYERS NAMES
+	my_plr_lbl.text = return_player_name_string(return_player_role_string())
+	opp_plr_lbl.text = return_player_name_string(return_player_role_string(true))
+	
+	if multiplayer.is_server():
+		player_choser.show()
+		message_lbl.text = "Who makes the first move?"
+		host_choser.text = return_player_name_string("host")
+		client_choser.text = return_player_name_string("client")
+	else:
+		player_choser.hide()
+		message_lbl.text = "Waiting for the host to select the first player..."
+	
+#FUNDAMENTAL RETURN FUNCTIONS
+
+func return_player_role_string(opposite_operator = false) -> String: #FUNDAMENTAL RETURN FUNCTIONS
+	if multiplayer.is_server():
+		if opposite_operator:
+			return "client"
+		else:
+			return "host"
+	else:
+		if opposite_operator:
+			return "host"
+		else:
+			return "client"
+		
+func return_player_name_string(host_or_client : String) -> String: #FUNDAMENTAL RETURN FUNCTIONS
+	if host_or_client == "host":
+		return Global.players[0]
+	else:
+		return Global.players[1]
+	
 func set_up_the_board(state : Dictionary) -> void:
 	for i in range(1,55):
 		if i <= 46:
@@ -171,3 +214,36 @@ func set_up_the_board(state : Dictionary) -> void:
 				holes_nodes[i].icon = load("res://Graphics/romavoa_game/no_hole.png")
 			else:
 				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece.png")
+
+
+func _on_first_player_choser_pressed(selection_mode: int) -> void:
+	#0 is host, 1 is randomize, 2 is client
+	if selection_mode == 0:
+		if Global.game_mode == 1:
+			pass
+			
+		#CHECK IF DISCONNECTED FOR SOME REASON
+		if opp_player_disconnected:
+			return
+			
+		set_up_multiplayer_first_turn.rpc(0, true)
+
+	elif selection_mode == 1:
+		pass
+	else:
+		pass
+
+@rpc("any_peer", "call_local", "reliable")
+func set_up_multiplayer_first_turn(whose_turn : int, was_manual : bool) -> void:
+	player_choser.hide()
+	multiplayer_turn = whose_turn
+	if was_manual:
+		message_label.text = Global.players[whose_turn] + " was chosen as the first player manually!"
+		await get_tree().create_timer(2.0).timeout
+		game_paused = false
+	else:
+		message_label.text = Global.players[whose_turn] + " was chosen as the first player randomly!"
+		await get_tree().create_timer(2.0).timeout
+		game_paused = false
+	message_label.text = "It's " + Global.players[whose_turn] + "'s turn!"
+	game_started = true

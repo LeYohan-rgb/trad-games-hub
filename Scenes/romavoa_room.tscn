@@ -1336,6 +1336,35 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
+[node name="player_choser_container" type="HBoxContainer" parent="Control/Control3" unique_id=656528916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_right = -51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="host_choser" type="Button" parent="Control/Control3/player_choser_container" unique_id=1921339801]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "PLAYER 1"
+
+[node name="randomize_choser" type="Button" parent="Control/Control3/player_choser_container" unique_id=1991845835]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "RANDOMIZE"
+
+[node name="client_choser" type="Button" parent="Control/Control3/player_choser_container" unique_id=1313682040]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "PLAYER 2"
+
 [node name="message_control" type="Control" parent="Control" unique_id=471457843]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1402,3 +1431,6 @@ icon = ExtResource("10_yslcy")
 expand_icon = true
 
 [connection signal="pressed" from="Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_1" to="Control/romavoa_board_container" method="_on_hole_pressed" binds= [1]]
+[connection signal="pressed" from="Control/Control3/player_choser_container/host_choser" to="." method="_on_first_player_choser_pressed" binds= [0]]
+[connection signal="pressed" from="Control/Control3/player_choser_container/randomize_choser" to="." method="_on_first_player_choser_pressed" binds= [1]]
+[connection signal="pressed" from="Control/Control3/player_choser_container/client_choser" to="." method="_on_first_player_choser_pressed" binds= [2]]

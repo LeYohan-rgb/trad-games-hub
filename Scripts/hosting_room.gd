@@ -152,6 +152,8 @@ func begin_game(playing_game_index):
 		get_tree().change_scene_to_file("res://Scenes/adjiboto_room.tscn")
 	if playing_game_index == 2: #BUL
 		get_tree().change_scene_to_file("res://Scenes/bul_room.tscn")
+	if playing_game_index == 3: #ROMAVOA
+		get_tree().change_scene_to_file("res://Scenes/romavoa_room.tscn")
 		
 @rpc("any_peer", "call_local", "reliable")
 func update_global_player_array(player_array, player_game_modes):

@@ -249,6 +249,7 @@ func reset_all_variables():
 	play_again_btn.text = "PLAY AGAIN"
 	quit_game_btn.show()
 	quit_game_btn.text = "QUIT GAME"
+	turn_lbl.text = "TURN 1"
 	stick_amount_turn = 0
 	has_thrown_sticks_on_their_turn = false
 	is_host_first_player = false
@@ -717,13 +718,13 @@ func end_the_game_and_end_screen(plr_who_won : int):
 	entire_screen.modulate.a = entire_screen_fade_out
 	
 	if plr_who_won == 0:
-		winning_plr_lbl.text = client_or_host_player_name_str("host") + " WINS!"
+		winning_plr_lbl.text = client_or_host_player_name_str("host").to_upper() + " WINS!"
 		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
 	elif plr_who_won == 1:
 		if Global.game_mode == 1:
-			winning_plr_lbl.text = "The BOT WINS!"
+			winning_plr_lbl.text = "THE BOT WINS!"
 		else:
-			winning_plr_lbl.text = client_or_host_player_name_str("client") + " WINS!"
+			winning_plr_lbl.text = client_or_host_player_name_str("client").to_upper() + " WINS!"
 		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_client_label))
 	else:
 		winning_plr_lbl.text = "DRAW"

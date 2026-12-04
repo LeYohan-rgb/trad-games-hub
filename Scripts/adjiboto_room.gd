@@ -521,11 +521,11 @@ func end_the_game_and_enter_end_screen(outcome : int):
 				winning_lbl.text = "THE BOT WINS!"
 				winning_lbl.add_theme_color_override("font_color", Color(modulate_color_2))
 			else:
-				winning_lbl.text = Global.player_name + " WINS!"
+				winning_lbl.text = Global.player_name.to_upper() + " WINS!"
 				winning_lbl.add_theme_color_override("font_color", Color(modulate_color_1))
 		if outcome == 1:
 			if bot_turn == 0:
-				winning_lbl.text = Global.player_name + " WINS!"
+				winning_lbl.text = Global.player_name.to_upper() + " WINS!"
 				winning_lbl.add_theme_color_override("font_color", Color(modulate_color_1))
 			else:
 				winning_lbl.text = "THE BOT WINS!"
@@ -536,10 +536,10 @@ func end_the_game_and_enter_end_screen(outcome : int):
 		return
 	
 	if outcome == 0:
-		winning_lbl.text = Global.players[0] + " WINS!"
+		winning_lbl.text = Global.players[0].to_upper() + " WINS!"
 		winning_lbl.add_theme_color_override("font_color", Color(modulate_color_1))
 	if outcome == 1:
-		winning_lbl.text = Global.players[1] + " WINS!"
+		winning_lbl.text = Global.players[1].to_upper() + " WINS!"
 		winning_lbl.add_theme_color_override("font_color", Color(modulate_color_2))
 	if outcome == 2:
 		winning_lbl.text = "DRAW"

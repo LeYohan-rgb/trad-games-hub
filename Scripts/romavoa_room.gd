@@ -10,6 +10,7 @@ extends VBoxContainer
 @onready var roll_btn = $Control/Control3/roll_btn
 @onready var host_roll_lbl = $Control/dice_control/dice_container/host_roll_lbl
 @onready var client_roll_lbl = $Control/dice_control/dice_container/client_roll_lbl
+@onready var turn_lbl = $opp_player_panel/turn_panel/Label
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
@@ -161,6 +162,7 @@ func reset_all_variables() -> void:
 	#LABEL MANAGEMENT
 	host_roll_lbl.text = ""
 	client_roll_lbl.text = ""
+	turn_lbl.text = "TURN 1"
 	
 	
 func _on_peer_disconnected(id : int) -> void:

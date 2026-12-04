@@ -85,6 +85,17 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.7, 0.7)
 theme_override_constants/separation = 50
 
+[node name="host_roll_lbl" type="Label" parent="Control/dice_control/dice_container" unique_id=1156455101]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0, 6.256998e-07, 0.4820934, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="star_dice" type="Button" parent="Control/dice_control/dice_container" unique_id=1854843749]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -116,6 +127,17 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = true
 icon = ExtResource("5_ldwyn")
 flat = true
+
+[node name="client_roll_lbl" type="Label" parent="Control/dice_control/dice_container" unique_id=78105499]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0, 0.3254902, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Control4" type="Control" parent="Control" unique_id=727912325]
 layout_mode = 2
@@ -1337,6 +1359,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
 [node name="player_choser_container" type="HBoxContainer" parent="Control/Control3" unique_id=656528916]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1364,6 +1387,23 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 25
 text = "PLAYER 2"
+
+[node name="roll_btn" type="Button" parent="Control/Control3" unique_id=645958684]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.5
+offset_top = -27.75
+offset_right = 102.5
+offset_bottom = 27.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "ROLL"
 
 [node name="message_control" type="Control" parent="Control" unique_id=471457843]
 layout_mode = 2

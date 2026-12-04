@@ -7,11 +7,16 @@ extends VBoxContainer
 @onready var host_choser = $Control/Control3/player_choser_container/host_choser
 @onready var randomize_choser = $Control/Control3/player_choser_container/randomize_choser
 @onready var client_choser = $Control/Control3/player_choser_container/client_choser
+@onready var roll_btn = $Control/Control3/roll_btn
+@onready var host_roll_lbl = $Control/dice_control/dice_container/host_roll_lbl
+@onready var client_roll_lbl = $Control/dice_control/dice_container/client_roll_lbl
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
 var opp_player_disconnected : bool = false
 var game_paused : bool = false
+var multiplayer_turn : int = 0
+var game_started : bool = false
 
 var game_state : Dictionary = {
 	1: [0, "none"],
@@ -129,6 +134,7 @@ var game_state : Dictionary = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	reset_all_variables()
 	set_up()
 	
 	if Global.game_mode == 0:
@@ -145,9 +151,16 @@ func reset_all_variables() -> void:
 	opp_player_disconnected = false
 	plr_disconnected_index = 0
 	game_paused = false
+	multiplayer_turn = 0
+	game_started = false
 	
 	#NODE MANAGEMENT
 	player_choser.hide()
+	roll_btn.hide()
+	
+	#LABEL MANAGEMENT
+	host_roll_lbl.text = ""
+	client_roll_lbl.text = ""
 	
 	
 func _on_peer_disconnected(id : int) -> void:
@@ -218,32 +231,41 @@ func set_up_the_board(state : Dictionary) -> void:
 
 func _on_first_player_choser_pressed(selection_mode: int) -> void:
 	#0 is host, 1 is randomize, 2 is client
+	
+	#CHECK IF DISCONNECTED FOR SOME REASON
+	if opp_player_disconnected:
+		return
+			
 	if selection_mode == 0:
 		if Global.game_mode == 1:
 			pass
 			
-		#CHECK IF DISCONNECTED FOR SOME REASON
-		if opp_player_disconnected:
-			return
-			
 		set_up_multiplayer_first_turn.rpc(0, true)
-
 	elif selection_mode == 1:
-		pass
+		if Global.game_mode == 1:
+			pass
+			
+		var randomize_player_choser = [0, 1]
+		randomize_player_choser.shuffle()
+			
+		set_up_multiplayer_first_turn.rpc(randomize_player_choser[0], false)
 	else:
-		pass
+		if Global.game_mode == 1:
+			pass
+			
+		set_up_multiplayer_first_turn.rpc(1, true)
 
 @rpc("any_peer", "call_local", "reliable")
 func set_up_multiplayer_first_turn(whose_turn : int, was_manual : bool) -> void:
 	player_choser.hide()
 	multiplayer_turn = whose_turn
 	if was_manual:
-		message_label.text = Global.players[whose_turn] + " was chosen as the first player manually!"
+		message_lbl.text = Global.players[whose_turn] + " was chosen as the first player manually!"
 		await get_tree().create_timer(2.0).timeout
 		game_paused = false
 	else:
-		message_label.text = Global.players[whose_turn] + " was chosen as the first player randomly!"
+		message_lbl.text = Global.players[whose_turn] + " was chosen as the first player randomly!"
 		await get_tree().create_timer(2.0).timeout
 		game_paused = false
-	message_label.text = "It's " + Global.players[whose_turn] + "'s turn!"
+	message_lbl.text = "It's " + Global.players[whose_turn] + "'s turn!"
 	game_started = true

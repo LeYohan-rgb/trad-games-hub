@@ -20,6 +20,13 @@ var first_player : int = 0
 var game_started : bool = false
 var rolled_on_their_turn : bool = false
 
+var dice_names_dictionary : Dictionary = {
+	1: "star",
+	2: "ring",
+	3: "x",
+	4: "arrow"
+}
+
 var game_state : Dictionary = {
 	1: [0, "none"],
 	2: [0, "none"],
@@ -135,6 +142,13 @@ var game_state : Dictionary = {
 	54: $Control/romavoa_board_container/GridContainer/VBoxContainer/hole_54
 }
 
+@onready var dice_nodes : Dictionary = {
+	1: $Control/dice_control/dice_container/star_dice,
+	2: $Control/dice_control/dice_container/ring_dice,
+	3: $Control/dice_control/dice_container/x_dice,
+	4: $Control/dice_control/dice_container/arrow_dice
+}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	reset_all_variables()
@@ -225,7 +239,19 @@ func return_is_it_your_turn_bool() -> bool:
 			else:
 				return false #if turn even, NO
 	return true
-	
+
+func return_whose_turn_is_it_str() -> String:
+	if first_player == 0: #host is first player
+		if game_state["game_turn"] % 2 == 0: #odd,
+			return "client"
+		else:
+			return "host"
+	else:
+		if game_state["game_turn"] % 2 == 0:
+			return "host"
+		else:
+			return "client"
+
 func return_player_role_string(opposite_operator = false) -> String: #FUNDAMENTAL RETURN FUNCTIONS
 	if multiplayer.is_server():
 		if opposite_operator:
@@ -315,4 +341,27 @@ func _on_roll_btn_pressed() -> void:
 	if opp_player_disconnected:
 		return
 		
+	roll_dice.rpc(return_roll_array(), return_whose_turn_is_it_str())
+	roll_btn.hide()
+
+func return_roll_array() -> Array:
+	var placeholder_array = [0, 0, 0, 0]
+	for i in range(4):
+		placeholder_array[i] = randi_range(0, 1)
+		
+	return placeholder_array
+	
+func set_up_roll_dice_sprites(rolled_array : Array) -> void:
+	var dice_name_dic 
+	for i in range(4):
+		if rolled_array[i] == 0:
+			dice_nodes[i+1].icon = load("res://Graphics/romavoa_game/empty_dice.png")
+		else:
+			dice_nodes[i+1].icon = load("res://Graphics/romavoa_game/" + dice_names_dictionary[i+1] + "_dice.png")
+	
+@rpc("any_peer", "call_local", "reliable")
+func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
+	game_paused = true
+	set_up_roll_dice_sprites(rolled_array)
+	
 		

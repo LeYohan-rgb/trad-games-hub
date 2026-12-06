@@ -358,10 +358,47 @@ func set_up_roll_dice_sprites(rolled_array : Array) -> void:
 			dice_nodes[i+1].icon = load("res://Graphics/romavoa_game/empty_dice.png")
 		else:
 			dice_nodes[i+1].icon = load("res://Graphics/romavoa_game/" + dice_names_dictionary[i+1] + "_dice.png")
+
+func set_up_roll_dice_score(rolled_array : Array) -> int:
+	var num_of_dice_up = 0
+	for i in range(4):
+		if rolled_array[i] == 1:
+			num_of_dice_up += 1
+			
+	if num_of_dice_up == 4:
+		return 5
+	elif num_of_dice_up == 3:
+		return 3
+	elif num_of_dice_up == 2:
+		return 2
+	elif num_of_dice_up == 1:
+		if rolled_array[0] == 1: #STAR
+			return 4
+		elif rolled_array[1] == 1:#RING
+			return 6
+		elif rolled_array[2] == 1:#X ----- MISSING THE CHOOSE MECHANIC OF 1 OR 14
+			return 14
+		else: #ARROW
+			return 15
+	else:
+		return 10
 	
 @rpc("any_peer", "call_local", "reliable")
 func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
 	game_paused = true
 	set_up_roll_dice_sprites(rolled_array)
 	
-		
+	var score_rolled : int = set_up_roll_dice_score(rolled_array)
+	if player_who_rolled == "host":
+		host_roll_lbl.text = str(score_rolled)
+	else:
+		client_roll_lbl.text = str(score_rolled)
+	
+	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " rolled a " + str(score_rolled) + "!"
+	await get_tree().create_timer(2.0).timeout
+	
+	if return_is_it_your_turn_bool():
+		rolled_on_their_turn = true
+	
+	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
+	game_paused = false

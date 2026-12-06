@@ -454,7 +454,7 @@ func pressed_hole_in_board(hole_pressed : int) -> void:
 		return
 		
 	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice)
-	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array)
+	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice)
 
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
 	pass
@@ -500,8 +500,14 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 		
 	return target_hole_array
 	
-func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array) -> void:
+@rpc("any_peer", "call_local", "reliable")
+func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array, amount_of_moves : int) -> void:
+	game_paused = true
 	await update_game_state(target_hole_array, player_who_moved, hole_pressed)
+	
+	set_up_the_board(game_state)
+	
+	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " holes forward."
 	
 func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int):
 	var new_direction_of_target_hole = target_hole_array[1]
@@ -512,5 +518,10 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 	game_state[hole_pressed][1] = "none"
 	game_state[hole_pressed][2] = true
 	
+	game_state[new_target_hole][0] += 1
+	game_state[new_target_hole][1] = player_who_moved
+	game_state[new_target_hole][2] = new_direction_of_target_hole
+	
 func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String) -> Array:
-	return []
+	#lets assume its legal lol
+	return [true, 1]

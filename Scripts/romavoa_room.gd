@@ -19,6 +19,21 @@ var game_paused : bool = false
 var first_player : int = 0
 var game_started : bool = false
 var rolled_on_their_turn : bool = false
+var rolled_dice : int = 0
+
+var client_hole_movement_path : Array = [
+	50, 42, 43, 44, 45, 46, 24, 25, 26, 27, 28, 29, 30,
+	31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 7, 8,
+	9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+	23, 24, 46, 45, 44, 43, 42, 50
+]
+
+var host_hole_movement_path : Array = [
+	47, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+	16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29,
+	30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 5, 4, 3, 2,
+	1, 47
+]
 
 var dice_names_dictionary : Dictionary = {
 	1: "star",
@@ -28,60 +43,60 @@ var dice_names_dictionary : Dictionary = {
 }
 
 var game_state : Dictionary = {
-	1: [0, "none"],
-	2: [0, "none"],
-	3: [0, "none"],
-	4: [0, "none"],
-	5: [0, "none"],
-	6: [0, "none"],
-	7: [0, "none"],
-	8: [0, "none"],
-	9: [0, "none"],
-	10: [0, "none"],
-	11: [0, "none"],
-	12: [0, "none"],
-	13: [0, "none"],
-	14: [0, "none"],
-	15: [0, "none"],
-	16: [0, "none"],
-	17: [0, "none"],
-	18: [0, "none"],
-	19: [0, "none"],
-	20: [0, "none"],
-	21: [0, "none"],
-	22: [0, "none"],
-	23: [0, "none"],
-	24: [0, "none"],
-	25: [0, "none"],
-	26: [0, "none"],
-	27: [0, "none"],
-	28: [0, "none"],
-	29: [0, "none"],
-	30: [0, "none"],
-	31: [0, "none"],
-	32: [0, "none"],
-	33: [0, "none"],
-	34: [0, "none"],
-	35: [0, "none"],
-	36: [0, "none"],
-	37: [0, "none"],
-	38: [0, "none"],
-	39: [0, "none"],
-	40: [0, "none"],
-	41: [0, "none"],
-	42: [0, "none"],
-	43: [0, "none"],
-	44: [0, "none"],
-	45: [0, "none"], 
-	46: [0, "none"], 
-	47: [1, "client"], #client 1st spawn
-	48: [1, "client"], #client 2nd spawn
-	49: [1, "host"], #host 1st spawn
-	50: [1, "host"], #host 2nd spawn
-	51: [0, "none"], #client leftover 
-	52: [0, "none"], #client leftover 2
-	53: [0, "none"], #host leftover 
-	54: [0, "none"], #host left over 2
+	1: [0, "none", false],
+	2: [0, "none", false],
+	3: [0, "none", false],
+	4: [0, "none", false],
+	5: [0, "none", false],
+	6: [0, "none", false],
+	7: [0, "none", false],
+	8: [0, "none", false],
+	9: [0, "none", false],
+	10: [0, "none", false],
+	11: [0, "none", false],
+	12: [0, "none", false],
+	13: [0, "none", false],
+	14: [0, "none", false],
+	15: [0, "none", false],
+	16: [0, "none", false],
+	17: [0, "none", false],
+	18: [0, "none", false],
+	19: [0, "none", false],
+	20: [0, "none", false],
+	21: [0, "none", false],
+	22: [0, "none", false],
+	23: [0, "none", false],
+	24: [0, "none", false],
+	25: [0, "none", false],
+	26: [0, "none", false],
+	27: [0, "none", false],
+	28: [0, "none", false],
+	29: [0, "none", false],
+	30: [0, "none", false],
+	31: [0, "none", false],
+	32: [0, "none", false],
+	33: [0, "none", false],
+	34: [0, "none", false],
+	35: [0, "none", false],
+	36: [0, "none", false],
+	37: [0, "none", false],
+	38: [0, "none", false],
+	39: [0, "none", false],
+	40: [0, "none", false],
+	41: [0, "none", false],
+	42: [0, "none", false],
+	43: [0, "none", false],
+	44: [0, "none", false],
+	45: [0, "none", false], 
+	46: [0, "none", false], 
+	47: [1, "client", false], #client 1st spawn
+	48: [1, "client", false], #client 2nd spawn
+	49: [1, "host", false], #host 1st spawn
+	50: [1, "host", false], #host 2nd spawn
+	51: [0, "none", false], #client leftover 
+	52: [0, "none", false], #client leftover 2
+	53: [0, "none", false], #host leftover 
+	54: [0, "none", false], #host left over 2
 	"game_turn": 1
 }
 
@@ -171,6 +186,7 @@ func reset_all_variables() -> void:
 	first_player = 0
 	game_started = false
 	rolled_on_their_turn = false
+	rolled_dice = 0
 	
 	#NODE MANAGEMENT
 	player_choser.hide()
@@ -194,6 +210,10 @@ func _on_server_disconnected() -> void:
 	
 func set_up():
 	game_paused = true
+	
+	for i in range(1,51):
+		holes_nodes[i].pressed.connect(pressed_hole_in_board.bind(i))
+		
 	set_up_the_board(game_state)
 	
 	if Global.game_mode == 1:
@@ -393,6 +413,7 @@ func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
 		host_roll_lbl.text = str(score_rolled)
 	else:
 		client_roll_lbl.text = str(score_rolled)
+	rolled_dice = score_rolled
 	
 	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " rolled a " + str(score_rolled) + "!"
 	await get_tree().create_timer(2.0).timeout
@@ -402,3 +423,48 @@ func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
 	
 	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
 	game_paused = false
+
+func pressed_hole_in_board(hole_pressed : int) -> void:
+	if not return_is_it_your_turn_bool():
+		return
+		
+	if game_paused == true:
+		return
+		
+	if opp_player_disconnected:
+		return
+		
+	if not rolled_on_their_turn:
+		return
+		
+	if game_state[hole_pressed][0] == 0:
+		return
+		
+	if game_state[hole_pressed][1] != return_whose_turn_is_it_str():
+		return
+		
+	#CHECK IF LEGAL!
+	var is_my_move_legal_array = is_move_legal(hole_pressed, rolled_dice, return_whose_turn_is_it_str())
+	if not is_my_move_legal_array[0]:
+		illegal_move_message(return_whose_turn_is_it_str(), is_my_move_legal_array[1], hole_pressed, rolled_dice)
+		return
+		
+	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice)
+	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array)
+
+func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
+	pass
+	
+func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_moves : int) -> Array:
+	if player_who_moved == "host":
+		pass
+	else:
+		pass
+		
+	return []
+	
+func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array) -> void:
+	pass
+	
+func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String) -> Array:
+	return []

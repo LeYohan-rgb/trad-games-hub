@@ -1470,7 +1470,6 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_owxsc")
 icon = ExtResource("10_yslcy")
 expand_icon = true
 
-[connection signal="pressed" from="Control/romavoa_board_container/GridContainer/VBoxContainer21/hole_1" to="Control/romavoa_board_container" method="_on_hole_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/host_choser" to="." method="_on_first_player_choser_pressed" binds= [0]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/randomize_choser" to="." method="_on_first_player_choser_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/client_choser" to="." method="_on_first_player_choser_pressed" binds= [2]]

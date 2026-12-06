@@ -21,17 +21,21 @@ var game_started : bool = false
 var rolled_on_their_turn : bool = false
 var rolled_dice : int = 0
 
-var client_hole_movement_path : Array = [
+var host_hole_movement_path : Array = [
 	50, 42, 43, 44, 45, 46, 24, 25, 26, 27, 28, 29, 30,
 	31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 7, 8,
-	9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+	9, 10, 11, 12, 13, 14, 
+	#THE ZONE (starts at index 33)
+	15, 16, 17, 18, 19, 20, 21, 22,
 	23, 24, 46, 45, 44, 43, 42, 50
 ]
 
-var host_hole_movement_path : Array = [
+var client_hole_movement_path : Array = [
 	47, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
 	16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29,
-	30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 5, 4, 3, 2,
+	30, 31, 32, 
+	#THE ZONE (starts at index 33)
+	33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 5, 4, 3, 2,
 	1, 47
 ]
 
@@ -42,61 +46,61 @@ var dice_names_dictionary : Dictionary = {
 	4: "arrow"
 }
 
-var game_state : Dictionary = {
-	1: [0, "none", false],
-	2: [0, "none", false],
-	3: [0, "none", false],
-	4: [0, "none", false],
-	5: [0, "none", false],
-	6: [0, "none", false],
-	7: [0, "none", false],
-	8: [0, "none", false],
-	9: [0, "none", false],
-	10: [0, "none", false],
-	11: [0, "none", false],
-	12: [0, "none", false],
-	13: [0, "none", false],
-	14: [0, "none", false],
-	15: [0, "none", false],
-	16: [0, "none", false],
-	17: [0, "none", false],
-	18: [0, "none", false],
-	19: [0, "none", false],
-	20: [0, "none", false],
-	21: [0, "none", false],
-	22: [0, "none", false],
-	23: [0, "none", false],
-	24: [0, "none", false],
-	25: [0, "none", false],
-	26: [0, "none", false],
-	27: [0, "none", false],
-	28: [0, "none", false],
-	29: [0, "none", false],
-	30: [0, "none", false],
-	31: [0, "none", false],
-	32: [0, "none", false],
-	33: [0, "none", false],
-	34: [0, "none", false],
-	35: [0, "none", false],
-	36: [0, "none", false],
-	37: [0, "none", false],
-	38: [0, "none", false],
-	39: [0, "none", false],
-	40: [0, "none", false],
-	41: [0, "none", false],
-	42: [0, "none", false],
-	43: [0, "none", false],
-	44: [0, "none", false],
-	45: [0, "none", false], 
-	46: [0, "none", false], 
-	47: [1, "client", false], #client 1st spawn
-	48: [1, "client", false], #client 2nd spawn
-	49: [1, "host", false], #host 1st spawn
-	50: [1, "host", false], #host 2nd spawn
-	51: [0, "none", false], #client leftover 
-	52: [0, "none", false], #client leftover 2
-	53: [0, "none", false], #host leftover 
-	54: [0, "none", false], #host left over 2
+var game_state : Dictionary = { #true is moving forwards, false is returning
+	1: [0, "none", true],
+	2: [0, "none", true],
+	3: [0, "none", true],
+	4: [0, "none", true],
+	5: [0, "none", true],
+	6: [0, "none", true],
+	7: [0, "none", true],
+	8: [0, "none", true],
+	9: [0, "none", true],
+	10: [0, "none", true],
+	11: [0, "none", true],
+	12: [0, "none", true],
+	13: [0, "none", true],
+	14: [0, "none", true],
+	15: [0, "none", true],
+	16: [0, "none", true],
+	17: [0, "none", true],
+	18: [0, "none", true],
+	19: [0, "none", true],
+	20: [0, "none", true],
+	21: [0, "none", true],
+	22: [0, "none", true],
+	23: [0, "none", true],
+	24: [0, "none", true],
+	25: [0, "none", true],
+	26: [0, "none", true],
+	27: [0, "none", true],
+	28: [0, "none", true],
+	29: [0, "none", true],
+	30: [0, "none", true],
+	31: [0, "none", true],
+	32: [0, "none", true],
+	33: [0, "none", true],
+	34: [0, "none", true],
+	35: [0, "none", true],
+	36: [0, "none", true],
+	37: [0, "none", true],
+	38: [0, "none", true],
+	39: [0, "none", true],
+	40: [0, "none", true],
+	41: [0, "none", true],
+	42: [0, "none", true],
+	43: [0, "none", true],
+	44: [0, "none", true],
+	45: [0, "none", true], 
+	46: [0, "none", true], 
+	47: [1, "client", true], #client 1st spawn
+	48: [1, "client", true], #client 2nd spawn
+	49: [1, "host", true], #host 1st spawn
+	50: [1, "host", true], #host 2nd spawn
+	51: [0, "none", true], #client leftover 
+	52: [0, "none", true], #client leftover 2
+	53: [0, "none", true], #host leftover 
+	54: [0, "none", true], #host left over 2
 	"game_turn": 1
 }
 
@@ -455,16 +459,58 @@ func pressed_hole_in_board(hole_pressed : int) -> void:
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
 	pass
 	
-func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_moves : int) -> Array:
+func return_player_path_array(player_who_moved : String) -> Array:
 	if player_who_moved == "host":
-		pass
+		return host_hole_movement_path
 	else:
-		pass
+		return client_hole_movement_path
 		
-	return []
+func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_moves : int) -> Array:
+	var hole_selected : int = hole_pressed
+	var hole_pressed_direction : bool = game_state[hole_pressed][2]
+	var hole_path_index : int
+	var target_hole_array : Array = [0, true]  #the target hole, and the direction
+	var player_movement_path = return_player_path_array(player_who_moved)
+	
+	if player_who_moved == "host":
+		if hole_selected == 49:
+			hole_selected = 50
+	else:
+		if hole_selected == 48:
+			hole_selected = 47
+	
+	if hole_pressed_direction == true: #if it goes offbounds, it is checked beforehand
+		for i in range(len(player_movement_path)):
+			if player_movement_path[i] == hole_selected:
+				hole_path_index = i
+				break
+				
+		if hole_path_index >= 33: 
+			target_hole_array[1] = false
+		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
+		
+	else: #it is returning
+		for i in range(len(player_movement_path)):
+			if player_movement_path[len(player_movement_path) - 1 - i] == hole_selected:
+				hole_path_index = len(player_movement_path) - 1 - i
+				break
+		
+		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
+
+		
+	return target_hole_array
 	
 func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array) -> void:
-	pass
+	await update_game_state(target_hole_array, player_who_moved, hole_pressed)
+	
+func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int):
+	var new_direction_of_target_hole = target_hole_array[1]
+	var new_target_hole = target_hole_array[0]
+	
+	#the previous hole is now empty
+	game_state[hole_pressed][0] -= 1
+	game_state[hole_pressed][1] = "none"
+	game_state[hole_pressed][2] = true
 	
 func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String) -> Array:
 	return []

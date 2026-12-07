@@ -675,20 +675,33 @@ func announce_cannot_move(announce_no_legal_moves : bool, is_player_blocked : bo
 
 func calculate_who_won(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW
-	if multiplayer.is_server():
-		if game_state["my_captured"] > game_state["opp_captured"]: #host won
-			who_won = 0
-		elif game_state["opp_captured"] > game_state["my_captured"]: #client won
-			who_won = 1
-		else: #DRAW
-			who_won = 2
-	else:
-		if game_state["my_captured"] > game_state["opp_captured"]: #client won
-			who_won = 1
-		elif game_state["opp_captured"] > game_state["my_captured"]: #host won
-			who_won = 0
-		else: #DRAW
-			who_won = 2
+	
+	var are_there_still_players_pieces = [false, false] #my, opp
+	for i in range(1,14):
+		if game_state[i][1] == "my":
+			are_there_still_players_pieces[0] = true
+		if game_state[i][1] == "opp":
+			are_there_still_players_pieces[1] = true
+			
+	if are_there_still_players_pieces == [true, false]: #the host won
+		who_won = 0
+	elif are_there_still_players_pieces == [false, true]: #the client won
+		who_won = 1
+	else: #both have pieces
+		if multiplayer.is_server():
+			if game_state["my_captured"] > game_state["opp_captured"]: #host won
+				who_won = 0
+			elif game_state["opp_captured"] > game_state["my_captured"]: #client won
+				who_won = 1
+			else: #DRAW
+				who_won = 2
+		else:
+			if game_state["my_captured"] > game_state["opp_captured"]: #client won
+				who_won = 1
+			elif game_state["opp_captured"] > game_state["my_captured"]: #host won
+				who_won = 0
+			else: #DRAW
+				who_won = 2
 	
 	if who_won == 0:
 		if losing_message == 1:
@@ -1622,12 +1635,24 @@ func announce_cannot_move_bot(announce_no_legal_moves : bool, is_player_blocked 
 		
 func calculate_who_won_bot(losing_message : int):
 	var who_won : int = 0 #0 host, #1 client, #2 DRAW
-	if game_state["my_captured"] > game_state["opp_captured"]: #host won
+	var are_there_still_players_pieces = [false, false] #my, opp
+	for i in range(1,14):
+		if game_state[i][1] == "my":
+			are_there_still_players_pieces[0] = true
+		if game_state[i][1] == "opp":
+			are_there_still_players_pieces[1] = true
+			
+	if are_there_still_players_pieces == [true, false]: #the host won
 		who_won = 0
-	elif game_state["opp_captured"] > game_state["my_captured"]: #client won
+	elif are_there_still_players_pieces == [false, true]: #the client won
 		who_won = 1
-	else: #DRAW
-		who_won = 2
+	else:
+		if game_state["my_captured"] > game_state["opp_captured"]: #host won
+			who_won = 0
+		elif game_state["opp_captured"] > game_state["my_captured"]: #client won
+			who_won = 1
+		else: #DRAW
+			who_won = 2
 	
 	if who_won == 0:
 		if losing_message == 1:
@@ -2064,3 +2089,25 @@ func modulate_row_bot(row, player_who_moved, previous_pos, movement_array):
 		return
 		
 	row_nodes[row].get_node("CenterContainer/Sprite2D").modulate = client_modulate_color
+
+
+
+
+func _on_debug_1_btn_pressed() -> void:
+	throw_sticks_animation.rpc([1, 0, 0, 0], return_random_int_0_to_1())
+
+
+func _on_debug_2_btn_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_debug_3_btn_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_debug_4_btn_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_debug_5_btn_pressed() -> void:
+	pass # Replace with function body.

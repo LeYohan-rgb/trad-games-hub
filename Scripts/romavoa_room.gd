@@ -550,8 +550,12 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[hole_pressed][2] = [other_piece_direction, true]
 	
 	game_state[new_target_hole][0] += 1
-	game_state[new_target_hole][1] = player_who_moved
-	game_state[new_target_hole][2] = new_direction_of_target_hole
+	if game_state[new_target_hole][0] == 1:
+		game_state[new_target_hole][1] = [player_who_moved, "none"]
+		game_state[new_target_hole][2] = [new_direction_of_target_hole, true]
+	else:
+		game_state[new_target_hole][1] = player_who_moved
+		game_state[new_target_hole][2] = new_direction_of_target_hole
 	
 func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String, first_or_second_piece : int) -> Array:
 	#lets assume its legal lol

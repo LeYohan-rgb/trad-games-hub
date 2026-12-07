@@ -47,60 +47,60 @@ var dice_names_dictionary : Dictionary = {
 }
 
 var game_state : Dictionary = { #true is moving forwards, false is returning
-	1: [0, "none", true],
-	2: [0, "none", true],
-	3: [0, "none", true],
-	4: [0, "none", true],
-	5: [0, "none", true],
-	6: [0, "none", true],
-	7: [0, "none", true],
-	8: [0, "none", true],
-	9: [0, "none", true],
-	10: [0, "none", true],
-	11: [0, "none", true],
-	12: [0, "none", true],
-	13: [0, "none", true],
-	14: [0, "none", true],
-	15: [0, "none", true],
-	16: [0, "none", true],
-	17: [0, "none", true],
-	18: [0, "none", true],
-	19: [0, "none", true],
-	20: [0, "none", true],
-	21: [0, "none", true],
-	22: [0, "none", true],
-	23: [0, "none", true],
-	24: [0, "none", true],
-	25: [0, "none", true],
-	26: [0, "none", true],
-	27: [0, "none", true],
-	28: [0, "none", true],
-	29: [0, "none", true],
-	30: [0, "none", true],
-	31: [0, "none", true],
-	32: [0, "none", true],
-	33: [0, "none", true],
-	34: [0, "none", true],
-	35: [0, "none", true],
-	36: [0, "none", true],
-	37: [0, "none", true],
-	38: [0, "none", true],
-	39: [0, "none", true],
-	40: [0, "none", true],
-	41: [0, "none", true],
-	42: [0, "none", true],
-	43: [0, "none", true],
-	44: [0, "none", true],
-	45: [0, "none", true], 
-	46: [0, "none", true], 
-	47: [1, "client", true], #client 1st spawn
-	48: [1, "client", true], #client 2nd spawn
-	49: [1, "host", true], #host 1st spawn
-	50: [1, "host", true], #host 2nd spawn
-	51: [0, "none", true], #client leftover 
-	52: [0, "none", true], #client leftover 2
-	53: [0, "none", true], #host leftover 
-	54: [0, "none", true], #host left over 2
+	1: [0, ["none", "none"], [true, true]],
+	2: [0, ["none", "none"], [true, true]],
+	3: [0, ["none", "none"], [true, true]],
+	4: [0, ["none", "none"], [true, true]],
+	5: [0, ["none", "none"], [true, true]],
+	6: [0, ["none", "none"], [true, true]],
+	7: [0, ["none", "none"], [true, true]],
+	8: [0, ["none", "none"], [true, true]],
+	9: [0, ["none", "none"], [true, true]],
+	10: [0, ["none", "none"], [true, true]],
+	11: [0, ["none", "none"], [true, true]],
+	12: [0, ["none", "none"], [true, true]],
+	13: [0, ["none", "none"], [true, true]],
+	14: [0, ["none", "none"], [true, true]],
+	15: [0, ["none", "none"], [true, true]],
+	16: [0, ["none", "none"], [true, true]],
+	17: [0, ["none", "none"], [true, true]],
+	18: [0, ["none", "none"], [true, true]],
+	19: [0, ["none", "none"], [true, true]],
+	20: [0, ["none", "none"], [true, true]],
+	21: [0, ["none", "none"], [true, true]],
+	22: [0, ["none", "none"], [true, true]],
+	23: [0, ["none", "none"], [true, true]],
+	24: [0, ["none", "none"], [true, true]],
+	25: [0, ["none", "none"], [true, true]],
+	26: [0, ["none", "none"], [true, true]],
+	27: [0, ["none", "none"], [true, true]],
+	28: [0, ["none", "none"], [true, true]],
+	29: [0, ["none", "none"], [true, true]],
+	30: [0, ["none", "none"], [true, true]],
+	31: [0, ["none", "none"], [true, true]],
+	32: [0, ["none", "none"], [true, true]],
+	33: [0, ["none", "none"], [true, true]],
+	34: [0, ["none", "none"], [true, true]],
+	35: [0, ["none", "none"], [true, true]],
+	36: [0, ["none", "none"], [true, true]],
+	37: [0, ["none", "none"], [true, true]],
+	38: [0, ["none", "none"], [true, true]],
+	39: [0, ["none", "none"], [true, true]],
+	40: [0, ["none", "none"], [true, true]],
+	41: [0, ["none", "none"], [true, true]],
+	42: [0, ["none", "none"], [true, true]],
+	43: [0, ["none", "none"], [true, true]],
+	44: [0, ["none", "none"], [true, true]],
+	45: [0, ["none", "none"], [true, true]], 
+	46: [0, ["none", "none"], [true, true]], 
+	47: [1, ["client", "none"], [true, true]], #client 1st spawn
+	48: [1, ["client", "none"], [true, true]], #client 2nd spawn
+	49: [1, ["host", "none"], [true, true]], #host 1st spawn
+	50: [1, ["host", "none"], [true, true]], #host 2nd spawn
+	51: [0, ["none", "none"], [true, true]], #client leftover 
+	52: [0, ["none", "none"], [true, true]], #client leftover 2
+	53: [0, ["none", "none"], [true, true]], #host leftover 
+	54: [0, ["none", "none"], [true, true]], #host left over 2
 	"game_turn": 1
 }
 
@@ -428,7 +428,7 @@ func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
 	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
 	game_paused = false
 
-func pressed_hole_in_board(hole_pressed : int) -> void:
+func pressed_hole_in_board(hole_pressed : int, first_or_second_piece : int = 0) -> void:
 	if not return_is_it_your_turn_bool():
 		return
 		
@@ -444,16 +444,16 @@ func pressed_hole_in_board(hole_pressed : int) -> void:
 	if game_state[hole_pressed][0] == 0:
 		return
 		
-	if game_state[hole_pressed][1] != return_whose_turn_is_it_str():
+	if game_state[hole_pressed][1][0] != return_whose_turn_is_it_str():
 		return
 		
 	#CHECK IF LEGAL!
-	var is_my_move_legal_array = is_move_legal(hole_pressed, rolled_dice, return_whose_turn_is_it_str())
+	var is_my_move_legal_array = is_move_legal(hole_pressed, rolled_dice, return_whose_turn_is_it_str(), first_or_second_piece)
 	if not is_my_move_legal_array[0]:
 		illegal_move_message(return_whose_turn_is_it_str(), is_my_move_legal_array[1], hole_pressed, rolled_dice)
 		return
 		
-	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice)
+	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice, first_or_second_piece)
 	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice)
 
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
@@ -465,9 +465,9 @@ func return_player_path_array(player_who_moved : String) -> Array:
 	else:
 		return client_hole_movement_path
 		
-func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_moves : int) -> Array:
+func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_moves : int, first_or_second_piece : int) -> Array:
 	var hole_selected : int = hole_pressed
-	var hole_pressed_direction : bool = game_state[hole_pressed][2]
+	var hole_pressed_direction : bool = game_state[hole_pressed][2][first_or_second_piece]
 	var hole_path_index : int
 	var target_hole_array : Array = [0, true]  #the target hole, and the direction
 	var player_movement_path = return_player_path_array(player_who_moved)
@@ -501,27 +501,58 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 	return target_hole_array
 	
 @rpc("any_peer", "call_local", "reliable")
-func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array, amount_of_moves : int) -> void:
+func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array, amount_of_moves : int, first_or_second_piece : int) -> void:
 	game_paused = true
-	await update_game_state(target_hole_array, player_who_moved, hole_pressed)
+	await update_game_state(target_hole_array, player_who_moved, hole_pressed, first_or_second_piece)
 	
 	set_up_the_board(game_state)
 	
 	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " holes forward."
+	await get_tree().create_timer(2.0).timeout
 	
-func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int):
+	go_to_next_turn()
+	
+func go_to_next_turn():
+	game_state["game_turn"] += 1
+	turn_lbl.text = "TURN " + str(game_state["game_turn"])
+	
+	#reset roll counters
+	host_roll_lbl.text = ""
+	client_roll_lbl.text = ""
+	
+	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
+
+	rolled_on_their_turn = false
+	if return_is_it_your_turn_bool():
+		roll_btn.show()
+		
+	game_paused = false
+
+func return_opp_0_or_1(num) -> int:
+	if num == 0:
+		return 1
+	else:
+		return 0
+		
+#this
+func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int, first_or_second_piece : int):
 	var new_direction_of_target_hole = target_hole_array[1]
 	var new_target_hole = target_hole_array[0]
 	
 	#the previous hole is now empty
 	game_state[hole_pressed][0] -= 1
-	game_state[hole_pressed][1] = "none"
-	game_state[hole_pressed][2] = true
+	if game_state[hole_pressed][0] == 0:
+		game_state[hole_pressed][1] = ["none", "none"]
+		game_state[hole_pressed][2] = [true, true]
+	else:
+		var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
+		game_state[hole_pressed][1] = [player_who_moved, "none"]
+		game_state[hole_pressed][2] = [other_piece_direction, true]
 	
 	game_state[new_target_hole][0] += 1
 	game_state[new_target_hole][1] = player_who_moved
 	game_state[new_target_hole][2] = new_direction_of_target_hole
 	
-func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String) -> Array:
+func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String, first_or_second_piece : int) -> Array:
 	#lets assume its legal lol
 	return [true, 1]

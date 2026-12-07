@@ -300,14 +300,14 @@ func set_up_the_board(state : Dictionary) -> void:
 			if state[i][0] == 0:
 				holes_nodes[i].icon = load("res://Graphics/romavoa_game/emtpy_hole.png")
 			elif state[i][0] == 1:
-				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece.png")
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1][0] + "_piece.png")
 			else:
-				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece_2.png")
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1][0] + "_piece_2.png")
 		else:
 			if state[i][0] == 0:
 				holes_nodes[i].icon = load("res://Graphics/romavoa_game/no_hole.png")
 			else:
-				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1] + "_piece.png")
+				holes_nodes[i].icon = load("res://Graphics/romavoa_game/" + state[i][1][0] + "_piece.png")
 
 
 func _on_first_player_choser_pressed(selection_mode: int) -> void:
@@ -454,7 +454,7 @@ func pressed_hole_in_board(hole_pressed : int, first_or_second_piece : int = 0) 
 		return
 		
 	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice, first_or_second_piece)
-	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice)
+	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice, first_or_second_piece)
 
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
 	pass
@@ -538,6 +538,7 @@ func return_opp_0_or_1(num) -> int:
 func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int, first_or_second_piece : int):
 	var new_direction_of_target_hole = target_hole_array[1]
 	var new_target_hole = target_hole_array[0]
+	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
 	
 	#the previous hole is now empty
 	game_state[hole_pressed][0] -= 1
@@ -545,7 +546,6 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[hole_pressed][1] = ["none", "none"]
 		game_state[hole_pressed][2] = [true, true]
 	else:
-		var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
 		game_state[hole_pressed][1] = [player_who_moved, "none"]
 		game_state[hole_pressed][2] = [other_piece_direction, true]
 	
@@ -554,9 +554,47 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[new_target_hole][1] = [player_who_moved, "none"]
 		game_state[new_target_hole][2] = [new_direction_of_target_hole, true]
 	else:
-		game_state[new_target_hole][1] = player_who_moved
-		game_state[new_target_hole][2] = new_direction_of_target_hole
+		game_state[new_target_hole][1] = [player_who_moved, player_who_moved]
+		game_state[new_target_hole][2] = [other_piece_direction, new_direction_of_target_hole]
 	
 func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String, first_or_second_piece : int) -> Array:
+	#0 -either the player moves second piece before the first one left.
+	#1 -either the piece goes offbounds
+	 
 	#lets assume its legal lol
-	return [true, 1]
+	var legal_array : Array = [true, 1]
+	var player_movement_path = return_player_path_array(player_who_rolled)
+	var hole_selected_direction = game_state[hole_pressed][2][first_or_second_piece]
+	var hole_selected = hole_pressed
+	var hole_path_index : int
+	
+	if player_who_rolled == "host":
+		if hole_selected == 49:
+			hole_selected = 50
+	else:
+		if hole_selected == 48:
+			hole_selected = 47
+			
+	if hole_selected_direction == true: #if it goes offbounds, it is checked beforehand
+		for i in range(len(player_movement_path)):
+			if player_movement_path[i] == hole_selected:
+				hole_path_index = i
+				break
+			
+		if hole_path_index + number_of_moves <= len(player_movement_path) - 1: #does not go off bounds
+			legal_array[0] = true
+		else:
+			legal_array[0] = false
+		
+	else: #it is returning
+		for i in range(len(player_movement_path)):
+			if player_movement_path[len(player_movement_path) - 1 - i] == hole_selected:
+				hole_path_index = len(player_movement_path) - 1 - i
+				break
+				
+		if hole_path_index - number_of_moves >= 0: #does not go off bounds
+			legal_array[0] = true
+		else:
+			legal_array[0] = false
+	
+	return legal_array

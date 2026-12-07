@@ -80,6 +80,11 @@ var game_state : Dictionary = { #THE GAME STATE IS RELATIVE. [no, my_or_opp, dir
 }
 
 @onready var skip_btn = $main_container/sticks_container/top_space/skip_debug_btn
+@onready var debug_1_btn = $main_container/sticks_container/top_space/debug_1_btn
+@onready var debug_2_btn = $main_container/sticks_container/top_space/debug_2_btn
+@onready var debug_3_btn = $main_container/sticks_container/top_space/debug_3_btn
+@onready var debug_4_btn = $main_container/sticks_container/top_space/debug_4_btn
+@onready var debug_5_btn = $main_container/sticks_container/top_space/debug_5_btn
 
 var entire_screen_fade_out = 0.25
 var plr_disconnected_index : int = 0
@@ -112,6 +117,14 @@ func _ready() -> void:
 		
 		if Global.is_debugging:
 			appear_skip_btn()
+			
+	if Global.is_debugging and Global.game_mode == 1:
+		appear_skip_btn()
+		debug_1_btn.show()
+		debug_2_btn.show()
+		debug_3_btn.show()
+		debug_4_btn.show()
+		debug_5_btn.show()
 
 func appear_skip_btn():
 	skip_btn.show()
@@ -428,8 +441,6 @@ func throw_sticks_animation(my_array, some_random_int):
 			total_sum += my_array[i]
 		if total_sum == 0:
 			total_sum = 5
-		if Global.is_debugging == true:
-			total_sum = 2
 			
 		if game_started == false:
 			message_lbl.text = client_or_host_player_name_str("host") + " landed a " + str(total_sum) + "!"
@@ -2094,20 +2105,20 @@ func modulate_row_bot(row, player_who_moved, previous_pos, movement_array):
 
 
 func _on_debug_1_btn_pressed() -> void:
-	throw_sticks_animation.rpc([1, 0, 0, 0], return_random_int_0_to_1())
+	throw_sticks_animation([1, 0, 0, 0], return_random_int_0_to_1())
 
 
 func _on_debug_2_btn_pressed() -> void:
-	pass # Replace with function body.
+	throw_sticks_animation([1, 1, 0, 0], return_random_int_0_to_1())
 
 
 func _on_debug_3_btn_pressed() -> void:
-	pass # Replace with function body.
+	throw_sticks_animation([1, 1, 1, 0], return_random_int_0_to_1())
 
 
 func _on_debug_4_btn_pressed() -> void:
-	pass # Replace with function body.
+	throw_sticks_animation([1, 1, 1, 1], return_random_int_0_to_1())
 
 
 func _on_debug_5_btn_pressed() -> void:
-	pass # Replace with function body.
+	throw_sticks_animation([0, 0, 0, 0], return_random_int_0_to_1())

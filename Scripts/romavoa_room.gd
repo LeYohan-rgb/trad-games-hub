@@ -465,7 +465,9 @@ func illegal_move_message(player_who_moved : String, illegal_message : int, hole
 	else: #piece goes off bounds
 		message_lbl.text = "You cannot move this piece with a roll of %d!" % amount_of_moves
 	await get_tree().create_timer(2.0).timeout
-	game_paused = true
+	
+	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
+	game_paused = false
 	
 func return_player_path_array(player_who_moved : String) -> Array:
 	if player_who_moved == "host":
@@ -493,7 +495,7 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 				hole_path_index = i
 				break
 				
-		if hole_path_index >= 33: 
+		if hole_path_index + num_of_moves >= 33: 
 			target_hole_array[1] = false
 		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
 		
@@ -503,9 +505,10 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 				hole_path_index = len(player_movement_path) - 1 - i
 				break
 		
+		target_hole_array[1] = false
 		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
 
-		
+	print(target_hole_array)
 	return target_hole_array
 	
 @rpc("any_peer", "call_local", "reliable")
@@ -597,7 +600,7 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 	else: #it is returning
 		for i in range(len(player_movement_path)):
 			if player_movement_path[len(player_movement_path) - 1 - i] == hole_selected:
-				hole_path_index = len(player_movement_path) - 1 - i
+				hole_path_index = i + 1
 				break
 				
 		if hole_path_index - number_of_moves >= 0: #does not go off bounds

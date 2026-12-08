@@ -21,6 +21,7 @@ var game_started : bool = false
 var rolled_on_their_turn : bool = false
 var rolled_dice : int = 0
 
+	
 var host_hole_movement_path : Array = [
 	50, 42, 43, 44, 45, 46, 24, 25, 26, 27, 28, 29, 30,
 	31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 7, 8,
@@ -612,22 +613,46 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 	
 	#if the player is the host, if the selected hole is 50 (no matter 50 or 49), if the host leftsover are empty (that means both pieces on scene), if the num of pieces
 	#at the start is less than 2, that means at least one piece is out on board
-	if player_who_rolled == "host" and hole_selected == 50 and game_state[53] == 0 and game_state[54] == 0 and no_of_pieces_at_the_start_host < 2:
+	if player_who_rolled == "host" and hole_selected == 50 and game_state[53][0] == 0 and game_state[54][0] == 0 and no_of_pieces_at_the_start_host < 2:
 		var other_piece_left_the_branch : bool = false
+		var other_piece_location : int
 		for i in range(6, 49):
 			if game_state[player_movement_path[i]][1][0] == "host":
-				other_piece_left_the_branch = true
+				other_piece_location = player_movement_path[i]
+				break
 				
-		if other_piece_left_the_branch == false:
-			legal_array = [false, 0]
+		#okay the conditions are the following:
+		#1- the other_piece_location IS NOT the starting position
+		#2- if the other_piece_location is within the five holes, ITS DIRECTION MUST NOT BE FALSE
+		if other_piece_location == hole_selected:
+			pass
+		else:
+			if other_piece_location in [42, 43, 44, 45, 46]:
+				if game_state[other_piece_location][2][0] == true:
+					legal_array = [false, 0]
+				else:
+					pass
+			else:
+				pass
 			
-	if player_who_rolled == "client" and hole_selected == 47 and game_state[51] == 0 and game_state[52] == 0 and no_of_pieces_at_the_start_client < 2:
+	if player_who_rolled == "client" and hole_selected == 47 and game_state[51][0] == 0 and game_state[52][0] == 0 and no_of_pieces_at_the_start_client < 2:
 		var other_piece_left_the_branch : bool = false
+		var other_piece_location : int
+		
 		for i in range(6, 49):
 			if game_state[player_movement_path[i]][1][0] == "client":
-				other_piece_left_the_branch = true
+				other_piece_location = player_movement_path[i]
+				break
 				
-		if other_piece_left_the_branch == false:
-			legal_array[0] = [false, 0]
+		if other_piece_location == hole_selected:
+			pass
+		else:
+			if other_piece_location in [1, 2, 3, 4, 5]:
+				if game_state[other_piece_location][2][0] == true:
+					legal_array = [false, 0]
+				else:
+					pass
+			else:
+				pass
 			
 	return legal_array

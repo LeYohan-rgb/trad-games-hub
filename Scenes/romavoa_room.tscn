@@ -1388,6 +1388,35 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 25
 text = "PLAYER 2"
 
+[node name="x_dice_choser" type="HBoxContainer" parent="Control/Control3" unique_id=1653366381]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.75900006
+offset_left = -203.0
+offset_top = -21.5
+offset_right = 200.0
+offset_bottom = 27.002995
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="choser_1" type="Button" parent="Control/Control3/x_dice_choser" unique_id=831417064]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "1"
+
+[node name="choser_14" type="Button" parent="Control/Control3/x_dice_choser" unique_id=56269967]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "14"
+
 [node name="roll_btn" type="Button" parent="Control/Control3" unique_id=645958684]
 visible = false
 layout_mode = 1

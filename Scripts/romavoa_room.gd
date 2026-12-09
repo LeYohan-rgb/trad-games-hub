@@ -11,6 +11,9 @@ extends VBoxContainer
 @onready var host_roll_lbl = $Control/dice_control/dice_container/host_roll_lbl
 @onready var client_roll_lbl = $Control/dice_control/dice_container/client_roll_lbl
 @onready var turn_lbl = $opp_player_panel/turn_panel/Label
+@onready var choser_1 = $Control/Control3/x_dice_choser/choser_1
+@onready var choser_14 = $Control/Control3/x_dice_choser/choser_14
+
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
@@ -196,6 +199,8 @@ func reset_all_variables() -> void:
 	#NODE MANAGEMENT
 	player_choser.hide()
 	roll_btn.hide()
+	choser_1.hide()
+	choser_14.hide()
 	
 	#LABEL MANAGEMENT
 	host_roll_lbl.text = ""
@@ -366,7 +371,15 @@ func _on_roll_btn_pressed() -> void:
 	if opp_player_disconnected:
 		return
 		
-	roll_dice.rpc(return_roll_array(), return_whose_turn_is_it_str())
+	var my_roll_array = return_roll_array()
+	var my_roll_score = set_up_roll_dice_score(my_roll_array)
+	
+	#GOT THE X.
+	#THERE ARE MANY SCENARIOS: ONE,
+	if my_roll_score == 14:
+		pass
+		
+	roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str())
 	roll_btn.hide()
 
 func return_roll_array() -> Array:
@@ -425,6 +438,8 @@ func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
 	
 	if return_is_it_your_turn_bool():
 		rolled_on_their_turn = true
+		
+	#CHECK IF THERE ISSS A LEGAL MOVE AVAILABLE WITH YOUR ROLL!
 	
 	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
 	game_paused = false
@@ -462,8 +477,11 @@ func illegal_move_message(player_who_moved : String, illegal_message : int, hole
 	
 	if illegal_message == 0: #piece did not leave first 5 places
 		message_lbl.text = "Before entering the board, the other piece needs to exit the first five holes."
-	else: #piece goes off bounds
+	elif illegal_message == 1: #piece goes off bounds
 		message_lbl.text = "You cannot move this piece with a roll of %d!" % amount_of_moves
+	else: #rolled a num other than 3,2,1 at a later stage
+		message_lbl.text = "You must roll a 3, 2, or 1 to move a piece on the last side of the board."
+		
 	await get_tree().create_timer(2.0).timeout
 	
 	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
@@ -586,6 +604,12 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 		if hole_selected == 48:
 			hole_selected = 47
 			
+	#zeroeth condition
+	if hole_selected_direction == false and number_of_moves not in [3, 2, 1]:
+		legal_array = [false, 2]
+			
+			
+	#first condition
 	if hole_selected_direction == true: #if it goes offbounds, it is checked beforehand
 		for i in range(len(player_movement_path)):
 			if player_movement_path[i] == hole_selected:
@@ -593,7 +617,7 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 				break
 			
 		if hole_path_index + number_of_moves <= len(player_movement_path) - 1: #does not go off bounds
-			legal_array[0] = true
+			pass
 		else:
 			legal_array[0] = false
 		
@@ -604,7 +628,7 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 				break
 				
 		if hole_path_index - number_of_moves >= 0: #does not go off bounds
-			legal_array[0] = true
+			pass
 		else:
 			legal_array[0] = false
 			

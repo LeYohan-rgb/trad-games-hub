@@ -376,12 +376,18 @@ func _on_roll_btn_pressed() -> void:
 	
 	#GOT THE X.
 	#THERE ARE MANY SCENARIOS: ONE,
+	var dictionary_legal_14_or_1 : Dictionary = {
+		14: [false, false],
+		1: [false, false],
+	}
+	
+	if Global.is_debugging:
+		my_roll_score = 14
+		my_roll_array = [0, 0, 1, 0]
+		
 	if my_roll_score == 14:
-		var dictionary_legal_14_or_1 : Dictionary = {
-			14: [false, false],
-			1: [false, false],
-		}
 		var amount_of_pieces : Array = count_num_of_pieces()
+		print(amount_of_pieces, "amount of pieces supposedly")
 		if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
 			if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
 				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
@@ -408,7 +414,26 @@ func _on_roll_btn_pressed() -> void:
 					dictionary_legal_14_or_1[1][0] = true
 		else:
 			pass
-		
+	
+		if dictionary_legal_14_or_1[14] == [false, false] and dictionary_legal_14_or_1[1] == [false, false]: #no legal move
+			pass
+			#SKIP INVALID TURN, BUT I DONT HAVE INVALID TURN YET
+		elif dictionary_legal_14_or_1[14].has(true) and dictionary_legal_14_or_1[1].has(true): #both 14 and 1 are possible
+			choser_1.show()
+			choser_14.show()
+			roll_btn.hide()
+			message_lbl.text = "Choose whether to roll a 14 or a 1."
+			set_up_roll_dice_sprites(my_roll_array)
+			return
+		elif dictionary_legal_14_or_1[14].has(true) and not dictionary_legal_14_or_1[1].has(true): #only 14 is possible
+			roll_btn.hide()
+			roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str(), true, 14)
+			return
+		elif not dictionary_legal_14_or_1[14].has(true) and dictionary_legal_14_or_1.has(true): #only 1 is possible
+			roll_btn.hide()
+			roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str(), true, 1)
+			return
+	
 	roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str())
 	roll_btn.hide()
 
@@ -419,6 +444,8 @@ func count_num_of_pieces() -> Array:
 		if game_state[i][1][0] == return_whose_turn_is_it_str():
 			amount_of_pieces += game_state[i][0]
 			pieces_array[1].append(i)
+			
+	pieces_array[0] = amount_of_pieces
 			
 	return pieces_array
 			
@@ -462,11 +489,17 @@ func set_up_roll_dice_score(rolled_array : Array) -> int:
 		return 10
 	
 @rpc("any_peer", "call_local", "reliable")
-func roll_dice(rolled_array : Array, player_who_rolled : String) -> void:
+func roll_dice(rolled_array : Array, player_who_rolled : String, scored_14_or_1 : bool = false, scored_14_or_1_value : int = 0) -> void:
 	game_paused = true
-	set_up_roll_dice_sprites(rolled_array)
+	var my_rolled_array = rolled_array
+		
+	set_up_roll_dice_sprites(my_rolled_array)
 	
-	var score_rolled : int = set_up_roll_dice_score(rolled_array)
+	var score_rolled : int = set_up_roll_dice_score(my_rolled_array)
+	
+	if scored_14_or_1:
+		score_rolled = scored_14_or_1_value
+	
 	if player_who_rolled == "host":
 		host_roll_lbl.text = str(score_rolled)
 	else:
@@ -723,3 +756,9 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 				pass
 			
 	return legal_array
+
+
+func _on_choser_14_or_1_pressed(roll_chosen: int) -> void:
+	choser_1.hide()
+	choser_14.hide()
+	roll_dice.rpc([0, 0, 1, 0], return_whose_turn_is_it_str(), true, roll_chosen)

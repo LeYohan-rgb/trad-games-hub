@@ -377,11 +377,51 @@ func _on_roll_btn_pressed() -> void:
 	#GOT THE X.
 	#THERE ARE MANY SCENARIOS: ONE,
 	if my_roll_score == 14:
-		pass
+		var dictionary_legal_14_or_1 : Dictionary = {
+			14: [false, false],
+			1: [false, false],
+		}
+		var amount_of_pieces : Array = count_num_of_pieces()
+		if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
+			if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[14][0] = true
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 1):
+					dictionary_legal_14_or_1[14][1] = true
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[1][0] = true
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 1):
+					dictionary_legal_14_or_1[1][1] = true
+			else: #TWO PIECES ON DIFFERENT HOLES
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[14][0] = true
+				if is_move_legal(amount_of_pieces[1][1], 14, return_whose_turn_is_it_str(), 1):
+					dictionary_legal_14_or_1[14][1] = true
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[1][0] = true
+				if is_move_legal(amount_of_pieces[1][1], 1, return_whose_turn_is_it_str(), 1):
+					dictionary_legal_14_or_1[1][1] = true
+		elif amount_of_pieces[0] == 1: #ONLY ONE PIECE
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[14][0] = true
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+					dictionary_legal_14_or_1[1][0] = true
+		else:
+			pass
 		
 	roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str())
 	roll_btn.hide()
 
+func count_num_of_pieces() -> Array:
+	var amount_of_pieces : int = 0
+	var pieces_array : Array = [0, []] #amount, index of first, index of second
+	for i in range(1, 51):
+		if game_state[i][1][0] == return_whose_turn_is_it_str():
+			amount_of_pieces += game_state[i][0]
+			pieces_array[1].append(i)
+			
+	return pieces_array
+			
 func return_roll_array() -> Array:
 	var placeholder_array = [0, 0, 0, 0]
 	for i in range(4):

@@ -387,7 +387,6 @@ func _on_roll_btn_pressed() -> void:
 		
 	if my_roll_score == 14:
 		var amount_of_pieces : Array = count_num_of_pieces()
-		print(amount_of_pieces, "amount of pieces supposedly")
 		if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
 			if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
 				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
@@ -401,11 +400,11 @@ func _on_roll_btn_pressed() -> void:
 			else: #TWO PIECES ON DIFFERENT HOLES
 				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
 					dictionary_legal_14_or_1[14][0] = true
-				if is_move_legal(amount_of_pieces[1][1], 14, return_whose_turn_is_it_str(), 1):
+				if is_move_legal(amount_of_pieces[1][1], 14, return_whose_turn_is_it_str(), 0):
 					dictionary_legal_14_or_1[14][1] = true
 				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
 					dictionary_legal_14_or_1[1][0] = true
-				if is_move_legal(amount_of_pieces[1][1], 1, return_whose_turn_is_it_str(), 1):
+				if is_move_legal(amount_of_pieces[1][1], 1, return_whose_turn_is_it_str(), 0):
 					dictionary_legal_14_or_1[1][1] = true
 		elif amount_of_pieces[0] == 1: #ONLY ONE PIECE
 				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
@@ -508,11 +507,35 @@ func roll_dice(rolled_array : Array, player_who_rolled : String, scored_14_or_1 
 	
 	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " rolled a " + str(score_rolled) + "!"
 	await get_tree().create_timer(2.0).timeout
+		
+	#CHECK IF THERE ISSS A LEGAL MOVE AVAILABLE WITH YOUR ROLL!
+	var array_legal_pieces : Array = [false, false]
+	var amount_of_pieces : Array = count_num_of_pieces()
+	if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
+		if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+				array_legal_pieces[0] = true
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 1):
+				array_legal_pieces[1] = true
+		else: #TWO PIECES ON DIFFERENT HOLES
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+				array_legal_pieces[0] = true
+			if is_move_legal(amount_of_pieces[1][1], score_rolled, return_whose_turn_is_it_str(), 0):
+				array_legal_pieces[1] = true
+	elif amount_of_pieces[0] == 1: #ONLY ONE PIECE
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+				array_legal_pieces[0] = true
+	else:
+		pass
+		
+	if array_legal_pieces == [false, false]: #NO LEGAL MOOOOOVES
+		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " has no legal moves."
+		await get_tree().create_timer(2.0).timeout
+		go_to_next_turn()
+		return
 	
 	if return_is_it_your_turn_bool():
 		rolled_on_their_turn = true
-		
-	#CHECK IF THERE ISSS A LEGAL MOVE AVAILABLE WITH YOUR ROLL!
 	
 	message_lbl.text = "It's " + return_player_name_string(return_whose_turn_is_it_str()) + "'s turn!"
 	game_paused = false

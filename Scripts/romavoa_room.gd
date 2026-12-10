@@ -36,7 +36,7 @@ var host_hole_movement_path : Array = [
 
 var client_hole_movement_path : Array = [ #48 is final index -> 49 length
 	47, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-	16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29,
+	16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
 	30, 31, 32, 
 	#THE ZONE (starts at index 33)
 	33, 34, 35, 36, 37, 38, 39, 40, 41, 6, 5, 4, 3, 2,
@@ -389,27 +389,32 @@ func _on_roll_btn_pressed() -> void:
 		var amount_of_pieces : Array = count_num_of_pieces()
 		if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
 			if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
-				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+				#BUG
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[14][0] = true
-				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 1):
+					print("legal1")
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 1)[0]:
 					dictionary_legal_14_or_1[14][1] = true
-				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+					print("legal2")
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[1][0] = true
-				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 1):
+					print("legal3")
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 1)[0]:
 					dictionary_legal_14_or_1[1][1] = true
+					print("legal4")
 			else: #TWO PIECES ON DIFFERENT HOLES
-				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[14][0] = true
-				if is_move_legal(amount_of_pieces[1][1], 14, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][1], 14, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[14][1] = true
-				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[1][0] = true
-				if is_move_legal(amount_of_pieces[1][1], 1, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][1], 1, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[1][1] = true
 		elif amount_of_pieces[0] == 1: #ONLY ONE PIECE
-				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][0], 14, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[14][0] = true
-				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0):
+				if is_move_legal(amount_of_pieces[1][0], 1, return_whose_turn_is_it_str(), 0)[0]:
 					dictionary_legal_14_or_1[1][0] = true
 		else:
 			pass
@@ -513,17 +518,17 @@ func roll_dice(rolled_array : Array, player_who_rolled : String, scored_14_or_1 
 	var amount_of_pieces : Array = count_num_of_pieces()
 	if amount_of_pieces[0] == 2: #TWO PIECES ON BOARD
 		if amount_of_pieces[1].size() == 1: #TWO PIECES ON THE SAME HOLE
-			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0)[0]:
 				array_legal_pieces[0] = true
-			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 1):
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 1)[0]:
 				array_legal_pieces[1] = true
 		else: #TWO PIECES ON DIFFERENT HOLES
-			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0)[0]:
 				array_legal_pieces[0] = true
-			if is_move_legal(amount_of_pieces[1][1], score_rolled, return_whose_turn_is_it_str(), 0):
+			if is_move_legal(amount_of_pieces[1][1], score_rolled, return_whose_turn_is_it_str(), 0)[0]:
 				array_legal_pieces[1] = true
 	elif amount_of_pieces[0] == 1: #ONLY ONE PIECE
-			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0):
+			if is_move_legal(amount_of_pieces[1][0], score_rolled, return_whose_turn_is_it_str(), 0)[0]:
 				array_legal_pieces[0] = true
 	else:
 		pass
@@ -566,6 +571,7 @@ func pressed_hole_in_board(hole_pressed : int, first_or_second_piece : int = 0) 
 		return
 		
 	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice, first_or_second_piece)
+	print("target_hole_arr", target_hole_array)
 	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice, first_or_second_piece)
 
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
@@ -632,11 +638,17 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 	
 	set_up_the_board(game_state)
 	
-	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " holes forward."
+	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " " + return_holes_plural(amount_of_moves) + " forward."
 	await get_tree().create_timer(2.0).timeout
 	
 	go_to_next_turn()
 	
+func return_holes_plural(num) -> String:
+	if num == 1:
+		return "hole"
+	else:
+		return "holes"
+	 
 func go_to_next_turn():
 	game_state["game_turn"] += 1
 	turn_lbl.text = "TURN " + str(game_state["game_turn"])
@@ -663,7 +675,7 @@ func return_opp_0_or_1(num) -> int:
 func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int, first_or_second_piece : int):
 	var new_direction_of_target_hole = target_hole_array[1]
 	var new_target_hole = target_hole_array[0]
-	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
+	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)] #issue here. otherpiecedirec, true
 	
 	#the previous hole is now empty
 	game_state[hole_pressed][0] -= 1
@@ -679,6 +691,7 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[new_target_hole][1] = [player_who_moved, "none"]
 		game_state[new_target_hole][2] = [new_direction_of_target_hole, true]
 	else:
+		prints("DOUBLE HOLE UPDATE", other_piece_direction, new_direction_of_target_hole)
 		game_state[new_target_hole][1] = [player_who_moved, player_who_moved]
 		game_state[new_target_hole][2] = [other_piece_direction, new_direction_of_target_hole]
 	
@@ -777,7 +790,7 @@ func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled 
 					pass
 			else:
 				pass
-			
+
 	return legal_array
 
 

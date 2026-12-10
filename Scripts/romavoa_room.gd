@@ -433,7 +433,7 @@ func _on_roll_btn_pressed() -> void:
 			roll_btn.hide()
 			roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str(), true, 14)
 			return
-		elif not dictionary_legal_14_or_1[14].has(true) and dictionary_legal_14_or_1.has(true): #only 1 is possible
+		elif not dictionary_legal_14_or_1[14].has(true) and dictionary_legal_14_or_1[1].has(true): #only 1 is possible
 			roll_btn.hide()
 			roll_dice.rpc(my_roll_array, return_whose_turn_is_it_str(), true, 1)
 			return
@@ -571,7 +571,6 @@ func pressed_hole_in_board(hole_pressed : int, first_or_second_piece : int = 0) 
 		return
 		
 	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice, first_or_second_piece)
-	print("target_hole_arr", target_hole_array)
 	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice, first_or_second_piece)
 
 func illegal_move_message(player_who_moved : String, illegal_message : int, hole_selected : int, amount_of_moves : int) -> void:
@@ -628,7 +627,6 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 		target_hole_array[1] = false
 		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
 
-	print(target_hole_array)
 	return target_hole_array
 	
 @rpc("any_peer", "call_local", "reliable")
@@ -675,7 +673,9 @@ func return_opp_0_or_1(num) -> int:
 func update_game_state(target_hole_array : Array, player_who_moved : String, hole_pressed : int, first_or_second_piece : int):
 	var new_direction_of_target_hole = target_hole_array[1]
 	var new_target_hole = target_hole_array[0]
-	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)] #issue here. otherpiecedirec, true
+	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
+	if game_state[new_target_hole][0] == 1: #if there was already a piece there
+		other_piece_direction = game_state[new_target_hole][2][0]
 	
 	#the previous hole is now empty
 	game_state[hole_pressed][0] -= 1
@@ -691,7 +691,6 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[new_target_hole][1] = [player_who_moved, "none"]
 		game_state[new_target_hole][2] = [new_direction_of_target_hole, true]
 	else:
-		prints("DOUBLE HOLE UPDATE", other_piece_direction, new_direction_of_target_hole)
 		game_state[new_target_hole][1] = [player_who_moved, player_who_moved]
 		game_state[new_target_hole][2] = [other_piece_direction, new_direction_of_target_hole]
 	

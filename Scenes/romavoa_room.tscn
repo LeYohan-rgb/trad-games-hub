@@ -1417,6 +1417,20 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 25
 text = "14"
 
+[node name="choser_forward" type="Button" parent="Control/Control3/x_dice_choser" unique_id=613257088]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "FORWARD"
+
+[node name="choser_backward" type="Button" parent="Control/Control3/x_dice_choser" unique_id=716752230]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "BACKWARD"
+
 [node name="roll_btn" type="Button" parent="Control/Control3" unique_id=645958684]
 visible = false
 layout_mode = 1
@@ -1504,4 +1518,6 @@ expand_icon = true
 [connection signal="pressed" from="Control/Control3/player_choser_container/client_choser" to="." method="_on_first_player_choser_pressed" binds= [2]]
 [connection signal="pressed" from="Control/Control3/x_dice_choser/choser_1" to="." method="_on_choser_14_or_1_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/x_dice_choser/choser_14" to="." method="_on_choser_14_or_1_pressed" binds= [14]]
+[connection signal="pressed" from="Control/Control3/x_dice_choser/choser_forward" to="." method="_on_choser_forward_or_backward_pressed" binds= [0]]
+[connection signal="pressed" from="Control/Control3/x_dice_choser/choser_backward" to="." method="_on_choser_forward_or_backward_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/roll_btn" to="." method="_on_roll_btn_pressed"]

@@ -13,7 +13,8 @@ extends VBoxContainer
 @onready var turn_lbl = $opp_player_panel/turn_panel/Label
 @onready var choser_1 = $Control/Control3/x_dice_choser/choser_1
 @onready var choser_14 = $Control/Control3/x_dice_choser/choser_14
-
+@onready var choser_forward = $Control/Control3/x_dice_choser/choser_forward
+@onready var choser_backward = $Control/Control3/x_dice_choser/choser_backward
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
@@ -23,6 +24,7 @@ var first_player : int = 0
 var game_started : bool = false
 var rolled_on_their_turn : bool = false
 var rolled_dice : int = 0
+var forward_or_backward_choser_hole : int = 0
 
 	
 var host_hole_movement_path : Array = [
@@ -187,6 +189,7 @@ func _process(delta: float) -> void:
 	pass
 
 func reset_all_variables() -> void:
+	forward_or_backward_choser_hole = 0
 	replay_agreement = [false, false]
 	opp_player_disconnected = false
 	plr_disconnected_index = 0
@@ -201,6 +204,8 @@ func reset_all_variables() -> void:
 	roll_btn.hide()
 	choser_1.hide()
 	choser_14.hide()
+	choser_backward.hide()
+	choser_forward.hide()
 	
 	#LABEL MANAGEMENT
 	host_roll_lbl.text = ""
@@ -564,6 +569,14 @@ func pressed_hole_in_board(hole_pressed : int, first_or_second_piece : int = 0) 
 	if game_state[hole_pressed][1][0] != return_whose_turn_is_it_str():
 		return
 		
+	#ACTION
+	if game_state[hole_pressed][0] == 2 and (game_state[hole_pressed][2][0] != game_state[hole_pressed][2][1]): #if press opposite direction
+		choser_forward.show()
+		choser_backward.show()
+		message_lbl.text = "Choose whether to move a piece forward or backward."
+		forward_or_backward_choser_hole = hole_pressed
+		return
+		
 	#CHECK IF LEGAL!
 	var is_my_move_legal_array = is_move_legal(hole_pressed, rolled_dice, return_whose_turn_is_it_str(), first_or_second_piece)
 	if not is_my_move_legal_array[0]:
@@ -797,3 +810,40 @@ func _on_choser_14_or_1_pressed(roll_chosen: int) -> void:
 	choser_1.hide()
 	choser_14.hide()
 	roll_dice.rpc([0, 0, 1, 0], return_whose_turn_is_it_str(), true, roll_chosen)
+
+
+func _on_choser_forward_or_backward_pressed(direction_chosen_int: int) -> void:
+	var first_or_second_piece
+	var hole_pressed = forward_or_backward_choser_hole
+	var direction_chosen_bool
+	
+	#0 IS FORWARD. 1 IS BACKWARD
+	
+	#DEFINE THE INDEX
+	if direction_chosen_int == 0:
+		direction_chosen_bool = true
+	else:
+		direction_chosen_bool = false
+		
+	if game_state[hole_pressed][2][0] == true: #the first is true
+		if direction_chosen_bool == true: #the 
+			first_or_second_piece = 0
+		else:
+			first_or_second_piece = 1
+	else: #0 is false
+		if direction_chosen_bool == true:
+			first_or_second_piece = 1
+		else:
+			first_or_second_piece = 0
+	
+		
+	#CHECK IF LEGAL!
+	var is_my_move_legal_array = is_move_legal(hole_pressed, rolled_dice, return_whose_turn_is_it_str(), first_or_second_piece)
+	if not is_my_move_legal_array[0]:
+		illegal_move_message(return_whose_turn_is_it_str(), is_my_move_legal_array[1], hole_pressed, rolled_dice)
+		return
+		
+	var target_hole_array = return_target_hole(return_whose_turn_is_it_str(), hole_pressed, rolled_dice, first_or_second_piece)
+	choser_backward.hide()
+	choser_forward.hide()
+	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice, first_or_second_piece)

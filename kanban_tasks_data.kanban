@@ -11,9 +11,9 @@
 			"uuid": "abc8d45e-d374-4e2e-97aa-e6b62cc4571a",
 			"title": "Todo",
 			"tasks": [
-				"e44b7184-aa2d-4858-8532-cf0ecaaa6117",
 				"8381666e-12c1-477c-a7c4-449bb2f7efb1",
-				"a8e1a040-0e9a-4dea-9251-00ae86a54494"
+				"8424156e-da7b-4008-a8b4-83a3f960b83b",
+				"2b4efbf8-fca2-47fa-8f7b-86874d842c74"
 			]
 		},
 		{
@@ -32,7 +32,9 @@
 				"c7d0e971-3b65-4ba0-84eb-8a825cfbcae7",
 				"f925ab2a-e2d7-47c6-b10b-1214f8d2ddbc",
 				"fc1a6889-69a1-4536-b006-ebd5237a6707",
-				"c3c81033-fbfa-4e46-93c4-76522858303e"
+				"c3c81033-fbfa-4e46-93c4-76522858303e",
+				"a8e1a040-0e9a-4dea-9251-00ae86a54494",
+				"e44b7184-aa2d-4858-8532-cf0ecaaa6117"
 			]
 		}
 	],
@@ -117,6 +119,20 @@
 		{
 			"uuid": "a8e1a040-0e9a-4dea-9251-00ae86a54494",
 			"title": "program the choosing which piece to move mechanic",
+			"description": "",
+			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
+			"steps": []
+		},
+		{
+			"uuid": "8424156e-da7b-4008-a8b4-83a3f960b83b",
+			"title": "program winning screen",
+			"description": "",
+			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
+			"steps": []
+		},
+		{
+			"uuid": "2b4efbf8-fca2-47fa-8f7b-86874d842c74",
+			"title": "program getting a piece off the board",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

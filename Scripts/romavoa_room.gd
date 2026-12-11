@@ -25,6 +25,8 @@ var game_started : bool = false
 var rolled_on_their_turn : bool = false
 var rolled_dice : int = 0
 var forward_or_backward_choser_hole : int = 0
+var host_returned_pieces : int = 0
+var client_returned_pieces : int = 0
 
 	
 var host_hole_movement_path : Array = [
@@ -198,6 +200,8 @@ func reset_all_variables() -> void:
 	game_started = false
 	rolled_on_their_turn = false
 	rolled_dice = 0
+	host_returned_pieces = 0
+	client_returned_pieces = 0
 	
 	#NODE MANAGEMENT
 	player_choser.hide()
@@ -639,6 +643,17 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 		
 		target_hole_array[1] = false
 		target_hole_array[0] = player_movement_path[hole_path_index + num_of_moves]
+		
+		if target_hole_array[0] == player_movement_path[48]: #RETURN THE PIECE IF REACHED THE END
+			
+			if player_who_moved == "host":
+				target_hole_array[0] = 53 if host_returned_pieces == 0 else 54
+				host_returned_pieces += 1
+			else:
+				target_hole_array[0] = 51 if client_returned_pieces == 0 else 52
+				client_returned_pieces += 1
+			
+		
 
 	return target_hole_array
 	

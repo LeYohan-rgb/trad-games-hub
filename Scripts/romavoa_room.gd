@@ -664,10 +664,24 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 	
 	set_up_the_board(game_state)
 	
-	message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " " + return_holes_plural(amount_of_moves) + " forward."
+	#CHECK IF REMOVED A PIECE 
+	if removed_a_piece(player_who_moved, target_hole_array[0]):
+		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " removed a piece from the board!"
+	else:
+		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " " + return_holes_plural(amount_of_moves) + " forward."
+	
 	await get_tree().create_timer(2.0).timeout
 	
 	go_to_next_turn()
+	
+func removed_a_piece(player_who_moved, target_hole) -> bool:
+	if player_who_moved == "host" and target_hole == 50:
+		return true
+		
+	if player_who_moved == "client" and target_hole == 47:
+		return true
+	
+	return false
 	
 func return_holes_plural(num) -> String:
 	if num == 1:

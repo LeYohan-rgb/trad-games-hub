@@ -64,6 +64,56 @@ text = "PLAYER 2"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="CanvasLayer" type="CanvasLayer" parent="opp_player_panel" unique_id=1181950115]
+layer = 2
+
+[node name="winning_panel" type="VBoxContainer" parent="opp_player_panel/CanvasLayer" unique_id=1997865978]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -306.0
+offset_top = -102.5
+offset_right = 306.0
+offset_bottom = 102.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="opp_player_panel/CanvasLayer/winning_panel" unique_id=1530121827]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="winning_plr_lbl" type="Label" parent="opp_player_panel/CanvasLayer/winning_panel/Panel" unique_id=325346978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "PLAYER 1 WINS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="opp_player_panel/CanvasLayer/winning_panel" unique_id=224427152]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="quit_game_btn" type="Button" parent="opp_player_panel/CanvasLayer/winning_panel/HBoxContainer" unique_id=232027517]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "QUIT GAME"
+
+[node name="play_again_btn" type="Button" parent="opp_player_panel/CanvasLayer/winning_panel/HBoxContainer" unique_id=1827747087]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "PLAY AGAIN"
+
 [node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
 layout_mode = 2
 size_flags_vertical = 3
@@ -1512,6 +1562,18 @@ offset_transform_scale = Vector2(0.7, 0.7)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_owxsc")
 icon = ExtResource("10_yslcy")
 expand_icon = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1457229540]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=912559505]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="Control/Control3/player_choser_container/host_choser" to="." method="_on_first_player_choser_pressed" binds= [0]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/randomize_choser" to="." method="_on_first_player_choser_pressed" binds= [1]]

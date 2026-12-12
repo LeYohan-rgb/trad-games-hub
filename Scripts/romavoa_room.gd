@@ -15,6 +15,13 @@ extends VBoxContainer
 @onready var choser_14 = $Control/Control3/x_dice_choser/choser_14
 @onready var choser_forward = $Control/Control3/x_dice_choser/choser_forward
 @onready var choser_backward = $Control/Control3/x_dice_choser/choser_backward
+@onready var winning_plr_lbl = $opp_player_panel/CanvasLayer/winning_panel/Panel/winning_plr_lbl
+@onready var entire_screen = $CanvasLayer/ColorRect
+@onready var winning_panel = $opp_player_panel/CanvasLayer/winning_panel
+
+const modulate_color_host_label = "e8dc0e"
+const modulate_color_client_label = "00f3fd"
+const entire_screen_fade_out = 0.25
 
 var replay_agreement : Array = [false, false]
 var plr_disconnected_index : int = 0
@@ -210,6 +217,9 @@ func reset_all_variables() -> void:
 	choser_14.hide()
 	choser_backward.hide()
 	choser_forward.hide()
+	winning_panel.hide()
+	entire_screen.hide()
+	entire_screen.modulate.a = entire_screen_fade_out
 	
 	#LABEL MANAGEMENT
 	host_roll_lbl.text = ""
@@ -648,14 +658,21 @@ func return_target_hole(player_who_moved : String, hole_pressed : int, num_of_mo
 			
 			if player_who_moved == "host":
 				target_hole_array[0] = 53 if host_returned_pieces == 0 else 54
-				host_returned_pieces += 1
+				increment_player_removed_pieces_counter.rpc("host")
 			else:
 				target_hole_array[0] = 51 if client_returned_pieces == 0 else 52
-				client_returned_pieces += 1
+				increment_player_removed_pieces_counter.rpc("client")
 			
 		
 
 	return target_hole_array
+	
+@rpc("any_peer", "call_local", "reliable")
+func increment_player_removed_pieces_counter(player_who_removed : String) -> void:
+	if player_who_removed == "host":
+		host_returned_pieces += 1
+	else:
+		client_returned_pieces += 1
 	
 @rpc("any_peer", "call_local", "reliable")
 func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array, amount_of_moves : int, first_or_second_piece : int) -> void:
@@ -671,9 +688,40 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " " + return_holes_plural(amount_of_moves) + " forward."
 	
 	await get_tree().create_timer(2.0).timeout
+	if host_returned_pieces == 2 or client_returned_pieces == 2:
+		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " has removed all their pieces from the board!"
+		await get_tree().create_timer(2.0).timeout
+		if host_returned_pieces == 2:
+			end_the_game_and_end_screen(0)
+		if client_returned_pieces == 2:
+			end_the_game_and_end_screen(1)
+		return
+	
+	#CHECK IF A PLAYER WON!!
 	
 	go_to_next_turn()
 	
+func end_the_game_and_end_screen(plr_who_won : int):
+	entire_screen.hide()
+	#pause_panel.hide()
+	#pause_btn.hide()
+	winning_panel.show()
+	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
+	
+	if plr_who_won == 0:
+		winning_plr_lbl.text = return_player_name_string("host").to_upper() + " WINS!"
+		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_host_label))
+	elif plr_who_won == 1:
+		if Global.game_mode == 1:
+			winning_plr_lbl.text = "THE BOT WINS!"
+		else:
+			winning_plr_lbl.text = return_player_name_string("client").to_upper() + " WINS!"
+		winning_plr_lbl.add_theme_color_override("font_color", Color(modulate_color_client_label))
+	else:
+		winning_plr_lbl.text = "DRAW"
+		winning_plr_lbl.add_theme_color_override("font_color", Color("ffffff"))
+		
 func removed_a_piece(player_who_moved, target_hole) -> bool:
 	if player_who_moved == "host" and (target_hole == 53 or target_hole == 54):
 		return true

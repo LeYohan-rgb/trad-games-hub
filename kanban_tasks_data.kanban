@@ -12,14 +12,15 @@
 			"title": "Todo",
 			"tasks": [
 				"8381666e-12c1-477c-a7c4-449bb2f7efb1",
-				"8424156e-da7b-4008-a8b4-83a3f960b83b",
-				"2b4efbf8-fca2-47fa-8f7b-86874d842c74"
+				"8424156e-da7b-4008-a8b4-83a3f960b83b"
 			]
 		},
 		{
 			"uuid": "01adc647-5641-4e87-9b61-1a3854cf34cd",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"2b4efbf8-fca2-47fa-8f7b-86874d842c74"
+			]
 		},
 		{
 			"uuid": "ae2936bf-3937-4acc-9c3b-d0d8edb0cac2",
@@ -132,7 +133,7 @@
 		},
 		{
 			"uuid": "2b4efbf8-fca2-47fa-8f7b-86874d842c74",
-			"title": "program getting a piece off the board",
+			"title": "program getting a piece off the board (need to test)",
 			"description": "",
 			"category": "786662be-e154-46c3-bf2c-7d7a223a64eb",
 			"steps": []

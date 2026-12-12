@@ -675,10 +675,10 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 	go_to_next_turn()
 	
 func removed_a_piece(player_who_moved, target_hole) -> bool:
-	if player_who_moved == "host" and target_hole == 50:
+	if player_who_moved == "host" and (target_hole == 53 or target_hole == 54):
 		return true
 		
-	if player_who_moved == "client" and target_hole == 47:
+	if player_who_moved == "client" and (target_hole == 51 or target_hole == 52):
 		return true
 	
 	return false

@@ -775,6 +775,31 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 	else:
 		game_state[hole_pressed][1] = [player_who_moved, "none"]
 		game_state[hole_pressed][2] = [other_piece_direction, true]
+		
+	#CAPTUUUUUUUUUUUUUUREEEEEEEEEEE
+	if (game_state[hole_pressed][1][0] != game_state[new_target_hole][1][0]) and game_state[new_target_hole][1][0] != "none":
+		#move the pieces out
+		if game_state[new_target_hole][0] == 2: #if there's two
+			if player_who_moved == "host":
+				game_state[47] = [1, ["client", "none"], [true, true]]
+				game_state[48] = [1, ["client", "none"], [true, true]]
+			else:
+				game_state[49] = [1, ["host", "none"], [true, true]]
+				game_state[50] = [1, ["host", "none"], [true, true]]
+		else: #if not
+			if player_who_moved == "host":
+				if game_state[47][0] == 1:
+					game_state[48] = [1, ["client", "none"], [true, true]]
+				else:
+					game_state[47] = [1, ["client", "none"], [true, true]]
+			else:
+				if game_state[50] == 1:
+					game_state[49] = [1, ["host", "none"], [true, true]]
+				else:
+					game_state[50] = [1, ["host", "none"], [true, true]]
+		
+		game_state[new_target_hole] = [1, [player_who_moved, "none", [new_direction_of_target_hole, true]]]
+		return
 	
 	game_state[new_target_hole][0] += 1
 	if game_state[new_target_hole][0] == 1:

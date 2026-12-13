@@ -313,11 +313,17 @@ func return_player_role_string(opposite_operator = false) -> String: #FUNDAMENTA
 		else:
 			return "client"
 		
-func return_player_name_string(host_or_client : String) -> String: #FUNDAMENTAL RETURN FUNCTIONS
+func return_player_name_string(host_or_client : String, opposite : bool = false) -> String: #FUNDAMENTAL RETURN FUNCTIONS
 	if host_or_client == "host":
-		return Global.players[0]
+		if opposite:
+			return Global.players[1]
+		else:
+			return Global.players[0]
 	else:
-		return Global.players[1]
+		if opposite:
+			return Global.players[0]
+		else:
+			return Global.players[1]
 	
 func set_up_the_board(state : Dictionary) -> void:
 	for i in range(1,55):
@@ -673,10 +679,17 @@ func increment_player_removed_pieces_counter(player_who_removed : String) -> voi
 		host_returned_pieces += 1
 	else:
 		client_returned_pieces += 1
+
+func return_did_the_player_capture(hole_pressed, hole_target) -> Array:
+	if (game_state[hole_pressed][1][0] != game_state[hole_target][1][0]) and game_state[hole_target][1][0] != "none":
+		return [true, game_state[hole_target][0]]
+	else:
+		return [false, 0]
 	
 @rpc("any_peer", "call_local", "reliable")
 func perform_move(player_who_moved : String, hole_pressed : int, target_hole_array : Array, amount_of_moves : int, first_or_second_piece : int) -> void:
 	game_paused = true
+	var did_you_capture_arr = return_did_the_player_capture(hole_pressed, target_hole_array[0])
 	await update_game_state(target_hole_array, player_who_moved, hole_pressed, first_or_second_piece)
 	
 	set_up_the_board(game_state)
@@ -684,6 +697,8 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 	#CHECK IF REMOVED A PIECE 
 	if removed_a_piece(player_who_moved, target_hole_array[0]):
 		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " removed a piece from the board!"
+	elif did_you_capture_arr[0]:
+		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " pushed back " + return_num_to_word(did_you_capture_arr[1]) + " from " + return_player_name_string(return_whose_turn_is_it_str(), true) + "!"
 	else:
 		message_lbl.text = return_player_name_string(return_whose_turn_is_it_str()) + " moved " + str(amount_of_moves) + " " + return_holes_plural(amount_of_moves) + " forward."
 	
@@ -700,6 +715,12 @@ func perform_move(player_who_moved : String, hole_pressed : int, target_hole_arr
 	#CHECK IF A PLAYER WON!!
 	
 	go_to_next_turn()
+	
+func return_num_to_word(num : int) -> String:
+	if num == 1:
+		return "one piece"
+	else:
+		return "two pieces"
 	
 func end_the_game_and_end_screen(plr_who_won : int):
 	entire_screen.hide()

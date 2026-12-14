@@ -11,7 +11,6 @@
 			"uuid": "abc8d45e-d374-4e2e-97aa-e6b62cc4571a",
 			"title": "Todo",
 			"tasks": [
-				"8381666e-12c1-477c-a7c4-449bb2f7efb1",
 				"8424156e-da7b-4008-a8b4-83a3f960b83b"
 			]
 		},
@@ -19,7 +18,8 @@
 			"uuid": "01adc647-5641-4e87-9b61-1a3854cf34cd",
 			"title": "Doing",
 			"tasks": [
-				"2b4efbf8-fca2-47fa-8f7b-86874d842c74"
+				"2b4efbf8-fca2-47fa-8f7b-86874d842c74",
+				"8381666e-12c1-477c-a7c4-449bb2f7efb1"
 			]
 		},
 		{

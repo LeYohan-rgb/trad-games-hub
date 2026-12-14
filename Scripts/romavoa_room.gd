@@ -785,6 +785,8 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 	var new_direction_of_target_hole = target_hole_array[1]
 	var new_target_hole = target_hole_array[0]
 	var other_piece_direction = game_state[hole_pressed][2][return_opp_0_or_1(first_or_second_piece)]
+	var hole_pressed_ownership = game_state[hole_pressed][1][0]
+	
 	if game_state[new_target_hole][0] == 1: #if there was already a piece there
 		other_piece_direction = game_state[new_target_hole][2][0]
 	
@@ -798,7 +800,7 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 		game_state[hole_pressed][2] = [other_piece_direction, true]
 		
 	#CAPTUUUUUUUUUUUUUUREEEEEEEEEEE
-	if (game_state[hole_pressed][1][0] != game_state[new_target_hole][1][0]) and game_state[new_target_hole][1][0] != "none":
+	if (hole_pressed_ownership != game_state[new_target_hole][1][0]) and game_state[new_target_hole][1][0] != "none":
 		#move the pieces out
 		if game_state[new_target_hole][0] == 2: #if there's two
 			if player_who_moved == "host":
@@ -814,12 +816,12 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 				else:
 					game_state[47] = [1, ["client", "none"], [true, true]]
 			else:
-				if game_state[50] == 1:
+				if game_state[50][0] == 1:
 					game_state[49] = [1, ["host", "none"], [true, true]]
 				else:
 					game_state[50] = [1, ["host", "none"], [true, true]]
 		
-		game_state[new_target_hole] = [1, [player_who_moved, "none", [new_direction_of_target_hole, true]]]
+		game_state[new_target_hole] = [1, [player_who_moved, "none"], [new_direction_of_target_hole, true]]
 		return
 	
 	game_state[new_target_hole][0] += 1
@@ -829,6 +831,8 @@ func update_game_state(target_hole_array : Array, player_who_moved : String, hol
 	else:
 		game_state[new_target_hole][1] = [player_who_moved, player_who_moved]
 		game_state[new_target_hole][2] = [other_piece_direction, new_direction_of_target_hole]
+		
+	prints("TARGET HOLE ARRAYYYYY", target_hole_array, game_state[new_target_hole])
 	
 func is_move_legal(hole_pressed : int, number_of_moves : int, player_who_rolled : String, first_or_second_piece : int) -> Array:
 	#0 -either the player moves second piece before the first one left.

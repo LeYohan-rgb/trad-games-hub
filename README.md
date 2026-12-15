@@ -4,7 +4,7 @@
 
 Welcome to Traditional Games Hub. As its name implies, this is a webapp designed to be a hub for playing distinct and diverse not-so-popular traditional games around the globe. <br> <br> The webapp counts with two main gamemodes: Bot and Multiplayer. Currently, there are three traditional games available: Romavoa, Adjiboto, and Bul. <br> 
 [You can download it here](https://yohan-xx.itch.io/traditional-games-hub)<br>
-(<i>NOTE</i>: I submitted this project to Crossroads, a Hack Club event.<br><br>
+(<i>NOTE</i>: I submitted this project to Crossroads, a Hack Club event.)<br><br>
 <strong>INSPIRATION</strong> <br>
 When I visited Chile, I discovered a traditional game from the Mapuche people called Komikan. The game sparked my interest, but when I arrived at my home country and looked it up online, there wasn't much information available, and no way to play it online. That's when I realized that a lot of traditional games are not very known to the public, and the people who originally play it may have no accurate and reliable way to play it online. That's why I wanted to make this web app: not only does it provide a way to play various games online, but also includes precise data, information, and distinct gameplay modes, expanding on the already established games.
 

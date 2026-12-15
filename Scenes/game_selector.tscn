@@ -72,6 +72,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=611798401]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.25
@@ -191,6 +192,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=107380201]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -315,7 +317,6 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.75, 0.75)
 
 [node name="desc_box" type="VBoxContainer" parent="." unique_id=1092798658]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 8.0
@@ -369,17 +370,13 @@ grow_vertical = 2
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Bul (also called Puluc) is a running-fight board game originating in Mesoamerica, and is known particularly among several of the Maya peoples of Belize and the Guatemalan highlands. It is uncertain whether this game dates back to the pre-Columbian Maya civilization, or whether it developed in the post-colonial era after the arrival of the Spanish conquistadores.
+text = "Romavoa (also called Quince) is a traditional board game of the Rarámuri (Tarahumara) people, an Indigenous people of northern Mexico, particularly the Sierra Madre Occidental region in the state of Chihuahua.
 
-Historically, Bul was played with grains of corn instead of sticks. Bul was observed being played during the Vigil of the Maize, a traditional ceremony held the night before planting corn. After prayers and incense offerings to the Gods of the Earth and Wood, the men prepared a game board by arranging corn kernels in a straight line. They collected small twigs, stems, and pieces of grass as playing pieces, and blackened one side of four corn kernels to use as dice. Two teams then played Bul along the corn track.
-
-The game lasted more than three hours and was accompanied by traditional cocoa, laughter, and enthusiastic shouting. Although it appeared to be a war game, winning was not important. Rather, playing Bul was considered a ritual obligation and formed part of the farmers' prayers for a prosperous corn harvest. The game's purpose was to surround the corn with joyfulness before it was planted, symbolically anticipating the happiness of a successful harvest. Consequently, Bul served as a communal activity that connected recreation, agricultural prosperity, and Maya religious traditions.
-
-However, the tradition was already declining: only Catholic Maya communities in Belize continued maintaining the Vigil of the Maize, and Bul was gradually disappearing alongside it.
+ Its existence has been documented since at least the late eighteenth century, although its origins likely predate the earliest historical records. Traditionally played using four specially marked wooden sticks as dice, the game has been passed down through generations as part of Rarámuri recreational and social life. Beyond its value as entertainment, Romavóa reflects aspects of the community's traditional mathematical knowledge, including counting, numerical operations, and strategic decision-making. The game also provides insight into the cultural practices and forms of recreation developed by Indigenous communities in the Americas. In recent decades, efforts have been made to preserve and promote Romavóa among younger generations, as changing lifestyles have contributed to the decline of some traditional games. Its continued practice therefore represents not only the preservation of an ancestral pastime but also the transmission of Rarámuri cultural identity and knowledge.
 
 REFERENCE FOR THE GAME HISTORY:
--Verbeeck, Lieve. (1998). “Bul: A Patolli Game in Maya Lowland.” Board Games Studies, 1, 82–100.
--https://en.wikipedia.org/wiki/Bul_(game)"
+-Lumholtz, Carl (1902). El México desconocido, Volume I. Instituto Nacional Indigenista (reprinted edition).
+-Bennett, Wendell C., and Robert M. Zingg (1935). The Tarahumara: An Indian Tribe of Northern Mexico."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2

@@ -87,6 +87,7 @@ vertical_alignment = 1
 layer = 2
 
 [node name="winning_panel" type="VBoxContainer" parent="opp_player_panel/CanvasLayer" unique_id=1997865978]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -157,6 +158,17 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "RESIGN"
+
+[node name="ColorRect" type="ColorRect" parent="opp_player_panel" unique_id=912559505]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
 layout_mode = 2
@@ -1609,7 +1621,7 @@ expand_icon = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1457229540]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=912559505]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1336378900]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0

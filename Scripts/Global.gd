@@ -5,7 +5,7 @@ var game_mode : int = 0 #O IS ONLINE, 1 IS BOT
 var playing_game : int = 0
 var players :Array[String] = ["", ""]
 var players_game_modes : Array = [0, 0]
-var is_debugging : bool = true #ORIGIANL PROPORTION WAS 720 X 1280
+var is_debugging : bool = false #ORIGIANL PROPORTION WAS 720 X 1280
 
 var list_of_available_games = [
 	"Adjiboto",
@@ -110,7 +110,19 @@ The game normally ends when a player captures all of their opponent's pieces.
 REFERENCE FOR THE GAME RULES:
 -Board and Table Games From Many Civilizations. Vol. I. 2nd ed by Bell, R. C. pp. 89–90.
 -https://youtu.be/rQ0u30oAeLU?si=LampmBSP1wqsTYDK",
-3: "idk"
+3: "It is played by two players, each controlling two pieces, on a board consisting of 36 holes arranged in a square, with a gap in the middle of each side. Two paths, each containing five holes, are positioned outside two opposite corners of the board and serve as the players' starting and finishing paths.
+
+Movement is determined by throwing four specially marked sticks. Each stick has one marked side and is assigned a different numerical value: Star, 4; Ring, 6; X, 14; and Double Arrow, 15. If all four marked sides face up, the result is 5; if three face up, it is 3; if two face up, it is 2; and if none face up, it is 10. A throw of 14 may alternatively be counted as 1, at the player's discretion.
+
+Players take turns throwing the sticks and moving their pieces according to the resulting values. Each player's pieces enter the board through their respective starting path and travel in opposite directions around the main board. After completing a circuit, they return along the same path through which they entered, eventually moving off the board. Each piece moves independently, and a player may have both of their pieces occupying the same hole simultaneously. A second piece must not be entered into the board until the first one leaves the first five holes.
+
+If a player's piece lands on a hole occupied by an opponent's piece, the opponent's piece is captured and removed from the board. The captured piece must then re-enter the game through its own starting path. Additionally, on the final side of the rectangular route, immediately before completing a circuit of the board, only throws of 1, 2, or 3 are permitted. To remove a piece from the board, a player must obtain an exact throw corresponding to the number of spaces remaining along its exit path.
+
+The objective is to successfully move both pieces around the board and remove them through their respective finishing paths. The first player to remove both of their pieces wins the game.
+
+REFERENCE FOR THE GAME RULES:
+-https://ludii.games/details.php?keyword=Romavoa
+-https://youtu.be/YXzlzgnnkmo?si=-Q5JUNUDadwBTHWg"
 }
 
 var game_history : Dictionary = {
@@ -133,7 +145,13 @@ However, the tradition was already declining: only Catholic Maya communities in 
 REFERENCE FOR THE GAME HISTORY:
 -Verbeeck, Lieve. (1998). “Bul: A Patolli Game in Maya Lowland.” Board Games Studies, 1, 82–100.
 -https://en.wikipedia.org/wiki/Bul_(game)",
-3: "idk"
+3: "Romavoa (also called Quince) is a traditional board game of the Rarámuri (Tarahumara) people, an Indigenous people of northern Mexico, particularly the Sierra Madre Occidental region in the state of Chihuahua.
+
+ Its existence has been documented since at least the late eighteenth century, although its origins likely predate the earliest historical records. Traditionally played using four specially marked wooden sticks as dice, the game has been passed down through generations as part of Rarámuri recreational and social life. Beyond its value as entertainment, Romavóa reflects aspects of the community's traditional mathematical knowledge, including counting, numerical operations, and strategic decision-making. The game also provides insight into the cultural practices and forms of recreation developed by Indigenous communities in the Americas. In recent decades, efforts have been made to preserve and promote Romavóa among younger generations, as changing lifestyles have contributed to the decline of some traditional games. Its continued practice therefore represents not only the preservation of an ancestral pastime but also the transmission of Rarámuri cultural identity and knowledge.
+
+REFERENCE FOR THE GAME HISTORY:
+-Lumholtz, Carl (1902). El México desconocido, Volume I. Instituto Nacional Indigenista (reprinted edition).
+-Bennett, Wendell C., and Robert M. Zingg (1935). The Tarahumara: An Indian Tribe of Northern Mexico."
 }
 
 #1 - ADJIBOTO

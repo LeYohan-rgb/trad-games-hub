@@ -46,6 +46,25 @@ text = "TURN 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="disconnected_lbl" type="Label" parent="opp_player_panel" unique_id=796172145]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -43.75
+offset_right = 142.0
+offset_bottom = 43.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Player 2 wants to play ag."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="opp_plr_lbl" type="Label" parent="opp_player_panel" unique_id=302828014]
 layout_mode = 1
 anchors_preset = 6
@@ -68,7 +87,6 @@ vertical_alignment = 1
 layer = 2
 
 [node name="winning_panel" type="VBoxContainer" parent="opp_player_panel/CanvasLayer" unique_id=1997865978]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -113,6 +131,32 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 25
 text = "PLAY AGAIN"
+
+[node name="pause_panel" type="VBoxContainer" parent="opp_player_panel/CanvasLayer" unique_id=1736451320]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = -113.0
+offset_right = 307.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="pause_quit_game_btn" type="Button" parent="opp_player_panel/CanvasLayer/pause_panel" unique_id=2116092949]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "QUIT GAME"
+
+[node name="resign_btn" type="Button" parent="opp_player_panel/CanvasLayer/pause_panel" unique_id=992349028]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "RESIGN"
 
 [node name="Control" type="VBoxContainer" parent="." unique_id=986647017]
 layout_mode = 2
@@ -1575,6 +1619,10 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[connection signal="pressed" from="opp_player_panel/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn" to="." method="_on_quit_game_btn_pressed"]
+[connection signal="pressed" from="opp_player_panel/CanvasLayer/winning_panel/HBoxContainer/play_again_btn" to="." method="_on_play_again_btn_pressed"]
+[connection signal="pressed" from="opp_player_panel/CanvasLayer/pause_panel/pause_quit_game_btn" to="." method="_on_pause_quit_game_btn_pressed"]
+[connection signal="pressed" from="opp_player_panel/CanvasLayer/pause_panel/resign_btn" to="." method="_on_resign_btn_pressed"]
 [connection signal="pressed" from="Control/Control3/player_choser_container/host_choser" to="." method="_on_first_player_choser_pressed" binds= [0]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/randomize_choser" to="." method="_on_first_player_choser_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/player_choser_container/client_choser" to="." method="_on_first_player_choser_pressed" binds= [2]]
@@ -1583,3 +1631,4 @@ color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="Control/Control3/x_dice_choser/choser_forward" to="." method="_on_choser_forward_or_backward_pressed" binds= [0]]
 [connection signal="pressed" from="Control/Control3/x_dice_choser/choser_backward" to="." method="_on_choser_forward_or_backward_pressed" binds= [1]]
 [connection signal="pressed" from="Control/Control3/roll_btn" to="." method="_on_roll_btn_pressed"]
+[connection signal="pressed" from="my_player_panel/pause_btn" to="." method="_on_pause_btn_pressed"]

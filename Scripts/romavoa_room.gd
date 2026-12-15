@@ -18,12 +18,18 @@ extends VBoxContainer
 @onready var winning_plr_lbl = $opp_player_panel/CanvasLayer/winning_panel/Panel/winning_plr_lbl
 @onready var entire_screen = $CanvasLayer/ColorRect
 @onready var winning_panel = $opp_player_panel/CanvasLayer/winning_panel
+@onready var pause_btn = $my_player_panel/pause_btn
+@onready var pause_panel = $opp_player_panel/CanvasLayer/pause_panel
+@onready var quit_game_btn = $opp_player_panel/CanvasLayer/winning_panel/HBoxContainer/quit_game_btn
+@onready var play_again_btn = $opp_player_panel/CanvasLayer/winning_panel/HBoxContainer/play_again_btn
+@onready var disconnected_lbl = $opp_player_panel/disconnected_lbl
 
 const modulate_color_host_label = "e8dc0e"
 const modulate_color_client_label = "00f3fd"
 const entire_screen_fade_out = 0.25
 
 var replay_agreement : Array = [false, false]
+var is_pausing_game = false
 var plr_disconnected_index : int = 0
 var opp_player_disconnected : bool = false
 var game_paused : bool = false
@@ -34,6 +40,7 @@ var rolled_dice : int = 0
 var forward_or_backward_choser_hole : int = 0
 var host_returned_pieces : int = 0
 var client_returned_pieces : int = 0
+var going_to_replay = false
 
 	
 var host_hole_movement_path : Array = [
@@ -198,6 +205,7 @@ func _process(delta: float) -> void:
 	pass
 
 func reset_all_variables() -> void:
+	is_pausing_game = false
 	forward_or_backward_choser_hole = 0
 	replay_agreement = [false, false]
 	opp_player_disconnected = false
@@ -209,6 +217,7 @@ func reset_all_variables() -> void:
 	rolled_dice = 0
 	host_returned_pieces = 0
 	client_returned_pieces = 0
+	going_to_replay = false
 	
 	#NODE MANAGEMENT
 	player_choser.hide()
@@ -219,9 +228,15 @@ func reset_all_variables() -> void:
 	choser_forward.hide()
 	winning_panel.hide()
 	entire_screen.hide()
+	pause_panel.hide()
+	quit_game_btn.show()
+	play_again_btn.show()
+	disconnected_lbl.show()
 	entire_screen.modulate.a = entire_screen_fade_out
+	pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
 	
 	#LABEL MANAGEMENT
+	disconnected_lbl.text = ""
 	host_roll_lbl.text = ""
 	client_roll_lbl.text = ""
 	turn_lbl.text = "TURN 1"
@@ -974,3 +989,183 @@ func _on_choser_forward_or_backward_pressed(direction_chosen_int: int) -> void:
 	choser_backward.hide()
 	choser_forward.hide()
 	perform_move.rpc(return_whose_turn_is_it_str(), hole_pressed, target_hole_array, rolled_dice, first_or_second_piece)
+
+
+func _on_pause_btn_pressed() -> void:
+	if is_pausing_game:
+		entire_screen.hide()
+		pause_panel.hide()
+		is_pausing_game = false
+		pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
+		return
+	
+	is_pausing_game = true
+	entire_screen.show()
+	entire_screen.modulate.a = entire_screen_fade_out
+	pause_panel.show()
+	pause_btn.icon = load("res://Graphics/general_icons/resume_icon.png")
+
+
+func _on_pause_quit_game_btn_pressed() -> void:
+	if Global.game_mode == 1:
+		if game_paused == true:
+			if game_started == false:
+				pause_quit_game_btn_function()
+				return
+			else:
+				return
+				
+		pause_quit_game_btn_function()
+		return
+		
+		
+	if game_paused == true:
+		if game_started == false and opp_player_disconnected:
+			pause_quit_game_btn_function()
+			return
+		else:	
+			return
+		
+	pause_quit_game_btn_function()
+
+func pause_quit_game_btn_function():
+	reset_all_variables()
+	
+	if Global.game_mode == 0:
+		announce_disconnected_player.rpc()
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	get_tree().change_scene_to_file("res://Scenes/game_selector.tscn")
+
+@rpc("any_peer", "call_remote", "reliable")
+func announce_disconnected_player():
+	opp_player_disconnected = true
+
+func _on_resign_btn_pressed() -> void:
+	if opp_player_disconnected: #obv if the opp player disconnected, you can't possibly resign
+		return
+		
+	if game_paused == true:
+		return
+		
+	is_pausing_game = false
+	game_paused = true
+	entire_screen.hide()
+	pause_panel.hide()
+	pause_btn.icon = load("res://Graphics/general_icons/pause_icon.png")
+	
+	if Global.game_mode == 1:
+		#resign_signal_bot()
+		return
+		
+	if multiplayer.is_server():
+		resign_signal.rpc(0)
+	else:
+		resign_signal.rpc(1)
+		
+@rpc("any_peer", "call_local", "reliable")
+func resign_signal(player_resign):
+	game_paused = true
+	message_lbl.text = Global.players[player_resign] + " wants to resign!"
+	await get_tree().create_timer(2.0).timeout
+	message_lbl.text = Global.players[opp_plr(player_resign)] + " wins the game!"
+	await get_tree().create_timer(2.0).timeout
+	end_the_game_and_end_screen(opp_plr(player_resign))
+
+func opp_plr(num) -> int:
+	if num == 0:
+		return 1
+	else:
+		return 0
+
+
+func _on_quit_game_btn_pressed() -> void:
+	do_quit_game_btn()
+
+func do_quit_game_btn():
+	reset_all_variables()
+	
+	if Global.game_mode == 0:
+		announce_disconnected_player.rpc()
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	get_tree().change_scene_to_file("res://Scenes/game_selector.tscn")
+
+func is_the_host() -> int:
+	if multiplayer.is_server():
+		return 0
+	else:
+		return 1
+		
+func _on_play_again_btn_pressed() -> void:
+	if opp_player_disconnected and replay_agreement[is_the_host()] == false:
+		return
+	
+	#IF BOTH PLAYERS WANT TO PLAY AGAIN, THIS BUTTON SERVES NO PURPOSE
+	if replay_agreement == [true, true]:
+		return
+		
+	if Global.game_mode == 1:
+		quit_game_btn.hide()
+		replay_agreement = [true, true]
+		play_again_btn.text = "STARTING NEW MATCH..."
+		await get_tree().create_timer(2.0).timeout
+		going_to_replay = true
+		reset_all_variables()
+		set_up()
+		return
+		
+	
+	quit_game_btn.hide()
+	if replay_agreement[is_the_host()] == false:
+		replay_agreement[is_the_host()] = true
+		play_again_btn.text = "CANCEL REQUEST"
+		send_replay_request.rpc(is_the_host(), true)
+		disconnected_lbl.show()
+		disconnected_lbl.text = "Waiting for " + Global.players[opp_plr(is_the_host())] + "..."
+		quit_game_btn.hide()
+	else:
+		quit_game_btn.show()
+		
+		#IF DISCONNECTED, THEN DO NOT HIDE THE LABEL
+		if not opp_player_disconnected:
+			disconnected_lbl.hide()
+			disconnected_lbl.text = ""
+			
+		play_again_btn.text = "PLAY AGAIN"
+		replay_agreement[is_the_host()] = false
+		send_replay_request.rpc(is_the_host(), false)
+		
+@rpc("any_peer", "call_local", "reliable")
+func before_new_match():
+	play_again_btn.text = "STARTING NEW MATCH..."
+	await get_tree().create_timer(2.0).timeout
+	
+	if opp_player_disconnected:
+		play_again_btn.text = "PLAY AGAIN"
+		quit_game_btn.show()
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[plr_disconnected_index] + " disconnected."
+		replay_agreement = [false, false]
+		return
+		
+	going_to_replay = true
+	reset_all_variables()
+	set_up()
+
+@rpc("any_peer", "call_remote", "reliable")
+func send_replay_request(player_requesting : int, play_again : bool):
+	if play_again:
+		
+		replay_agreement[player_requesting] = true
+		if replay_agreement == [true, true]:
+			disconnected_lbl.text = Global.players[player_requesting] + " wants to play again."
+			before_new_match.rpc()
+			return
+			
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[player_requesting] + " wants to play again."
+	else:
+		replay_agreement[player_requesting] = false
+		disconnected_lbl.show()
+		disconnected_lbl.text = Global.players[player_requesting] + " canceled their request."

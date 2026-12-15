@@ -43,7 +43,7 @@ Also I didn't spend much time making the UI as the fun part, and most importantl
 
 # Running Locally
 
-You can simply go to the itch link above and download the game's contents. Additionally, you may clone the repository using `https://github.com/LeYohan-rgb/trad-games-hub.git` in the file of your choice. Then, open Godot (Ideally 4.7) and import the project selecting the `project.godot` file.
+You can simply go to the itch link above, download the game's contents, extract the ZIP, and then open the `trad-games-hub` file. Additionally, you may clone the repository using `https://github.com/LeYohan-rgb/trad-games-hub.git` in the file of your choice. Then, open Godot (Ideally 4.7) and import the project selecting the `project.godot` file.
 
 # Credits
 

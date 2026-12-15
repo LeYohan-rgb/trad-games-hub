@@ -3,9 +3,8 @@
 <img width="1179" height="542" alt="image" src="https://github.com/user-attachments/assets/8ba65b85-1eea-4f2f-8b22-9341be099e89" />
 
 Welcome to Traditional Games Hub. As its name implies, this is a webapp designed to be a hub for playing distinct and diverse not-so-popular traditional games around the globe. <br> <br> The webapp counts with two main gamemodes: Bot and Multiplayer. Currently, there are three traditional games available: Romavoa, Adjiboto, and Bul. <br> 
-You can play it here: https://yohan-xx.itch.io/farmer-frenzy 
-(<i>NOTE</i>: I submitted this project to Crossroads, a Hackclub event. See it here: https://macondo.hackclub.com/projects/5862)
-
+[You can download it here](https://yohan-xx.itch.io/traditional-games-hub)<br>
+(<i>NOTE</i>: I submitted this project to Crossroads, a Hack Club event.<br><br>
 <strong>INSPIRATION</strong> <br>
 When I visited Chile, I discovered a traditional game from the Mapuche people called Komikan. The game sparked my interest, but when I arrived at my home country and looked it up online, there wasn't much information available, and no way to play it online. That's when I realized that a lot of traditional games are not very known to the public, and the people who originally play it may have no accurate and reliable way to play it online. That's why I wanted to make this web app: not only does it provide a way to play various games online, but also includes precise data, information, and distinct gameplay modes, expanding on the already established games.
 
@@ -42,6 +41,10 @@ This was an interesting project to make as I do not have experience making a mul
 
 Also I didn't spend much time making the UI as the fun part, and most importantly, the learning part of making the project was essentially translating the game's mechanics into a playable online version, so sorry if it may feel 'cheap'. I tried to compensate for adding custom in-game UI (maybe except for Adjiboto).
 
+# Running Locally
+
+You can simply go to the itch link above and download the game's contents. Additionally, you may clone the repository using `https://github.com/LeYohan-rgb/trad-games-hub.git` in the file of your choice. Then, open Godot (Ideally 4.7) and import the project selecting the `project.godot` file.
+
 # Credits
 
 Flaticon<br>
@@ -56,3 +59,7 @@ LudiiGames<br>
     <li>Make a prettier UI</li>
     <li>Find a way to make the game playable on the browser</li>
 </ul>
+
+#AI Disclosure
+
+The first hour I spent about an hour learning how to code using online multiplayer functions (_on_server_disconnected, @rpc, hosting a room, joining a room, etc) to get used to program the games. After I learned all of these functions, however, AI usage was practically minimal as all the code logic was implemented by myself. After the initial stage, I only used it for some debugging and some advanced coding tricks I didn't know about (like using %d inside a string).

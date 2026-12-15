@@ -62,4 +62,4 @@ LudiiGames<br>
 
 # AI Disclosure
 
-I spent the first hour learning how to code using online multiplayer functions (_on_server_disconnected, @rpc, hosting a room, joining a room, etc) to get used to program the games. After I learned all of these functions, however, AI usage was practically minimal as all the code logic was implemented by myself. After the initial stage, I only used it for some debugging and some advanced coding tricks I didn't know about (like using %d inside a string).
+I spent the first hour learning how to code using online multiplayer functions (_on_server_disconnected, @rpc, hosting a room, joining a room, etc) to get used to program the games. After I learned all of these functions, however, AI usage was practically minimal as all the code logic was implemented by myself. After the initial stage, I only used it for some debugging, some advanced coding tricks I didn't know about (like using %d inside a string), and polishing some of the game's descriptions to make them look more professional.
